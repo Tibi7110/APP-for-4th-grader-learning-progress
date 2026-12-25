@@ -2,6 +2,7 @@
 import os
 import sqlite3
 import uuid
+from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -19,16 +20,19 @@ def _day():
 
 
 class UsageTracker:
-    def __init__(self, db_path=None):
+    def __init__(self, db_path=None, *, connect_factory=None):
         self.db_path = str(db_path or os.getenv("RAISA_DB_PATH") or "data/ai_usage.sqlite")
-        Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
-        with self._connect() as con:
-            con.execute("""CREATE TABLE IF NOT EXISTS ai_usage_events (
+        self.connect_factory = connect_factory
+        if not connect_factory:
+            Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
+        with self._transaction() as con:
+            numeric_type = 'DOUBLE PRECISION' if connect_factory else 'REAL'
+            con.execute(f"""CREATE TABLE IF NOT EXISTS ai_usage_events (
                 id TEXT PRIMARY KEY, day TEXT NOT NULL, created_at TEXT NOT NULL,
                 task TEXT NOT NULL, model TEXT NOT NULL, prompt_version TEXT NOT NULL,
                 input_tokens INTEGER NOT NULL DEFAULT 0, output_tokens INTEGER NOT NULL DEFAULT 0,
-                reserved_cost REAL NOT NULL DEFAULT 0, estimated_cost REAL NOT NULL DEFAULT 0,
-                input_price REAL NOT NULL DEFAULT 0, output_price REAL NOT NULL DEFAULT 0,
+                reserved_cost {numeric_type} NOT NULL DEFAULT 0, estimated_cost {numeric_type} NOT NULL DEFAULT 0,
+                input_price {numeric_type} NOT NULL DEFAULT 0, output_price {numeric_type} NOT NULL DEFAULT 0,
                 status TEXT NOT NULL
             )""")
             con.execute("CREATE INDEX IF NOT EXISTS ai_usage_events_day ON ai_usage_events(day)")
@@ -37,7 +41,12 @@ class UsageTracker:
             )""")
 
     def _connect(self):
-        return sqlite3.connect(self.db_path, timeout=10)
+        return self.connect_factory() if self.connect_factory else sqlite3.connect(self.db_path, timeout=10)
+
+    @contextmanager
+    def _transaction(self):
+        with closing(self._connect()) as con, con:
+            yield con
 
     def reserve(self, settings, task, estimated_input_tokens, max_output_tokens,
                 model, prompt_version):
@@ -51,8 +60,11 @@ class UsageTracker:
             return None
         reserved = (estimated_input_tokens * input_price + max_output_tokens * output_price) / 1_000_000
         identifier = uuid.uuid4().hex
-        with self._connect() as con:
-            con.execute("BEGIN IMMEDIATE")
+        with self._transaction() as con:
+            if self.connect_factory:
+                con.execute("LOCK TABLE ai_usage_events IN SHARE ROW EXCLUSIVE MODE")
+            else:
+                con.execute("BEGIN IMMEDIATE")
             count, committed = con.execute(
                 """SELECT count(*), coalesce(sum(
                      CASE WHEN status IN ('reserved', 'retryable','provider_error','api_error','invalid_response')
@@ -70,7 +82,7 @@ class UsageTracker:
         return identifier
 
     def complete(self, identifier, input_tokens=0, output_tokens=0, status="ok"):
-        with self._connect() as con:
+        with self._transaction() as con:
             con.execute("""UPDATE ai_usage_events
                 SET input_tokens=?, output_tokens=?, status=?,
                     estimated_cost=(?*input_price+?*output_price)/1000000.0
@@ -78,7 +90,7 @@ class UsageTracker:
                 (input_tokens, output_tokens, status, input_tokens, output_tokens, identifier))
 
     def summary(self):
-        with self._connect() as con:
+        with self._transaction() as con:
             row = con.execute(
                 """SELECT count(*), coalesce(sum(input_tokens),0),coalesce(sum(output_tokens),0),
                    coalesce(sum(estimated_cost),0),coalesce(sum(CASE WHEN status IN
@@ -91,14 +103,14 @@ class UsageTracker:
 
     def get_cached_explanation(self, key):
         import json
-        with self._connect() as con:
+        with self._transaction() as con:
             row = con.execute("SELECT payload FROM ai_generic_cache WHERE cache_key=?", (key,)).fetchone()
         return json.loads(row[0]) if row else None
 
     def cache_explanation(self, key, payload):
         import json
-        with self._connect() as con:
-            con.execute("INSERT OR REPLACE INTO ai_generic_cache VALUES(?,?,?)",
+        with self._transaction() as con:
+            con.execute("INSERT INTO ai_generic_cache VALUES(?,?,?) ON CONFLICT(cache_key) DO UPDATE SET payload=excluded.payload, created_at=excluded.created_at",
                         (key, json.dumps(payload, ensure_ascii=False), datetime.now(timezone.utc).isoformat()))
             con.execute("""DELETE FROM ai_generic_cache WHERE cache_key IN (
                 SELECT cache_key FROM ai_generic_cache ORDER BY created_at DESC LIMIT -1 OFFSET 250

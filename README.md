@@ -25,6 +25,22 @@ python -m backend --port 8080 --db .data/raisa.sqlite3
 
 Aplicația este proiectată pentru un singur elev, pe un calculator de familie, și pornește pe interfața locală. Pentru utilizarea de la distanță, administratorul trebuie să asigure autentificarea, HTTPS și izolarea datelor (de exemplu, un tunel autentificat către calculatorul local). Nu publica direct baza de date sau serverul pe internet.
 
+## Găzduire pe Vercel
+
+Proiectul include aplicația Flask pentru Vercel, pe lângă serverul local. Versiunea online folosește un proiect protejat cu un cod de acces al familiei și o bază PostgreSQL persistentă (de exemplu, Neon din Vercel Marketplace). Conectează depozitul GitHub la Vercel și configurează în Production următoarele variabile:
+
+| Variabilă | Rol |
+| --- | --- |
+| `DATABASE_URL` | Conexiune PostgreSQL, furnizată de integrarea de baze de date |
+| `RAISA_ACCESS_CODE` | Codul privat de acces al familiei |
+| `RAISA_ADMIN_PIN` | Codul separat pentru Spațiul adultului |
+| `RAISA_SESSION_SECRET` | Secret aleatoriu lung pentru semnarea sesiunilor |
+| `OPENAI_API_KEY` | Cheia OpenAI, configurată exclusiv ca secret Vercel |
+| `OPENAI_MODEL` | Modelul AI ales |
+| `AI_GRADING_ENABLED` | `true` pentru evaluarea AI a textelor scrise |
+
+Cheile și codurile private se introduc prin setările Vercel, niciodată în fișierele Git. Baza online pornește cu banca de exerciții și un profil de progres nou. Fotografiile mai mari sunt comprimate în browser; pentru PDF sau mai multe atașamente, limita versiunii online este de aproximativ 3 MB de fișiere per cerere, din cauza dimensiunii maxime a solicitărilor Vercel. Poți analiza paginile separat.
+
 ## Cum se folosește
 
 - **Teorie**. Alege disciplina și capitolul. Lecțiile conțin explicații, concepte, exemple rezolvate, reprezentări vizuale, exerciții de înțelegere și legături spre exerciții adaptive.

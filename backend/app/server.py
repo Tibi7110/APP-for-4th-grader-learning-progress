@@ -125,91 +125,94 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def _api(self, method, path, data):
-        app = self.server.application
-        if path == '/api/health' and method == 'GET':
-            return {'ok': True}
-        if path == '/api/subjects' and method == 'GET':
-            return app.subjects()
-        if path == '/api/curriculum' and method == 'GET':
-            return {k: v for k, v in app.curriculum.data.items() if k != 'tests'}
-        if path.startswith('/api/lessons/') and method == 'GET':
-            return app.lesson(path.removeprefix('/api/lessons/'))
-        if path == '/api/practice/start' and method == 'POST':
-            return app.practice_start(data)
-        match_session = re.fullmatch(r'/api/practice/([a-f0-9]+)', path)
-        if match_session and method == 'GET':
-            return app.practice_get(match_session[1])
-        ocr = re.fullmatch(r'/api/(practice|tests)/([a-f0-9]+)/ocr', path)
-        if ocr and method == 'POST':
-            return app.ocr_answer(ocr[2], data, test=ocr[1] == 'tests')
-        match = re.fullmatch(r'/api/practice/([a-f0-9]+)/(?P<action>next|answer|hint|retry)', path)
-        if match:
-            session_id, action = match.groups()
-            if action == 'next' and method == 'GET':
-                return app.practice_next(session_id)
-            if action == 'retry' and method == 'POST':
-                return app.practice_next(session_id, retry=True)
-            if action == 'answer' and method == 'POST':
-                return app.practice_answer(session_id, data)
-            if action == 'hint' and method == 'POST':
-                return app.practice_hint(session_id)
-        if path == '/api/tests' and method == 'GET':
-            return app.tests()
-        if path == '/api/tests/start' and method == 'POST':
-            return app.test_start(data)
-        match = re.fullmatch(r'/api/tests/([a-f0-9]+)(?:/(results|answers|submit|analysis))?', path)
-        if match:
-            session_id, action = match.groups()
-            if not action and method == 'GET':
-                return app.test_get(session_id)
-            if action == 'answers' and method == 'PUT':
-                return app.test_save(session_id, data)
-            if action == 'submit' and method == 'POST':
-                return app.test_submit(session_id, data)
-            if action == 'results' and method == 'GET':
-                return app.test_results(session_id)
-            if action == 'analysis' and method == 'POST':
-                return app.test_analysis(session_id, data)
-        if path == '/api/progress' and method == 'GET':
-            return app.progress()
-        if path == '/api/progress/competencies' and method == 'GET':
-            return app.progress_competencies()
-        if path == '/api/admin/login' and method == 'POST':
-            with app.lock:
-                token = app.admin.login(data.get('pin'))
-            require(token, 'Cod de acces nevalid. Încearcă din nou mai târziu dacă ai mai multe încercări.', 401)
-            return {'token': token}
-        if path.startswith('/api/admin/'):
-            with app.lock:
-                require(app.admin.authorized(self.headers.get('Authorization')), 'Este necesar accesul unui adult.', 401)
-                if path == '/api/admin/settings' and method == 'GET':
-                    return app.admin.get()
-                if path == '/api/admin/settings' and method == 'PUT':
-                    return app.admin.update(data)
-                if path == '/api/admin/ai/usage' and method == 'GET':
-                    return app.usage.summary() if app.usage else {'requests': 0, 'input_tokens': 0, 'output_tokens': 0, 'estimated_cost': 0}
-                if path == '/api/admin/export' and method == 'GET':
-                    return app.export_progress()
-                if path == '/api/admin/progress' and method == 'DELETE':
-                    return app.delete_progress()
-                if path == '/api/admin/tests' and method == 'GET':
-                    return app.adult_tests()
-                if path == '/api/admin/practice-reviews' and method == 'GET':
-                    return app.practice_reviews()
-                match_review = re.fullmatch(r'/api/admin/practice-reviews/([0-9]+)', path)
-                if match_review and method == 'PUT':
-                    return app.grade_practice(int(match_review[1]), data)
-                match = re.fullmatch(r'/api/admin/tests/([a-f0-9]+)(/grade)?', path)
-                if match:
-                    if not match[2] and method == 'GET':
-                        return app.test_results(match[1])
-                    if match[2] and method == 'PUT':
-                        return app.adult_grade(match[1], data)
-                if path == '/api/admin/ai/test-connection' and method == 'POST':
-                    from .services.ai.tutor import test_connection
-                    settings = app.admin.get(private=True)
-                    return test_connection(settings, app.usage)
-        raise ApiError(404, 'Resursa nu a fost găsită.')
+        return dispatch_api(self.server.application, method, path, data, self.headers.get('Authorization'))
+
+
+def dispatch_api(app, method, path, data, authorization=None):
+    if path == '/api/health' and method == 'GET':
+        return {'ok': True}
+    if path == '/api/subjects' and method == 'GET':
+        return app.subjects()
+    if path == '/api/curriculum' and method == 'GET':
+        return {k: v for k, v in app.curriculum.data.items() if k != 'tests'}
+    if path.startswith('/api/lessons/') and method == 'GET':
+        return app.lesson(path.removeprefix('/api/lessons/'))
+    if path == '/api/practice/start' and method == 'POST':
+        return app.practice_start(data)
+    match_session = re.fullmatch(r'/api/practice/([a-f0-9]+)', path)
+    if match_session and method == 'GET':
+        return app.practice_get(match_session[1])
+    ocr = re.fullmatch(r'/api/(practice|tests)/([a-f0-9]+)/ocr', path)
+    if ocr and method == 'POST':
+        return app.ocr_answer(ocr[2], data, test=ocr[1] == 'tests')
+    match = re.fullmatch(r'/api/practice/([a-f0-9]+)/(?P<action>next|answer|hint|retry)', path)
+    if match:
+        session_id, action = match.groups()
+        if action == 'next' and method == 'GET':
+            return app.practice_next(session_id)
+        if action == 'retry' and method == 'POST':
+            return app.practice_next(session_id, retry=True)
+        if action == 'answer' and method == 'POST':
+            return app.practice_answer(session_id, data)
+        if action == 'hint' and method == 'POST':
+            return app.practice_hint(session_id)
+    if path == '/api/tests' and method == 'GET':
+        return app.tests()
+    if path == '/api/tests/start' and method == 'POST':
+        return app.test_start(data)
+    match = re.fullmatch(r'/api/tests/([a-f0-9]+)(?:/(results|answers|submit|analysis))?', path)
+    if match:
+        session_id, action = match.groups()
+        if not action and method == 'GET':
+            return app.test_get(session_id)
+        if action == 'answers' and method == 'PUT':
+            return app.test_save(session_id, data)
+        if action == 'submit' and method == 'POST':
+            return app.test_submit(session_id, data)
+        if action == 'results' and method == 'GET':
+            return app.test_results(session_id)
+        if action == 'analysis' and method == 'POST':
+            return app.test_analysis(session_id, data)
+    if path == '/api/progress' and method == 'GET':
+        return app.progress()
+    if path == '/api/progress/competencies' and method == 'GET':
+        return app.progress_competencies()
+    if path == '/api/admin/login' and method == 'POST':
+        with app.lock:
+            token = app.admin.login(data.get('pin'))
+        require(token, 'Cod de acces nevalid. Încearcă din nou mai târziu dacă ai mai multe încercări.', 401)
+        return {'token': token}
+    if path.startswith('/api/admin/'):
+        with app.lock:
+            require(app.admin.authorized(authorization), 'Este necesar accesul unui adult.', 401)
+            if path == '/api/admin/settings' and method == 'GET':
+                return app.admin.get()
+            if path == '/api/admin/settings' and method == 'PUT':
+                return app.admin.update(data)
+            if path == '/api/admin/ai/usage' and method == 'GET':
+                return app.usage.summary() if app.usage else {'requests': 0, 'input_tokens': 0, 'output_tokens': 0, 'estimated_cost': 0}
+            if path == '/api/admin/export' and method == 'GET':
+                return app.export_progress()
+            if path == '/api/admin/progress' and method == 'DELETE':
+                return app.delete_progress()
+            if path == '/api/admin/tests' and method == 'GET':
+                return app.adult_tests()
+            if path == '/api/admin/practice-reviews' and method == 'GET':
+                return app.practice_reviews()
+            match_review = re.fullmatch(r'/api/admin/practice-reviews/([0-9]+)', path)
+            if match_review and method == 'PUT':
+                return app.grade_practice(int(match_review[1]), data)
+            match = re.fullmatch(r'/api/admin/tests/([a-f0-9]+)(/grade)?', path)
+            if match:
+                if not match[2] and method == 'GET':
+                    return app.test_results(match[1])
+                if match[2] and method == 'PUT':
+                    return app.adult_grade(match[1], data)
+            if path == '/api/admin/ai/test-connection' and method == 'POST':
+                from .services.ai.tutor import test_connection
+                settings = app.admin.get(private=True)
+                return test_connection(settings, app.usage)
+    raise ApiError(404, 'Resursa nu a fost găsită.')
 
 
 def main():

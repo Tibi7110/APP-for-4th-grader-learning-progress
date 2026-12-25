@@ -47,16 +47,18 @@ class Settings(BaseModel):
 
 
 class AdultSettings:
-    def __init__(self, db, path):
+    def __init__(self, db, path, *, hosted=False):
         self.db = db
         self.path = Path(path)
+        self.hosted = hosted
         self.tokens = {}
         self.failed = []
         self.secret_path = self.path / 'openai-key'
         self.default = Settings(model=os.getenv('OPENAI_MODEL') or DEFAULT_MODEL, enabled=env_bool('AI_TUTOR_ENABLED', True),
                                 generation_enabled=env_bool('AI_GENERATION_ENABLED', True),
+                                grading_enabled=env_bool('AI_GRADING_ENABLED', False),
                                 daily_request_limit=int(os.getenv('AI_DAILY_REQUEST_LIMIT', '100'))).model_dump()
-        if self._get('admin_pin_hash') is None or os.getenv('RAISA_ADMIN_PIN'):
+        if not hosted and (self._get('admin_pin_hash') is None or os.getenv('RAISA_ADMIN_PIN')):
             pin = os.getenv('RAISA_ADMIN_PIN') or secrets.token_urlsafe(12)
             salt = secrets.token_hex(16)
             self._set('admin_pin_hash', salt + ':' + self._hash(pin, salt))
@@ -73,9 +75,29 @@ class AdultSettings:
         return load(row[0]) if row else None
 
     def _set(self, key, value):
-        self.db.execute('INSERT OR REPLACE INTO settings VALUES(?,?)', (key, dump(value)))
+        self.db.execute('INSERT INTO settings VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value', (key, dump(value)))
+
+    @staticmethod
+    def _sign_token(value):
+        return hmac.new(os.environ['RAISA_SESSION_SECRET'].encode(), value.encode(), hashlib.sha256).hexdigest()
+
+    def _hosted_login(self, pin):
+        now = time.time()
+        failures = [stamp for stamp in (self._get('hosted_admin_failed') or []) if now - stamp < 300]
+        if len(failures) >= 8 or not isinstance(pin, str) or len(pin) > 256:
+            return None
+        if not hmac.compare_digest(pin.encode(), os.environ['RAISA_ADMIN_PIN'].encode()):
+            self._set('hosted_admin_failed', [*failures, now])
+            self.db.commit()
+            return None
+        self._set('hosted_admin_failed', [])
+        self.db.commit()
+        value = f'{int(now + 3600)}.{secrets.token_urlsafe(24)}'
+        return f'{value}.{self._sign_token(value)}'
 
     def login(self, pin):
+        if self.hosted:
+            return self._hosted_login(pin)
         now = time.monotonic()
         self.failed = [t for t in self.failed if now - t < 300]
         if len(self.failed) >= 8 or not isinstance(pin, str) or len(pin) > 256:
@@ -93,11 +115,19 @@ class AdultSettings:
     def authorized(self, header):
         if not header or not header.startswith('Bearer '):
             return False
-        return self.tokens.get(header[7:], 0) > time.monotonic()
+        token = header[7:]
+        if self.hosted:
+            try:
+                expires, nonce, signature = token.split('.')
+                return (len(token) <= 150 and int(expires) > time.time() and
+                        hmac.compare_digest(signature, self._sign_token(f'{expires}.{nonce}')))
+            except (ValueError, TypeError):
+                return False
+        return self.tokens.get(token, 0) > time.monotonic()
 
     def key(self):
         key = os.getenv('OPENAI_API_KEY', '')
-        if not key and self.secret_path.exists():
+        if not self.hosted and not key and self.secret_path.exists():
             key = self.secret_path.read_text(encoding='utf-8').strip()
         return key
 
@@ -108,6 +138,8 @@ class AdultSettings:
             result['api_key'] = self.key()
         else:
             result['key_configured'] = bool(self.key())
+            if self.hosted:
+                result['key_managed_by_env'] = True
         return result
 
     def update(self, payload):
@@ -116,6 +148,7 @@ class AdultSettings:
         values = dict(payload)
         key = values.pop('api_key', None)
         values.pop('key_configured', None)
+        values.pop('key_managed_by_env', None)
         if 'reasoning_effort' in values and values['reasoning_effort'] is None:
             values['reasoning_effort'] = ''
         result = Settings.model_validate({**current, **values}).model_dump()
@@ -124,6 +157,8 @@ class AdultSettings:
         if key is not None:
             if not isinstance(key, str) or len(key) > 512 or '\n' in key or '\r' in key:
                 raise ValueError('Cheia API are un format nevalid.')
+            if self.hosted and key:
+                raise ValueError('Configurează cheia API în variabilele de mediu din Vercel.')
             if key:
                 temporary = self.path / 'openai-key.tmp'
                 fd = os.open(temporary, os.O_CREAT | os.O_WRONLY | os.O_TRUNC, 0o600)

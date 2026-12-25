@@ -8,6 +8,7 @@ const state = {
   practiceConfig: {}, testConfig: {},
 };
 let closeActiveCamera = null;
+const hosted = !['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname);
 const subjectNames = { math: 'Matematică', romanian: 'Limba și literatura română', mixed: 'Matematică și limba română' };
 const difficultyNames = ['Automată', 'Ușoară', 'De bază', 'Medie', 'Dificilă', 'De concurs'];
 const testTypes = {
@@ -41,6 +42,7 @@ function button(text, fn, cls = 'btn', attrs = {}) {
   return el('button', { type: 'button', class: cls, ...attrs, on: { click: fn } }, text);
 }
 function link(text, href, cls = 'btn secondary') { return el('a', { href, class: cls }, text); }
+if (hosted) document.querySelector('.sidebar-bottom')?.append(link('Ieșire din aplicație', '/logout', 'adult-link'));
 function card(...children) { return div('card', children); }
 function field(label, input, help) {
   if (!input.id) input.id = `f-${crypto.randomUUID?.() || Math.random().toString(36).slice(2)}`;
@@ -405,7 +407,25 @@ function normalizeOptions(options) {
 const OCR_WRITTEN_TYPES = new Set(['number', 'numeric', 'fraction', 'short_text', 'grammar', 'fill_blank', 'composition', 'reasoning', 'reading', 'multi_step', 'long_text', 'open_text', 'open_ended']);
 const OCR_LONG_TYPES = new Set(['composition', 'reasoning', 'reading', 'multi_step', 'long_text', 'open_text', 'open_ended']);
 
-function encodeAttachment(file) {
+async function optimizeOnlinePhoto(file) {
+  if (!hosted || file.size < 900000 || !file.type.startsWith('image/') || !window.createImageBitmap) return file;
+  try {
+    const bitmap = await createImageBitmap(file);
+    const canvas = document.createElement('canvas');
+    const scale = Math.min(1, 2000 / Math.max(bitmap.width, bitmap.height));
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.88));
+    return blob && blob.size < file.size ? new File([blob], 'fotografie.jpg', { type: 'image/jpeg' }) : file;
+  } catch { return file; }
+}
+async function encodeAttachment(file) {
+  file = await optimizeOnlinePhoto(file);
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve({ name: file.name, data: String(reader.result).split(',', 2)[1] });
@@ -427,7 +447,7 @@ function attachmentControl(question, path, applyAnswer, isEmpty) {
   const cameraPreview = div('ocr-camera', video, div('btn-row', capture, button('Închide camera', () => { closeCamera(); status.textContent = ''; }, 'btn secondary')));
   cameraPreview.hidden = true;
   const panel = div('ocr-panel', div('ocr-heading', el('strong', {}, 'Sau încarcă rezolvarea scrisă'), div('ocr-actions', attach, camera)),
-    p('JPG, PNG, WebP, PDF, DOCX sau TXT · maximum 3 fișiere. Fotografiile și PDF-urile sunt analizate de AI; atașează doar rezolvarea, fără date personale.', 'small muted'), files, cameraFile, cameraPreview, status, preview);
+    p(`JPG, PNG, WebP, PDF, DOCX sau TXT · maximum 3 fișiere${hosted ? ', aproximativ 3 MB după comprimare' : ''}. Fotografiile și PDF-urile sunt analizate de AI; atașează doar rezolvarea, fără date personale.`, 'small muted'), files, cameraFile, cameraPreview, status, preview);
 
   function closeCamera() {
     cameraVersion++;
@@ -496,6 +516,7 @@ function attachmentControl(question, path, applyAnswer, isEmpty) {
     status.textContent = 'Se citește rezolvarea…';
     try {
       const encoded = await Promise.all(selected.map(encodeAttachment));
+      if (hosted && encoded.reduce((sum, item) => sum + item.data.length, 0) > 4000000) throw new Error('Atașamentele depășesc limita versiunii online. Trimite fotografiile separat sau alege un document mai mic.');
       const result = await api(path, { method: 'POST', body: { question_id: question.id, files: encoded } });
       if (!panel.isConnected || result.question_id !== question.id) return;
       const canUse = Boolean(result.answer || result.reasoning);
@@ -1069,7 +1090,7 @@ async function showAdmin() {
   const grading = checkField('Permite evaluarea asistată AI a răspunsurilor deschise', ai.grading_enabled, 'Trimite textele fără date personale detectabile pentru analiză și punctaj pe criterii.');
   const provider = select([['openai', 'OpenAI']], ai.provider || 'openai');
   const model = input({ value: ai.model || '', placeholder: 'gpt-4.1-nano', autocomplete: 'off' });
-  const key = input({ type: 'password', placeholder: ai.key_configured ? 'Cheie configurată' : 'Introdu o cheie API', autocomplete: 'new-password' });
+  const key = input({ type: 'password', placeholder: ai.key_configured ? 'Cheie configurată' : 'Introdu o cheie API', autocomplete: 'new-password', disabled: ai.key_managed_by_env });
   const effort = select([['', 'Implicit'], ['none', 'Fără'], ['minimal', 'Minim'], ['low', 'Redus'], ['medium', 'Mediu'], ['high', 'Ridicat'], ['xhigh', 'Foarte ridicat']], ai.reasoning_effort || '');
   const output = numberInput(ai.max_output_tokens ?? 1200, 128, 16000);
   const timeout = numberInput(ai.timeout ?? 30, 1, 120, 0.1);
@@ -1084,7 +1105,7 @@ async function showAdmin() {
   const status = div('status', ai.key_configured ? 'Există o cheie API configurată pe server.' : 'Aplicația poate fi folosită fără cheie API.');
   const form = el('form', { class: 'card admin-settings' }, heading(2, 'Configurarea tutorului AI'), status,
     enabled.wrapper, generation.wrapper, grading.wrapper,
-    div('selection-grid', field('Furnizor API', provider), field('Model', model), field('Cheie API', key, 'Cheia este transmisă doar serverului local și nu este afișată ulterior.'), field('Efort de raționament', effort, 'În funcție de opțiunile modelului selectat.'), field('Număr maxim de tokenuri de ieșire', output), field('Termen de răspuns (secunde)', timeout), field('Număr maxim de reîncercări', retries), field('Limită zilnică de cereri', daily), field('Buget estimat (USD)', budget, 'Valoarea 0 dezactivează plafonul de cost. Limita zilnică de cereri rămâne activă.'), field('Cost intrare per milion de tokenuri (USD)', inputPrice, 'Introdu tariful modelului pentru a estima costurile.'), field('Cost ieșire per milion de tokenuri (USD)', outputPrice, 'Valoarea 0 indică un tarif necunoscut pentru estimare.')),
+    div('selection-grid', field('Furnizor API', provider), field('Model', model), field('Cheie API', key, ai.key_managed_by_env ? 'Cheia se gestionează în variabilele private din Vercel.' : 'Cheia este transmisă doar serverului local și nu este afișată ulterior.'), field('Efort de raționament', effort, 'În funcție de opțiunile modelului selectat.'), field('Număr maxim de tokenuri de ieșire', output), field('Termen de răspuns (secunde)', timeout), field('Număr maxim de reîncercări', retries), field('Limită zilnică de cereri', daily), field('Buget estimat (USD)', budget, 'Valoarea 0 dezactivează plafonul de cost. Limita zilnică de cereri rămâne activă.'), field('Cost intrare per milion de tokenuri (USD)', inputPrice, 'Introdu tariful modelului pentru a estima costurile.'), field('Cost ieșire per milion de tokenuri (USD)', outputPrice, 'Valoarea 0 indică un tarif necunoscut pentru estimare.')),
     heading(3, 'Recapitulare'), field('Intervale de repetare (zile)', intervals, 'Separă numerele prin virgule.'),
     div('btn-row', saveButton, button('Testează conexiunea', event => busy(event.currentTarget, async () => {
       const response = await api('/admin/ai/test-connection', { method: 'POST', adult: true, body: {} });

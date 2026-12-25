@@ -47,22 +47,24 @@ def clean_answer(data):
 
 
 class Application:
-    def __init__(self, db_path, knowledge_path=None):
-        self.curriculum = Curriculum(knowledge_path) if knowledge_path else Curriculum()
+    def __init__(self, db_path, knowledge_path=None, *, database=None, curriculum=None, hosted=False, usage_tracker=None):
+        self.curriculum = curriculum or (Curriculum(knowledge_path) if knowledge_path else Curriculum())
         self.db_path = Path(db_path)
-        self.db = connect(db_path)
+        self.db = database if database is not None else connect(db_path)
         self.lock = threading.RLock()
-        seed(self.db, self.curriculum)
-        self.admin = AdultSettings(self.db, self.db_path.parent)
+        self.hosted = hosted
+        if not hosted:
+            seed(self.db, self.curriculum)
+        self.admin = AdultSettings(self.db, self.db_path.parent, hosted=hosted)
         # A committed submission remains recoverable if the previous server stopped during an AI request.
-        self.db.execute('UPDATE practice_sessions SET working=0')
+        self.db.execute('UPDATE practice_sessions SET working=0 WHERE working=1')
         self.db.commit()
         try:
             from .services.ai.usage_tracker import UsageTracker
-            self.usage = UsageTracker(str(db_path))
+            self.usage = usage_tracker if hosted else UsageTracker(str(db_path))
             from .services.ai.prompts import PROMPT_VERSION
             with self.db:
-                self.db.execute('INSERT OR REPLACE INTO prompt_versions VALUES(?,?)', (PROMPT_VERSION, now()))
+                self.db.execute('INSERT INTO prompt_versions VALUES(?,?) ON CONFLICT(version) DO UPDATE SET last_used=excluded.last_used', (PROMPT_VERSION, now()))
         except ImportError:
             self.usage = None
 
@@ -77,7 +79,7 @@ class Application:
         lesson = self.curriculum.lessons.get(lesson_id)
         require(lesson is not None, 'Lecția nu a fost găsită.', 404)
         with self.lock, self.db:
-            self.db.execute('INSERT OR REPLACE INTO lesson_views VALUES(?,?,?)', (lesson_id, lesson['competency'], now()))
+            self.db.execute('INSERT INTO lesson_views VALUES(?,?,?) ON CONFLICT(lesson_id) DO UPDATE SET competency=excluded.competency, viewed_at=excluded.viewed_at', (lesson_id, lesson['competency'], now()))
         return lesson
 
     def _profile(self):
@@ -307,8 +309,8 @@ class Application:
             self.db.execute('UPDATE attempts SET feedback=? WHERE submission_id=?', (dump(response), submission_id))
             recorded_hint = None
             if response.get('hint'):
-                cursor = self.db.execute('INSERT INTO hint_history(session_id,question_id,hint,created_at) VALUES(?,?,?,?)', (session_id, question['id'], response['hint'], now()))
-                recorded_hint = cursor.lastrowid
+                cursor = self.db.execute('INSERT INTO hint_history(session_id,question_id,hint,created_at) VALUES(?,?,?,?) RETURNING id', (session_id, question['id'], response['hint'], now()))
+                recorded_hint = cursor.fetchone()[0]
                 self.db.execute('UPDATE practice_sessions SET hints=hints+1 WHERE id=?', (session_id,))
             if correct is False:
                 self._mistake(question['competency'], 'invalid_reasoning' if invalid_reasoning else 'unclassified')
@@ -356,7 +358,7 @@ class Application:
 
     def _mistake(self, competency, category):
         self.db.execute('''INSERT INTO misconceptions VALUES(?,?,1,?) ON CONFLICT(competency,error_category)
-            DO UPDATE SET count=count+1,last_seen=excluded.last_seen''', (competency, category, now()))
+            DO UPDATE SET count=misconceptions.count+1,last_seen=excluded.last_seen''', (competency, category, now()))
 
     def _lesson_id(self, competency):
         lessons = self.curriculum.competencies.get(competency, {}).get('lessons', [])
@@ -579,7 +581,7 @@ class Application:
 
     def progress(self):
         with self.lock:
-            count, correct = self.db.execute('SELECT count(*),coalesce(sum(correct=1),0) FROM attempts').fetchone()
+            count, correct = self.db.execute('SELECT count(*),coalesce(sum(CASE WHEN correct=1 THEN 1 ELSE 0 END),0) FROM attempts').fetchone()
             completed = self.db.execute('SELECT count(*) FROM test_sessions WHERE submitted_at IS NOT NULL').fetchone()[0]
             lessons = self.db.execute('SELECT count(*) FROM lesson_views').fetchone()[0]
             due = self.db.execute('SELECT count(*) FROM mastery WHERE due_at<=?', (now(),)).fetchone()[0]
@@ -610,7 +612,8 @@ class Application:
                     self.db.execute(f'DELETE FROM {table}')
                 self.db.execute("DELETE FROM validation_records WHERE exercise_id LIKE 'gen-%'")
                 self.db.execute("DELETE FROM exercises WHERE id LIKE 'gen-%'")
-            self.db.execute('PRAGMA wal_checkpoint(TRUNCATE)')
+            if not self.hosted:
+                self.db.execute('PRAGMA wal_checkpoint(TRUNCATE)')
             return {'ok': True}
 
     def test_analysis(self, session_id, data):

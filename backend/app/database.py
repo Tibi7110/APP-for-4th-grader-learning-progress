@@ -64,17 +64,17 @@ def connect(path):
 def seed(db, curriculum):
     with db:
         for competency in curriculum.competencies.values():
-            db.execute('INSERT OR REPLACE INTO competencies VALUES(?,?,?,?)',
+            db.execute('INSERT INTO competencies VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET subject=excluded.subject, topic=excluded.topic, data=excluded.data',
                        (competency['id'], competency['subject'], competency['topic'], dump(competency)))
             db.execute('DELETE FROM prerequisites WHERE competency=?', (competency['id'],))
             for prerequisite in competency.get('prerequisites', []):
-                db.execute('INSERT OR IGNORE INTO prerequisites VALUES(?,?)', (competency['id'], prerequisite))
+                db.execute('INSERT INTO prerequisites VALUES(?,?) ON CONFLICT DO NOTHING', (competency['id'], prerequisite))
         for lesson in curriculum.lessons.values():
-            db.execute('INSERT OR REPLACE INTO lessons VALUES(?,?,?)', (lesson['id'], lesson['competency'], dump(lesson)))
+            db.execute('INSERT INTO lessons VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET competency=excluded.competency, data=excluded.data', (lesson['id'], lesson['competency'], dump(lesson)))
         for question in curriculum.exercises:
             store_question(db, question)
         for test in curriculum.tests:
-            db.execute('INSERT OR REPLACE INTO test_definitions VALUES(?,?)', (test['id'], dump(test)))
+            db.execute('INSERT INTO test_definitions VALUES(?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data', (test['id'], dump(test)))
 
 
 def exercise_fingerprint(question):
@@ -90,7 +90,7 @@ def exercise_fingerprint(question):
 
 
 def store_question(db, question):
-    db.execute('INSERT OR REPLACE INTO exercises(id,competency,data,fingerprint) VALUES(?,?,?,?)',
+    db.execute('INSERT INTO exercises(id,competency,data,fingerprint) VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET competency=excluded.competency, data=excluded.data, fingerprint=excluded.fingerprint',
                (question['id'], question['competency'], dump(question), exercise_fingerprint(question)))
-    db.execute('INSERT OR REPLACE INTO validation_records VALUES(?,?,?,?)',
+    db.execute('INSERT INTO validation_records VALUES(?,?,?,?) ON CONFLICT(exercise_id) DO UPDATE SET status=excluded.status, provenance=excluded.provenance, validated_at=excluded.validated_at',
                (question['id'], question.get('validation_status', 'unknown'), dump(question.get('provenance', 'local')), now()))

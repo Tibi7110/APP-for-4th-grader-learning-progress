@@ -1,0 +1,13 @@
+.git/
+.data/
+.venv/
+.env*
+.aws/
+.agents/
+.codex/
+.vercel/
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+frontend/node_modules/
+tests/
