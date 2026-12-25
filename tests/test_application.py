@@ -183,7 +183,8 @@ class ApplicationTests(unittest.TestCase):
             self.assertTrue(result['ai_used'])
             self.assertEqual(self.app.practice_reviews()['reviews'][0]['ai_evaluation'], result['ai_evaluation'])
 
-            test = self.app.test_start({'subject': 'romanian', 'topics': ['romanian.writing'], 'count': 50})
+            with patch.object(self.app.curriculum, 'candidates', return_value=[question]):
+                test = self.app.test_start({'subject': 'romanian', 'topics': ['romanian.writing'], 'count': 1})
             self.app.test_save(test['session_id'], {'question_id': question['id'], 'answer': answer})
             result = self.app.test_submit(test['session_id'])
             review = next(item for item in result['review'] if item['question']['id'] == question['id'])
@@ -253,9 +254,10 @@ class ApplicationTests(unittest.TestCase):
             self.assertTrue(result['correct'])
             self.assertEqual(self.app.progress()['correct_attempts'], 1)
 
-            test = self.app.test_start({'subject': 'math', 'topics': ['math.measurement'], 'count': 50})
             written = {'math.measurement.conversions.02': 'două mii trei sute cincizeci',
                        'math.measurement.time_money.01': 'o sută treizeci și cinci'}
+            with patch.object(self.app.curriculum, 'candidates', return_value=[self.app.curriculum.questions[qid] for qid in written]):
+                test = self.app.test_start({'subject': 'math', 'topics': ['math.measurement'], 'count': 2})
             for public in test['questions']:
                 q = self.app.curriculum.questions[public['id']]
                 self.app.test_save(test['session_id'], {'question_id': q['id'], 'answer': written.get(q['id'], q['answer'])})
@@ -285,6 +287,15 @@ class ApplicationTests(unittest.TestCase):
             session = self.app.test_start({'test_id': definition['id']})
         self.assertEqual([q['id'] for q in session['questions']], list(reversed(definition['question_ids'])))
         self.assertEqual(self.app.test_get(session['session_id'])['questions'], session['questions'])
+
+    def test_admission_defaults_to_difficult_exercises(self):
+        practice = self.app.practice_start({'subject': 'math', 'mode': 'admission'})
+        self.assertEqual(practice['question']['difficulty'], 4)
+        easy = self.app.practice_start({'subject': 'math', 'mode': 'admission', 'difficulty': 1})
+        self.assertEqual(easy['question']['difficulty'], 1)
+        test = self.app.test_start({'subject': 'math', 'type': 'admission', 'count': 10})
+        self.assertEqual(len(test['questions']), 10)
+        self.assertTrue(all(q['difficulty'] == 4 for q in test['questions']))
 
 
 if __name__ == '__main__':

@@ -131,14 +131,14 @@ class Application:
     def _candidates(self, subject, topic, competency, mode):
         candidates = self.curriculum.candidates(subject, topic, competency)
         # Previously generated, validated exercises remain available after restarting.
-        for row in self.db.execute('SELECT id,data FROM exercises'):
-            if row['id'] in self.curriculum.questions:
-                continue
-            q = load(row['data'])
-            if q.get('validation_status') != 'verified':
-                continue
-            if q['subject'] == subject and (not topic or q['topic'] == topic) and (not competency or q['competency'] == competency):
-                candidates.append(q)
+        extra_ids = [row['id'] for row in self.db.execute('SELECT id FROM exercises') if row['id'] not in self.curriculum.questions]
+        for offset in range(0, len(extra_ids), 250):
+            batch = extra_ids[offset:offset+250]
+            placeholders = ','.join('?' for _ in batch)
+            for row in self.db.execute(f'SELECT data FROM exercises WHERE id IN ({placeholders})', batch):
+                q = load(row['data'])
+                if q.get('validation_status') == 'verified' and q['subject'] == subject and (not topic or q['topic'] == topic) and (not competency or q['competency'] == competency):
+                    candidates.append(q)
         if mode and mode not in ('standard', 'auto', 'mixed', 'none'):
             school_ids = {qid for test in self.curriculum.tests if mode in (test['id'], test.get('school'), test.get('school_id'), test.get('type')) for qid in test.get('question_ids', [])}
             school_competencies = {self.curriculum.questions[qid]['competency'] for qid in school_ids if qid in self.curriculum.questions and self.curriculum.questions[qid]['subject'] == subject}
@@ -166,6 +166,8 @@ class Application:
         require(not topic or any(c['subject'] == subject and c['topic'] == topic for c in self.curriculum.competencies.values()), 'Tema nu este disponibilă.')
         require(not competency or (competency in self.curriculum.competencies and self.curriculum.competencies[competency]['subject'] == subject), 'Competență nevalidă.')
         require(mode is None or isinstance(mode, str), 'Mod nevalid.')
+        if difficulty == 'auto' and (mode == 'admission' or any(t.get('id') == mode and t.get('type') == 'admission' for t in self.curriculum.tests)):
+            difficulty = 4
         with self.lock, self.db:
             question = self._select(subject, topic, competency, difficulty, mode)
             session_id = new_id()
@@ -418,6 +420,8 @@ class Application:
                 difficulty = data.get('difficulty') or 'auto'
                 if difficulty != 'auto':
                     difficulty = integer(difficulty, 1, 5, 'dificultate')
+                elif kind == 'admission':
+                    difficulty = 4
                 topics = data.get('topics') or []
                 require(isinstance(topics, list) and all(isinstance(t, str) for t in topics), 'Tematică nevalidă.')
                 questions = [q for q in self.curriculum.candidates(subject) if not topics or q['topic'] in topics]

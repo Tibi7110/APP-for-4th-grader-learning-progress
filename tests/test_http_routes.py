@@ -138,7 +138,8 @@ class HTTPTests(unittest.TestCase):
             self.assertEqual(calls, [OCRResponse, GradeResponse])
             self.assertEqual(self.request('POST', path + '/ocr', {'question_id': q['id'], 'files': []})[0], 409)
 
-            status, test = self.request('POST', '/api/tests/start', {'subject': 'romanian', 'topics': ['romanian.writing'], 'count': 50})
+            with patch.object(self.app.curriculum, 'candidates', return_value=[q]):
+                status, test = self.request('POST', '/api/tests/start', {'subject': 'romanian', 'topics': ['romanian.writing'], 'count': 1})
             self.assertEqual(status, 200)
             path = f"/api/tests/{test['session_id']}"
             text = base64.b64encode(written.encode()).decode('ascii')

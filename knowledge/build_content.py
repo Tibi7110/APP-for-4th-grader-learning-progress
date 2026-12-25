@@ -907,6 +907,8 @@ for competency, visual in geometry_examples.items():
 if __name__ == '__main__':
     from extra_content import extend_bank
     extend_bank(competencies, exercises, q)
+    from expanded_content import expand_bank
+    expand_bank(competencies, exercises, q, tests)
     curriculum={'subjects':subjects,'sources':list(SOURCES.values()),'tests':tests}
     for filename, data in [('curriculum.json',curriculum),('exercises.json',exercises)]:
         (ROOT / filename).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

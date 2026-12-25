@@ -45,7 +45,8 @@ class PostgresIntegrationTests(unittest.TestCase):
                 app.grade_practice(review['id'], {'assessment': 'correct'})
                 self.assertEqual(db.execute('SELECT correct FROM attempts WHERE id=?', (review['id'],)).fetchone()[0], 1)
 
-                test = app.test_start({'subject': 'romanian', 'topics': ['romanian.writing'], 'count': 50})
+                with patch.object(curriculum, 'candidates', return_value=[written]):
+                    test = app.test_start({'subject': 'romanian', 'topics': ['romanian.writing'], 'count': 1})
                 app.test_save(test['session_id'], {'question_id': written['id'], 'answer': answer})
                 self.assertEqual(app.test_get(test['session_id'])['answers'][written['id']]['answer'], answer)
                 result = app.test_submit(test['session_id'])
