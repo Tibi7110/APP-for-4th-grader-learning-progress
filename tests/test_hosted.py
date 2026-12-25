@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import app as hosted
-from backend.app.application import Application
+from backend.app.application import Application, stored_correctness
 from backend.app.postgres import Row
 from backend.app.settings import AdultSettings
 
@@ -69,6 +69,13 @@ class HostedTests(unittest.TestCase):
         self.assertEqual(row[0], 7)
         self.assertEqual(row['value'], 'text')
         self.assertEqual(dict(row), {'id': 7, 'value': 'text'})
+
+    def test_correctness_is_integer_or_null_at_database_boundary(self):
+        self.assertIs(type(stored_correctness(True)), int)
+        self.assertIs(type(stored_correctness(False)), int)
+        self.assertEqual(stored_correctness(True), 1)
+        self.assertEqual(stored_correctness(False), 0)
+        self.assertIsNone(stored_correctness(None))
 
 
 if __name__ == '__main__':

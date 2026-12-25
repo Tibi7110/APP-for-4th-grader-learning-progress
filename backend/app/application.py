@@ -46,6 +46,12 @@ def clean_answer(data):
     return answer, reasoning
 
 
+def stored_correctness(correct):
+    # Both database schemas store correctness as an integer, or NULL for a
+    # response awaiting review. PostgreSQL requires the explicit conversion.
+    return None if correct is None else int(correct)
+
+
 class Application:
     def __init__(self, db_path, knowledge_path=None, *, database=None, curriculum=None, hosted=False, usage_tracker=None):
         self.curriculum = curriculum or (Curriculum(knowledge_path) if knowledge_path else Curriculum())
@@ -292,7 +298,7 @@ class Application:
                 response['lesson_id'] = self._lesson_id(question['competency'])
             needs_ai = bool(settings['enabled'] and settings['model'] and settings['api_key'] and (correct is False or (correct is None and settings['grading_enabled'])))
             self.db.execute('''INSERT INTO attempts(session_id,question_id,competency,answer,reasoning,correct,attempt_number,hints,submission_id,feedback,created_at)
-                VALUES(?,?,?,?,?,?,?,?,?,?,?)''', (session_id, question['id'], question['competency'], dump(answer), reasoning, correct, number, session['hints'], submission_id, dump(response), now()))
+                VALUES(?,?,?,?,?,?,?,?,?,?,?)''', (session_id, question['id'], question['competency'], dump(answer), reasoning, stored_correctness(correct), number, session['hints'], submission_id, dump(response), now()))
             next_state = 'resolved' if correct is not False or reveal else 'active'
             preferred = question['competency'] if reveal or number > 1 else None
             return_competency = session.get('return_competency')
@@ -520,7 +526,7 @@ class Application:
                 if correct is False:
                     self._mistake(question['competency'], 'unclassified')
                 self.db.execute('''INSERT INTO attempts(session_id,question_id,competency,answer,reasoning,correct,attempt_number,hints,submission_id,created_at)
-                    VALUES(?,?,?,?,?,?,1,0,?,?)''', (session_id, question['id'], question['competency'], dump(answer), reasoning, correct, new_id(), now()))
+                    VALUES(?,?,?,?,?,?,1,0,?,?)''', (session_id, question['id'], question['competency'], dump(answer), reasoning, stored_correctness(correct), new_id(), now()))
                 review.append({'question': public_question(question, self.curriculum.questions), 'answer': answer, 'reasoning': reasoning, 'correct': correct,
                                'expected_answer': question.get('answer'), 'feedback': feedback, 'solution': question.get('solution', []),
                                'rubric': question.get('rubric'), 'points': points, 'max_points': maximum,
@@ -693,7 +699,7 @@ class Application:
                     unseen = self._unseen(question['id'], row['id'])
                     update_mastery(self.db, question['competency'], correct=item['correct'], attempts=1, hints=0, difficulty=question['difficulty'], independent=True, unseen=unseen, intervals=self.admin.get()['review_intervals'])
                 if row:
-                    self.db.execute('UPDATE attempts SET correct=? WHERE id=?', (item['correct'], row['id']))
+                    self.db.execute('UPDATE attempts SET correct=? WHERE id=?', (stored_correctness(item['correct']), row['id']))
                 self.db.execute('UPDATE test_sessions SET results=? WHERE id=?', (dump(result), session_id))
                 return result
             points = data.get('points')
@@ -716,7 +722,7 @@ class Application:
                 unseen = self._unseen(question['id'], row['id'])
                 update_mastery(self.db, question['competency'], correct=item['correct'], attempts=1, hints=0, difficulty=question['difficulty'], independent=True, unseen=unseen, intervals=self.admin.get()['review_intervals'])
             if row:
-                self.db.execute('UPDATE attempts SET correct=? WHERE id=?', (item['correct'], row['id']))
+                self.db.execute('UPDATE attempts SET correct=? WHERE id=?', (stored_correctness(item['correct']), row['id']))
             self.db.execute('UPDATE test_sessions SET results=? WHERE id=?', (dump(result), session_id))
             return result
 
@@ -756,7 +762,7 @@ class Application:
                                    intervals=self.admin.get()['review_intervals'])
             result.update(correct=correct, human_assessment=assessment, score_kind='human_verified', mastery=score,
                           feedback=comment or 'Răspunsul a fost verificat de un adult.')
-            self.db.execute('UPDATE attempts SET correct=?,feedback=? WHERE id=?', (correct, dump(result), attempt_id))
+            self.db.execute('UPDATE attempts SET correct=?,feedback=? WHERE id=?', (stored_correctness(correct), dump(result), attempt_id))
             if not correct:
                 self._mistake(question['competency'], 'incomplete_reasoning' if assessment == 'partial' else 'unclassified')
             return {'ok': True}
