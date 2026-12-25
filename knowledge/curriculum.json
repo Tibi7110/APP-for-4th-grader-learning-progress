@@ -1,0 +1,3803 @@
+{
+  "subjects": [
+    {
+      "id": "math",
+      "name": "Matematică",
+      "chapters": [
+        {
+          "id": "math.number_chapter",
+          "title": "Numere și operații",
+          "topics": [
+            {
+              "id": "math.numbers",
+              "title": "Numere naturale",
+              "competencies": [
+                {
+                  "id": "math.numbers.place_value",
+                  "title": "Citirea, scrierea și descompunerea numerelor",
+                  "prerequisites": [],
+                  "lessons": [
+                    {
+                      "id": "math.numbers.place_value.lesson",
+                      "title": "Citirea, scrierea și descompunerea numerelor",
+                      "explanation": "Folosim zece cifre, de la 0 la 9. Locul unei cifre îi arată valoarea. În clasa a III-a lucrăm până la 10 000, iar în clasa a IV-a până la 1 000 000. Citim numerele de la stânga la dreapta, pe clase de câte trei ordine (milioane, mii, unități). Cifra 0 poate arăta că un ordin lipsește.",
+                      "definitions": [
+                        "Ordine: unități, zeci, sute, unități de mii, zeci de mii, sute de mii.",
+                        "O mie = 10 sute. Un milion = 1 000 de mii."
+                      ],
+                      "visuals": [
+                        {
+                          "type": "table",
+                          "headers": [
+                            "Sute de mii",
+                            "Zeci de mii",
+                            "Mii",
+                            "Sute",
+                            "Zeci",
+                            "Unități"
+                          ],
+                          "rows": [
+                            [
+                              "2",
+                              "4",
+                              "5",
+                              "7",
+                              "8",
+                              "1"
+                            ]
+                          ]
+                        }
+                      ],
+                      "worked_examples": [
+                        {
+                          "question": "Ce valoare are cifra 4 în numărul 245 781?",
+                          "steps": [
+                            "Cifra 4 se află la ordinul zecilor de mii.",
+                            "4 × 10 000 = 40 000."
+                          ],
+                          "answer": 40000
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Confundarea cifrei cu valoarea sa; în 352, cifra 5 are valoarea 50.",
+                        "Omiterea zerourilor la ordinele care lipsesc."
+                      ],
+                      "strategies": [
+                        "Scrie cifrele într-un tabel pe ordine.",
+                        "Adună valorile cifrelor pentru verificare."
+                      ],
+                      "comprehension": [
+                        "Câte unități valorează cifra 7 din 372 051?"
+                      ],
+                      "challenges": [
+                        "Scrie numărul format din 5 sute de mii, 2 mii și 8 unități.",
+                        "Scrie cu cifre: patru sute treizeci și două de mii o sută șapte.",
+                        "Câte zeci întregi are numărul 3 478?"
+                      ],
+                      "prerequisites": [],
+                      "practice_competency": "math.numbers.place_value",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "2.1"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "math.numbers.compare",
+                  "title": "Compararea și ordonarea numerelor",
+                  "prerequisites": [
+                    "math.numbers.place_value"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.numbers.compare.lesson",
+                      "title": "Compararea și ordonarea numerelor",
+                      "explanation": "Un număr natural cu mai multe cifre este mai mare dacă este scris fără zerouri inutile la început. Dacă două numere au același număr de cifre, le comparăm de la stânga, până la prima cifră diferită. Pe axa numerelor, valorile cresc spre dreapta.",
+                      "definitions": [
+                        "< înseamnă mai mic decât; > mai mare decât; = egal cu.",
+                        "Crescător înseamnă de la mic la mare; descrescător invers."
+                      ],
+                      "visuals": [
+                        {
+                          "type": "number_line",
+                          "start": 0,
+                          "end": 10,
+                          "step": 1,
+                          "marked": [
+                            3,
+                            7
+                          ]
+                        }
+                      ],
+                      "worked_examples": [
+                        {
+                          "question": "Care este mai mare: 105 092 sau 105 902?",
+                          "steps": [
+                            "Primele trei cifre sunt egale.",
+                            "La sute, 9 > 0, deci 105 902 este mai mare."
+                          ],
+                          "answer": "105 902"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Compararea numai după ultima cifră.",
+                        "Inversarea sensului semnului <."
+                      ],
+                      "strategies": [
+                        "Privește mai întâi ordinul cel mai mare.",
+                        "Scrie numerele pe o axă."
+                      ],
+                      "comprehension": [
+                        "Alege numărul cel mai mic."
+                      ],
+                      "challenges": [
+                        "Ordonează crescător numerele 470, 407, 740, 704.",
+                        "Alege semnul potrivit: 200 010 … 200 001."
+                      ],
+                      "prerequisites": [
+                        "math.numbers.place_value"
+                      ],
+                      "practice_competency": "math.numbers.compare",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "2.2",
+                    "2.3"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "math.numbers.rounding",
+                  "title": "Rotunjirea numerelor naturale",
+                  "prerequisites": [
+                    "math.numbers.place_value",
+                    "math.numbers.compare"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.numbers.rounding.lesson",
+                      "title": "Rotunjirea numerelor naturale",
+                      "explanation": "Rotunjirea ne dă o valoare apropiată de numărul inițial. La zeci, privim cifra unităților; la sute, cifra zecilor; la mii, cifra sutelor. Dacă cifra examinată este 0–4, păstrăm cifra ordinului la care rotunjim. Dacă este 5–9, mărim cu o unitate cifra acelui ordin. Cifrele din dreapta devin 0.",
+                      "definitions": [
+                        "Rotunjirea la cel mai apropiat multiplu de 10, 100, 1 000.",
+                        "La distanțe egale alegem multiplul mai mare."
+                      ],
+                      "visuals": [
+                        {
+                          "type": "number_line",
+                          "start": 1700,
+                          "end": 1800,
+                          "step": 10,
+                          "marked": [
+                            1768
+                          ]
+                        }
+                      ],
+                      "worked_examples": [
+                        {
+                          "question": "Rotunjește 1 768 la sute.",
+                          "steps": [
+                            "Numărul este între 1 700 și 1 800.",
+                            "Cifra zecilor este 6, deci rotunjim la 1 800."
+                          ],
+                          "answer": 1800
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Rotunjirea după o cifră de ordin nepotrivit.",
+                        "Uitarea trecerii la ordinul următor, de exemplu 9 980 → 10 000 la mii."
+                      ],
+                      "strategies": [
+                        "Găsește vecinii multipli și compară distanțele.",
+                        "Folosește estimarea pentru a verifica un calcul."
+                      ],
+                      "comprehension": [
+                        "Rotunjește 23 499 la mii."
+                      ],
+                      "challenges": [
+                        "Rotunjește 69 501 la mii.",
+                        "Rotunjește 8 995 la zeci."
+                      ],
+                      "prerequisites": [
+                        "math.numbers.place_value",
+                        "math.numbers.compare"
+                      ],
+                      "practice_competency": "math.numbers.rounding",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "2.1",
+                    "2.3"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "math.numbers.roman",
+                  "title": "Numere scrise cu cifre romane",
+                  "prerequisites": [
+                    "math.numbers.place_value"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.numbers.roman.lesson",
+                      "title": "Numere scrise cu cifre romane",
+                      "explanation": "Romanii foloseau litere pentru a scrie numere. În clasa a III-a folosim I, V și X, apoi adăugăm L, C, D și M. În scrierea obișnuită, simbolurile descrescătoare se adună. Perechile IV, IX, XL, XC, CD, CM reprezintă scăderi. Simbolurile V, L și D nu se repetă.",
+                      "definitions": [
+                        "I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1 000.",
+                        "IX = 10 − 1; XI = 10 + 1."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Scrie 24 cu cifre romane.",
+                          "steps": [
+                            "24 = 20 + 4.",
+                            "20 se scrie XX și 4 se scrie IV, deci XXIV."
+                          ],
+                          "answer": "XXIV"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Citirea IV ca 6.",
+                        "Scrierea lui 49 ca IL; forma uzuală este XLIX."
+                      ],
+                      "strategies": [
+                        "Descompune întâi numărul în mii, sute, zeci și unități.",
+                        "Caută perechile de scădere."
+                      ],
+                      "comprehension": [
+                        "Ce număr reprezintă XLVI?"
+                      ],
+                      "challenges": [
+                        "Scrie 99 cu cifre romane.",
+                        "Ce număr reprezintă MCDXXI?"
+                      ],
+                      "prerequisites": [
+                        "math.numbers.place_value"
+                      ],
+                      "practice_competency": "math.numbers.roman",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "2.1"
+                  ],
+                  "extension": false
+                }
+              ]
+            },
+            {
+              "id": "math.operations",
+              "title": "Operații cu numere naturale",
+              "competencies": [
+                {
+                  "id": "math.operations.add_subtract",
+                  "title": "Adunarea și scăderea",
+                  "prerequisites": [
+                    "math.numbers.place_value"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.operations.add_subtract.lesson",
+                      "title": "Adunarea și scăderea",
+                      "explanation": "Adunarea ne ajută să aflăm un total. Scăderea ne arată diferența sau cât a rămas. Scriem numerele unul sub altul, cu ordinele aliniate. La adunare transformăm 10 unități într-o zece. La scădere, dacă nu avem unități suficiente în acel ordin, desfacem o unitate de ordin superior.",
+                      "definitions": [
+                        "Termen + termen = sumă.",
+                        "Descăzut − scăzător = diferență.",
+                        "Proba: diferență + scăzător = descăzut.",
+                        "Putem schimba și grupa termenii adunării."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Calculează 4 867 + 2 945.",
+                          "steps": [
+                            "7 + 5 = 12: scriem 2 și transportăm 1.",
+                            "6 + 4 + 1 = 11; 8 + 9 + 1 = 18.",
+                            "4 + 2 + 1 = 7.",
+                            "Suma este 7 812."
+                          ],
+                          "answer": 7812
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Alinierea greșită a ordinelor.",
+                        "Uitarea unității transportate sau a împrumutului."
+                      ],
+                      "strategies": [
+                        "Estimează prin rotunjire înainte de calcul.",
+                        "Verifică scăderea prin adunare."
+                      ],
+                      "comprehension": [
+                        "Calculează 6 342 + 2 789."
+                      ],
+                      "challenges": [
+                        "Calculează 70 000 − 28 736.",
+                        "Calculează 24 875 + 36 420 − 15 300.",
+                        "Cu cât este mai mare 503 112 decât 397 958?"
+                      ],
+                      "prerequisites": [
+                        "math.numbers.place_value"
+                      ],
+                      "practice_competency": "math.operations.add_subtract",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "2.4",
+                    "5.1"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "math.operations.multiply",
+                  "title": "Înmulțirea și proprietățile ei",
+                  "prerequisites": [
+                    "math.operations.add_subtract"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.operations.multiply.lesson",
+                      "title": "Înmulțirea și proprietățile ei",
+                      "explanation": "Înmulțirea înlocuiește adunarea repetată a aceluiași număr. Când înmulțim în scris, putem descompune unul dintre factori în sute, zeci și unități, apoi adunăm produsele parțiale. La clasa a III-a consolidăm tabla înmulțirii, iar în clasa a IV-a folosim factori de până la trei cifre în calculele prevăzute de programă.",
+                      "definitions": [
+                        "Factor × factor = produs.",
+                        "a × b = b × a; (a × b) × c = a × (b × c).",
+                        "a × (b + c) = a × b + a × c.",
+                        "Înmulțirea cu 10, 100 sau 1 000 deplasează ordinele; produsul cu 0 este 0."
+                      ],
+                      "visuals": [
+                        {
+                          "type": "table",
+                          "headers": [
+                            "×",
+                            "10",
+                            "3"
+                          ],
+                          "rows": [
+                            [
+                              "24",
+                              "240",
+                              "72"
+                            ]
+                          ]
+                        }
+                      ],
+                      "worked_examples": [
+                        {
+                          "question": "Calculează 24 × 13.",
+                          "steps": [
+                            "24 × 10 = 240.",
+                            "24 × 3 = 72.",
+                            "240 + 72 = 312."
+                          ],
+                          "answer": 312
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Uitarea zeroului la produsul zecilor.",
+                        "Confundarea dublului cu adunarea lui 2."
+                      ],
+                      "strategies": [
+                        "Descompune un factor.",
+                        "Verifică mărimea produsului prin estimare."
+                      ],
+                      "comprehension": [
+                        "Calculează 8 × 7."
+                      ],
+                      "challenges": [
+                        "Calculează 237 × 24.",
+                        "Calculează 405 × 120.",
+                        "Calculează rapid 4 × 37 × 25."
+                      ],
+                      "prerequisites": [
+                        "math.operations.add_subtract"
+                      ],
+                      "practice_competency": "math.operations.multiply",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "2.5"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "math.operations.divide",
+                  "title": "Împărțirea exactă și cu rest",
+                  "prerequisites": [
+                    "math.operations.multiply"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.operations.divide.lesson",
+                      "title": "Împărțirea exactă și cu rest",
+                      "explanation": "Împărțirea înseamnă să formăm grupe egale sau să distribuim în grupe egale. Împărțirea exactă are restul zero. În celelalte cazuri, restul este întotdeauna mai mic decât împărțitorul. În scris, alegem pe rând cifra câtului, înmulțim, scădem și coborâm cifra următoare.",
+                      "definitions": [
+                        "Deîmpărțit : împărțitor = cât (și rest).",
+                        "Deîmpărțit = împărțitor × cât + rest.",
+                        "Împărțirea la 0 nu este definită."
+                      ],
+                      "visuals": [
+                        {
+                          "type": "bar_model",
+                          "total": 12,
+                          "parts": 3
+                        }
+                      ],
+                      "worked_examples": [
+                        {
+                          "question": "Calculează 157 : 12. Cât este restul?",
+                          "steps": [
+                            "12 × 13 = 156.",
+                            "157 − 156 = 1, mai mic decât 12."
+                          ],
+                          "answer": 1
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Restul mai mare sau egal cu împărțitorul.",
+                        "Uitarea unei cifre 0 din cât."
+                      ],
+                      "strategies": [
+                        "Folosește tabla înmulțirii și estimarea.",
+                        "Verifică folosind proba împărțirii."
+                      ],
+                      "comprehension": [
+                        "Calculează 72 : 8."
+                      ],
+                      "challenges": [
+                        "Calculează 7 392 : 24.",
+                        "Ce rest obții la 2 503 : 17?",
+                        "Calculează 85 000 : 100."
+                      ],
+                      "prerequisites": [
+                        "math.operations.multiply"
+                      ],
+                      "practice_competency": "math.operations.divide",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "2.5"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "math.operations.order",
+                  "title": "Ordinea operațiilor și parantezele",
+                  "prerequisites": [
+                    "math.operations.add_subtract",
+                    "math.operations.multiply",
+                    "math.operations.divide"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.operations.order.lesson",
+                      "title": "Ordinea operațiilor și parantezele",
+                      "explanation": "Când într-un calcul apar mai multe operații, efectuăm mai întâi parantezele, pornind de la cele din interior. În absența parantezelor, înmulțirile și împărțirile preced adunările și scăderile. Operațiile de același rang se efectuează în ordinea scrierii, de la stânga la dreapta.",
+                      "definitions": [
+                        "Operații de ordinul I: adunarea și scăderea.",
+                        "Operații de ordinul II: înmulțirea și împărțirea.",
+                        "Parantezele pătrate pot conține alte paranteze."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Calculează 18 + 6 × 4.",
+                          "steps": [
+                            "6 × 4 = 24.",
+                            "18 + 24 = 42."
+                          ],
+                          "answer": 42
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Calcularea mecanică de la stânga la dreapta în orice expresie.",
+                        "Înmulțirea făcută înaintea unei împărțiri aflate la stânga."
+                      ],
+                      "strategies": [
+                        "Subliniază operația care trebuie făcută prima.",
+                        "Rescrie expresia după fiecare pas."
+                      ],
+                      "comprehension": [
+                        "Calculează 36 − 4 × 7."
+                      ],
+                      "challenges": [
+                        "Calculează 84 : 7 × 2 + 5.",
+                        "Calculează [72 − (8 + 4) × 3] : 6.",
+                        "Calculează 96 : (4 + 8) × 3 − 7."
+                      ],
+                      "prerequisites": [
+                        "math.operations.add_subtract",
+                        "math.operations.multiply",
+                        "math.operations.divide"
+                      ],
+                      "practice_competency": "math.operations.order",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "5.1",
+                    "2.5"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "math.operations.unknown",
+                  "title": "Aflarea numărului necunoscut",
+                  "prerequisites": [
+                    "math.operations.order"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.operations.unknown.lesson",
+                      "title": "Aflarea numărului necunoscut",
+                      "explanation": "Un număr ascuns într-un calcul poate fi găsit cu operația inversă. Imaginează-ți o balanță: ambele părți exprimă aceeași valoare. Pentru mai multe operații, desfacem treptat calculele în ordinea inversă. Când găsim numărul, îl punem în relația inițială pentru verificare.",
+                      "definitions": [
+                        "Adunarea are ca inversă scăderea; înmulțirea are ca inversă împărțirea.",
+                        "Dacă 30 − ◻ = 12, atunci ◻ = 30 − 12.",
+                        "Dacă 42 : ◻ = 7, atunci ◻ = 42 : 7."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Află numărul ascuns: (◻ + 18) × 3 = 90.",
+                          "steps": [
+                            "90 : 3 = 30.",
+                            "30 − 18 = 12.",
+                            "Verificare: (12 + 18) × 3 = 90."
+                          ],
+                          "answer": 12
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Folosirea aceleiași operații în locul celei inverse.",
+                        "Aflarea scăzătorului ca și cum ar fi descăzutul."
+                      ],
+                      "strategies": [
+                        "Întreabă-te ce lipsește: termen, factor, deîmpărțit sau împărțitor.",
+                        "Verifică prin înlocuire."
+                      ],
+                      "comprehension": [
+                        "Află numărul: ◻ + 247 = 600."
+                      ],
+                      "challenges": [
+                        "Află numărul: 160 : ◻ = 8.",
+                        "Află numărul: [(◻ − 12) : 5 + 6] × 4 = 48."
+                      ],
+                      "prerequisites": [
+                        "math.operations.order"
+                      ],
+                      "practice_competency": "math.operations.unknown",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "2.4",
+                    "2.5",
+                    "5.1"
+                  ],
+                  "extension": false
+                }
+              ]
+            },
+            {
+              "id": "math.fractions",
+              "title": "Fracții și părți din întreg",
+              "competencies": [
+                {
+                  "id": "math.fractions.representation",
+                  "title": "Citirea și reprezentarea fracțiilor",
+                  "prerequisites": [],
+                  "lessons": [
+                    {
+                      "id": "math.fractions.representation.lesson",
+                      "title": "Citirea și reprezentarea fracțiilor",
+                      "explanation": "O fracție descrie câte părți egale luăm dintr-un întreg împărțit în părți egale. Numitorul se scrie sub linie și arată în câte părți este împărțit întregul. Numărătorul se scrie deasupra și arată câte părți luăm. O fracție poate fi mai mică, egală sau mai mare decât un întreg.",
+                      "definitions": [
+                        "Numărător / numitor.",
+                        "Fracție subunitară: numărător < numitor; echiunitară: egale; supraunitară: numărător > numitor.",
+                        "Jumătate = 1/2, sfert = 1/4."
+                      ],
+                      "visuals": [
+                        {
+                          "type": "fraction",
+                          "numerator": 3,
+                          "denominator": 8
+                        }
+                      ],
+                      "worked_examples": [
+                        {
+                          "question": "Din 8 părți egale sunt colorate 3. Scrie fracția.",
+                          "steps": [
+                            "Numitorul este 8.",
+                            "Numărătorul este 3.",
+                            "Fracția este 3/8."
+                          ],
+                          "answer": "3/8"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Părțile inegale tratate ca fracții egale.",
+                        "Inversarea numărătorului cu numitorul."
+                      ],
+                      "strategies": [
+                        "Desenează întâi întregul, împarte-l egal, apoi colorează.",
+                        "Folosește fracții cu numitori până la 10 și cu numitor 100."
+                      ],
+                      "comprehension": [
+                        "Un dreptunghi are 5 pătrate egale, dintre care 2 colorate. Scrie fracția colorată."
+                      ],
+                      "challenges": [
+                        "Alege fracția supraunitară.",
+                        "Scrie fracția corespunzătoare pentru 37 pătrate colorate din 100."
+                      ],
+                      "prerequisites": [],
+                      "practice_competency": "math.fractions.representation",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "2.1",
+                    "5.1"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "math.fractions.compare",
+                  "title": "Compararea fracțiilor",
+                  "prerequisites": [
+                    "math.fractions.representation"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.fractions.compare.lesson",
+                      "title": "Compararea fracțiilor",
+                      "explanation": "Dacă fracțiile au același numitor, comparăm numărătorii: mai multe părți egale înseamnă o fracție mai mare. Dacă au același numărător, fracția cu numitorul mai mic este mai mare: sferturile sunt mai mari decât optimele din același întreg.",
+                      "definitions": [
+                        "Pentru același numitor: 2/7 < 5/7.",
+                        "Pentru același numărător pozitiv: 1/3 > 1/6."
+                      ],
+                      "visuals": [
+                        {
+                          "type": "fraction",
+                          "numerator": 3,
+                          "denominator": 7
+                        },
+                        {
+                          "type": "fraction",
+                          "numerator": 5,
+                          "denominator": 7
+                        }
+                      ],
+                      "worked_examples": [
+                        {
+                          "question": "Care este mai mare, 3/7 sau 5/7?",
+                          "steps": [
+                            "Părțile sunt egale ca mărime.",
+                            "5 părți depășesc 3 părți."
+                          ],
+                          "answer": "5/7"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Considerarea numitorului mai mare ca semn al unei fracții mai mari.",
+                        "Compararea fracțiilor din întreguri de dimensiuni diferite ca și cum întregurile ar fi egale."
+                      ],
+                      "strategies": [
+                        "Desenează benzi de aceeași lungime.",
+                        "Compară fiecare fracție cu jumătatea sau întregul când este util."
+                      ],
+                      "comprehension": [
+                        "Alege fracția cea mai mare."
+                      ],
+                      "challenges": [
+                        "Ordonează crescător fracțiile 3/8, 1/8, 7/8.",
+                        "Alege semnul potrivit: 25/100 … 1/4."
+                      ],
+                      "prerequisites": [
+                        "math.fractions.representation"
+                      ],
+                      "practice_competency": "math.fractions.compare",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "2.2",
+                    "2.3"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "math.fractions.add_subtract",
+                  "title": "Adunarea și scăderea fracțiilor cu același numitor",
+                  "prerequisites": [
+                    "math.fractions.representation",
+                    "math.operations.add_subtract"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.fractions.add_subtract.lesson",
+                      "title": "Adunarea și scăderea fracțiilor cu același numitor",
+                      "explanation": "Când adunăm fracții cu același numitor, adunăm numărul părților luate. Mărimea părților rămâne aceeași. La scădere, înlăturăm părți de aceeași mărime. De aceea numitorul rămâne neschimbat.",
+                      "definitions": [
+                        "a/n + b/n = (a + b)/n.",
+                        "a/n − b/n = (a − b)/n (când a ≥ b)."
+                      ],
+                      "visuals": [
+                        {
+                          "type": "fraction",
+                          "numerator": 7,
+                          "denominator": 8
+                        }
+                      ],
+                      "worked_examples": [
+                        {
+                          "question": "Calculează 2/8 + 5/8.",
+                          "steps": [
+                            "2 + 5 = 7 părți.",
+                            "Numitorul rămâne 8."
+                          ],
+                          "answer": "7/8"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Adunarea numitorilor.",
+                        "Schimbarea mărimii părților pe parcurs."
+                      ],
+                      "strategies": [
+                        "Imaginează-ți o tabletă împărțită în pătrățele egale.",
+                        "Verifică dacă rezultatul este rezonabil față de întreg."
+                      ],
+                      "comprehension": [
+                        "Calculează 3/9 + 4/9."
+                      ],
+                      "challenges": [
+                        "Calculează 9/10 − 3/10.",
+                        "Calculează 4/7 + 5/7 − 2/7."
+                      ],
+                      "prerequisites": [
+                        "math.fractions.representation",
+                        "math.operations.add_subtract"
+                      ],
+                      "practice_competency": "math.fractions.add_subtract",
+                      "grade": "IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "IV",
+                  "curriculum_codes": [
+                    "2.4"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "math.fractions.fraction_of_quantity",
+                  "title": "Aflarea unei fracții dintr-o cantitate",
+                  "prerequisites": [
+                    "math.fractions.representation",
+                    "math.operations.divide"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.fractions.fraction_of_quantity.lesson",
+                      "title": "Aflarea unei fracții dintr-o cantitate",
+                      "explanation": "Pentru a afla o fracție dintr-o mulțime, împărțim cantitatea în atâtea grupe egale câte arată numitorul, apoi luăm atâtea grupe câte arată numărătorul. De exemplu, trei sferturi înseamnă trei dintre cele patru părți egale.",
+                      "definitions": [
+                        "Un sfert din N = N : 4.",
+                        "a/b din N = (N : b) × a, când împărțirea este exactă.",
+                        "25% înseamnă 1/4, 50% înseamnă 1/2, iar 75% înseamnă 3/4."
+                      ],
+                      "visuals": [
+                        {
+                          "type": "bar_model",
+                          "total": 120,
+                          "parts": 4
+                        }
+                      ],
+                      "worked_examples": [
+                        {
+                          "question": "Cât reprezintă trei sferturi din 120?",
+                          "steps": [
+                            "120 : 4 = 30 (un sfert).",
+                            "30 × 3 = 90 (trei sferturi)."
+                          ],
+                          "answer": 90
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Înmulțirea cu numitorul.",
+                        "Scăderea numitorului din cantitate.",
+                        "Aflarea unei fracții din cantitatea inițială când problema se referă la restul ei."
+                      ],
+                      "strategies": [
+                        "Desenează o bară cu părți egale.",
+                        "Scrie ce reprezintă o singură parte, apoi află părțile cerute."
+                      ],
+                      "comprehension": [
+                        "Cât reprezintă un sfert din 240?"
+                      ],
+                      "challenges": [
+                        "Cât reprezintă 3/5 din 150?",
+                        "O cutie are 84 de creioane. 75% sunt albastre. Câte creioane albastre sunt?",
+                        "Din 180 de pagini citim 1/3 luni și 1/4 din rest marți. Câte pagini citim marți?"
+                      ],
+                      "prerequisites": [
+                        "math.fractions.representation",
+                        "math.operations.divide"
+                      ],
+                      "practice_competency": "math.fractions.fraction_of_quantity",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "5.1",
+                    "5.3"
+                  ],
+                  "extension": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math.problems_chapter",
+          "title": "Probleme și raționament",
+          "topics": [
+            {
+              "id": "math.problems",
+              "title": "Metode de rezolvare",
+              "competencies": [
+                {
+                  "id": "math.problems.direct",
+                  "title": "Probleme cu una sau mai multe operații",
+                  "prerequisites": [
+                    "math.operations.order"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.problems.direct.lesson",
+                      "title": "Probleme cu una sau mai multe operații",
+                      "explanation": "Citește problema în întregime. Identifică datele și întrebarea, apoi stabilește ce poți afla mai întâi. Expresiile «cu 5 mai mult» și «de 5 ori mai mult» descriu relații diferite. Decide operația după legătura dintre date, nu după un singur cuvânt.",
+                      "definitions": [
+                        "Cu n mai mult: adunare cu n.",
+                        "De n ori mai mult: înmulțire cu n.",
+                        "Restul = total − partea folosită."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Sunt 5 cutii cu câte 12 caiete și încă 7 caiete. Câte sunt în total?",
+                          "steps": [
+                            "5 × 12 = 60 (caiete în cutii).",
+                            "60 + 7 = 67 (caiete)."
+                          ],
+                          "answer": 67
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Folosirea tuturor numerelor fără a verifica ce înseamnă.",
+                        "Confundarea prețului unei bucăți cu prețul tuturor."
+                      ],
+                      "strategies": [
+                        "Notează semnificația fiecărui rezultat.",
+                        "Verifică dacă răspunsul rezolvă întrebarea."
+                      ],
+                      "comprehension": [
+                        "O bibliotecă a primit 6 pachete a câte 24 de cărți și a dat 37. Câte cărți rămân din cele primite?"
+                      ],
+                      "challenges": [
+                        "Trei saci cu câte 16 kg și doi cu câte 12 kg sunt împărțiți egal în 8 lăzi. Câte kg intră într-o ladă?",
+                        "Într-o sală sunt 120 de locuri. 8 rânduri cu câte 11 locuri sunt ocupate. Câte locuri libere mai sunt?"
+                      ],
+                      "prerequisites": [
+                        "math.operations.order"
+                      ],
+                      "practice_competency": "math.problems.direct",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "5.1",
+                    "5.3"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "math.problems.bar_model",
+                  "title": "Metoda figurativă: sumă, diferență, raport",
+                  "prerequisites": [
+                    "math.problems.direct",
+                    "math.operations.divide"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.problems.bar_model.lesson",
+                      "title": "Metoda figurativă: sumă, diferență, raport",
+                      "explanation": "Desenăm segmente pentru cantități, păstrând părțile egale cu aceeași lungime. Dacă două cantități au o diferență cunoscută, marcăm porțiunea în plus. Dacă una este de mai multe ori cealaltă, repetăm segmentul mic. Îndepărtăm diferențele pentru a obține părți egale.",
+                      "definitions": [
+                        "Sumă și diferență: scădem diferența din sumă, apoi împărțim la 2.",
+                        "Sumă și raport de k ori: suma conține k + 1 părți egale."
+                      ],
+                      "visuals": [
+                        {
+                          "type": "bar_model",
+                          "total": 96,
+                          "parts": 4
+                        }
+                      ],
+                      "worked_examples": [
+                        {
+                          "question": "Două numere însumează 84, iar unul este cu 12 mai mare. Care este numărul mai mic?",
+                          "steps": [
+                            "84 − 12 = 72 (două părți egale).",
+                            "72 : 2 = 36 (numărul mic).",
+                            "36 + 12 = 48 (numărul mare)."
+                          ],
+                          "answer": 36
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Împărțirea sumei fără eliminarea diferenței.",
+                        "Alegerea numărului mai mare ca unitate de desen."
+                      ],
+                      "strategies": [
+                        "Desenează barele una sub alta.",
+                        "Află valoarea unei părți și reconstruiește numerele."
+                      ],
+                      "comprehension": [
+                        "Două pungi au 76 de bile. Prima are cu 18 mai multe decât a doua. Câte bile are prima?"
+                      ],
+                      "challenges": [
+                        "Suma a două numere este 96, iar unul este de trei ori celălalt. Află numărul mare.",
+                        "Trei copii au împreună 108 jetoane. Al doilea are de două ori primul, iar al treilea de trei ori primul. Câte are al treilea?"
+                      ],
+                      "prerequisites": [
+                        "math.problems.direct",
+                        "math.operations.divide"
+                      ],
+                      "practice_competency": "math.problems.bar_model",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "5.3"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "math.problems.comparison",
+                  "title": "Metoda comparației și reducerea la unitate",
+                  "prerequisites": [
+                    "math.problems.bar_model"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.problems.comparison.lesson",
+                      "title": "Metoda comparației și reducerea la unitate",
+                      "explanation": "Comparăm două situații în care apar obiecte de același preț sau grupe de aceeași mărime. Putem elimina cantitățile identice prin scădere. Dacă aflăm valoarea unei singure unități, calculăm prețul sau cantitatea pentru orice număr de unități.",
+                      "definitions": [
+                        "Preț total = număr de obiecte × preț unitar.",
+                        "Diferența dintre totaluri corespunde obiectelor suplimentare, dacă restul condițiilor sunt identice."
+                      ],
+                      "visuals": [
+                        {
+                          "type": "table",
+                          "headers": [
+                            "Cărți",
+                            "Pixuri",
+                            "Lei"
+                          ],
+                          "rows": [
+                            [
+                              "3",
+                              "2",
+                              "46"
+                            ],
+                            [
+                              "3",
+                              "5",
+                              "64"
+                            ]
+                          ]
+                        }
+                      ],
+                      "worked_examples": [
+                        {
+                          "question": "Trei cărți și două pixuri costă 46 lei. Trei cărți și cinci pixuri costă 64 lei. Cât costă un pix?",
+                          "steps": [
+                            "64 − 46 = 18 lei pentru 3 pixuri.",
+                            "18 : 3 = 6 lei."
+                          ],
+                          "answer": 6
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Scăderea prețurilor când se schimbă mai multe tipuri de obiecte.",
+                        "Confundarea prețului unei unități cu diferența totală."
+                      ],
+                      "strategies": [
+                        "Așază datele în două rânduri.",
+                        "Anulează obiectele identice."
+                      ],
+                      "comprehension": [
+                        "4 caiete costă 28 lei. Cât costă 9 caiete identice?"
+                      ],
+                      "challenges": [
+                        "2 cutii mari și 3 mici au 51 de bile. 2 cutii mari și 5 mici au 65. Câte bile are o cutie mică?",
+                        "4 pachete de mere și 2 de pere cântăresc 18 kg; 2 pachete de mere și 2 de pere cântăresc 12 kg. Cât cântărește un pachet de pere?"
+                      ],
+                      "prerequisites": [
+                        "math.problems.bar_model"
+                      ],
+                      "practice_competency": "math.problems.comparison",
+                      "grade": "IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "IV",
+                  "curriculum_codes": [
+                    "5.3"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "math.problems.reverse",
+                  "title": "Metoda mersului invers",
+                  "prerequisites": [
+                    "math.operations.unknown",
+                    "math.fractions.fraction_of_quantity"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.problems.reverse.lesson",
+                      "title": "Metoda mersului invers",
+                      "explanation": "Dacă știm rezultatul unor transformări succesive, putem porni de la sfârșit. Refacem drumul cu operații inverse: ceea ce s-a adunat scădem, ceea ce s-a înmulțit împărțim. La fracții, dacă o parte a fost luată, restul reprezintă celelalte părți egale.",
+                      "definitions": [
+                        "Parcurgem etapele de la ultima la prima.",
+                        "Dacă rămân 3/4, o pătrime se află împărțind restul la 3."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Mă gândesc la un număr, îl dublez și adun 10. Obțin 64. La ce număr m-am gândit?",
+                          "steps": [
+                            "64 − 10 = 54.",
+                            "54 : 2 = 27."
+                          ],
+                          "answer": 27
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Aplicarea operațiilor inverse în aceeași ordine cu enunțul.",
+                        "Înmulțirea restului cu numitorul fără aflarea unei părți."
+                      ],
+                      "strategies": [
+                        "Desenează o săgeată pentru fiecare transformare.",
+                        "Verifică povestea de la început."
+                      ],
+                      "comprehension": [
+                        "Un număr a fost scăzut cu 8, apoi înmulțit cu 4. Rezultatul este 72. Află numărul."
+                      ],
+                      "challenges": [
+                        "După ce cheltuiește un sfert din banii săi, un copil mai are 45 lei. Câți lei a avut?",
+                        "O bibliotecă împrumută o treime din cărți, apoi 12 cărți. Rămân 36. Câte cărți erau inițial?"
+                      ],
+                      "prerequisites": [
+                        "math.operations.unknown",
+                        "math.fractions.fraction_of_quantity"
+                      ],
+                      "practice_competency": "math.problems.reverse",
+                      "grade": "IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "IV",
+                  "curriculum_codes": [
+                    "5.3"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "math.problems.false_assumption",
+                  "title": "Metoda falsei ipoteze",
+                  "prerequisites": [
+                    "math.problems.comparison",
+                    "math.operations.divide"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.problems.false_assumption.lesson",
+                      "title": "Metoda falsei ipoteze",
+                      "explanation": "Uneori știm numărul total de obiecte din două categorii, dar fiecare categorie contribuie diferit la un alt total. Presupunem că toate sunt din aceeași categorie și calculăm un total ipotetic. Apoi măsurăm cu cât se schimbă totalul când înlocuim un obiect cu unul din cealaltă categorie.",
+                      "definitions": [
+                        "Numărul înlocuirilor = diferența totalurilor : diferența contribuțiilor unui obiect.",
+                        "Verificăm atât numărul total, cât și contribuția totală."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "În curte sunt 8 găini și iepuri la un loc, cu 22 de picioare. Câți iepuri sunt?",
+                          "steps": [
+                            "Dacă erau doar găini: 8 × 2 = 16 picioare.",
+                            "22 − 16 = 6 picioare în plus.",
+                            "Un iepure aduce 2 picioare în plus.",
+                            "6 : 2 = 3 iepuri."
+                          ],
+                          "answer": 3
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Împărțirea diferenței totale la valoarea categoriei, nu la diferența dintre categorii."
+                      ],
+                      "strategies": [
+                        "Începe cu categoria care dă totalul mai mic.",
+                        "Testează rezultatul în ambele condiții."
+                      ],
+                      "comprehension": [
+                        "Sunt 10 biciclete și triciclete, cu 24 de roți. Câte triciclete sunt?"
+                      ],
+                      "challenges": [
+                        "Sunt 12 monede de 10 și 50 bani, total 360 bani. Câte monede de 50 bani sunt?",
+                        "La 15 mese de câte 2 sau 4 locuri sunt 42 de locuri. Câte mese sunt de 4 locuri?"
+                      ],
+                      "prerequisites": [
+                        "math.problems.comparison",
+                        "math.operations.divide"
+                      ],
+                      "practice_competency": "math.problems.false_assumption",
+                      "grade": "IV — extindere",
+                      "source": "Extindere pentru admitere și concursuri; exerciții originale"
+                    }
+                  ],
+                  "grade": "IV — extindere",
+                  "curriculum_codes": [
+                    "5.3"
+                  ],
+                  "extension": true
+                }
+              ]
+            },
+            {
+              "id": "math.patterns",
+              "title": "Regularități și logică",
+              "competencies": [
+                {
+                  "id": "math.patterns.sequences",
+                  "title": "Șiruri și modele",
+                  "prerequisites": [],
+                  "lessons": [
+                    {
+                      "id": "math.patterns.sequences.lesson",
+                      "title": "Șiruri și modele",
+                      "explanation": "Un șir poate fi construit după o regulă. Caută dacă numerele cresc mereu cu aceeași valoare, se înmulțesc, alternează sau urmează altă regularitate. Dacă sunt prea puține date, pot exista mai multe reguli; o cerință clară precizează regula sau oferă suficiente exemple.",
+                      "definitions": [
+                        "Pasul unui șir de adunare este diferența dintre doi termeni consecutivi.",
+                        "Termenii consecutivi naturali diferă cu 1. Numerele pare consecutive diferă cu 2."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Continuă șirul în care adăugăm de fiecare dată 7: 4, 11, 18, 25, …",
+                          "steps": [
+                            "25 + 7 = 32."
+                          ],
+                          "answer": 32
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Continuarea unui șir după o singură pereche.",
+                        "Confundarea numărului termenilor cu numărul salturilor."
+                      ],
+                      "strategies": [
+                        "Scrie diferențele dintre termeni.",
+                        "Verifică regula pentru toate perechile date."
+                      ],
+                      "comprehension": [
+                        "Continuă șirul cu pas constant: 13, 19, 25, 31, …"
+                      ],
+                      "challenges": [
+                        "Continuă șirul în care fiecare termen este dublul precedentului: 3, 6, 12, 24, …",
+                        "Câte numere pare sunt în șirul 8, 10, 12, …, 40?",
+                        "Suma a trei numere naturale consecutive este 165. Care este cel din mijloc?"
+                      ],
+                      "prerequisites": [],
+                      "practice_competency": "math.patterns.sequences",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "1.1",
+                    "1.2"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "math.patterns.combinatorics",
+                  "title": "Numărare sistematică și principiul cutiei",
+                  "prerequisites": [
+                    "math.patterns.sequences"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.patterns.combinatorics.lesson",
+                      "title": "Numărare sistematică și principiul cutiei",
+                      "explanation": "Numărăm posibilitățile sistematic, ca să nu omitem sau să repetăm variante. Un tabel sau un arbore arată alegerile pentru fiecare poziție. În problemele cu obiecte repartizate în grupe, dacă există mai multe obiecte decât grupe, cel puțin o grupă conține mai mult de un obiect.",
+                      "definitions": [
+                        "Dacă fiecare dintre m alegeri se poate combina cu n alegeri, avem m × n combinații.",
+                        "Pentru o garanție de două obiecte de aceeași categorie, în caz nefavorabil alegem câte unul din fiecare categorie, apoi încă unul."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Ai 3 tricouri și 2 perechi de pantaloni. Câte ținute diferite, cu un tricou și o pereche, poți forma?",
+                          "steps": [
+                            "Fiecare tricou se combină cu 2 perechi.",
+                            "3 × 2 = 6."
+                          ],
+                          "answer": 6
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Numărarea unei configurații de două ori.",
+                        "Confundarea unui rezultat posibil cu unul garantat."
+                      ],
+                      "strategies": [
+                        "Enumeră într-o ordine fixă.",
+                        "Gândește-te la situația cea mai nefavorabilă."
+                      ],
+                      "comprehension": [
+                        "Câte numere de două cifre distincte poți forma cu 2, 4, 6?"
+                      ],
+                      "challenges": [
+                        "Într-un săculeț sunt multe bile din 5 culori. Câte scoți fără să privești pentru a fi sigur că ai două de aceeași culoare?",
+                        "Câte numere de trei cifre distincte se pot forma din 0, 1, 2, 3?"
+                      ],
+                      "prerequisites": [
+                        "math.patterns.sequences"
+                      ],
+                      "practice_competency": "math.patterns.combinatorics",
+                      "grade": "IV — extindere",
+                      "source": "Extindere pentru admitere și concursuri; exerciții originale"
+                    }
+                  ],
+                  "grade": "IV — extindere",
+                  "curriculum_codes": [
+                    "1.2",
+                    "5.3"
+                  ],
+                  "extension": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math.space_chapter",
+          "title": "Geometrie și măsurare",
+          "topics": [
+            {
+              "id": "math.geometry",
+              "title": "Figuri și corpuri geometrice",
+              "competencies": [
+                {
+                  "id": "math.geometry.position",
+                  "title": "Orientarea în plan și tipurile de linii",
+                  "prerequisites": [],
+                  "lessons": [
+                    {
+                      "id": "math.geometry.position.lesson",
+                      "title": "Orientarea în plan și tipurile de linii",
+                      "explanation": "Un punct arată o poziție. Segmentul este porțiunea dreaptă dintre două puncte. Dreapta se prelungește în ambele sensuri, iar semidreapta pornește dintr-un punct și se prelungește într-un sens. Pe o rețea folosim coordonate sau indicații de deplasare. Dreptele paralele nu se întâlnesc; cele perpendiculare se întâlnesc în unghi drept.",
+                      "definitions": [
+                        "Unghi drept: colțul unui pătrat.",
+                        "Unghi ascuțit: mai mic decât un unghi drept; obtuz: mai mare decât un drept și mai mic decât un unghi alungit."
+                      ],
+                      "visuals": [
+                        {
+                          "type": "table",
+                          "headers": [
+                            "",
+                            "A",
+                            "B",
+                            "C",
+                            "D"
+                          ],
+                          "rows": [
+                            [
+                              "1",
+                              "",
+                              "",
+                              "",
+                              ""
+                            ],
+                            [
+                              "2",
+                              "",
+                              "Start",
+                              "",
+                              ""
+                            ],
+                            [
+                              "3",
+                              "",
+                              "",
+                              "",
+                              "Sosire"
+                            ]
+                          ]
+                        }
+                      ],
+                      "worked_examples": [
+                        {
+                          "question": "Cum sunt două laturi alăturate ale unui pătrat?",
+                          "steps": [
+                            "Laturile se întâlnesc într-un unghi drept."
+                          ],
+                          "answer": "Perpendiculare",
+                          "visual": {
+                            "type": "geometry_diagram",
+                            "kind": "rectangle",
+                            "ratio": [
+                              1,
+                              1
+                            ],
+                            "highlight": "adjacent"
+                          }
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Confundarea paralelelor cu perpendicularele.",
+                        "Confundarea rândului cu coloana pe o hartă."
+                      ],
+                      "strategies": [
+                        "Folosește colțul unei foi ca reper.",
+                        "Urmărește traseul pas cu pas."
+                      ],
+                      "comprehension": [
+                        "Cum sunt două laturi opuse ale unui dreptunghi?"
+                      ],
+                      "challenges": [
+                        "Un unghi este mai mic decât colțul unei foi dreptunghiulare. Ce fel de unghi este?",
+                        "Pe o rețea, pornești din B2, mergi două coloane spre dreapta (A, B, C, D) și un rând în jos (rândurile cresc de sus în jos). La ce celulă ajungi?"
+                      ],
+                      "prerequisites": [],
+                      "practice_competency": "math.geometry.position",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "3.1"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "math.geometry.figures",
+                  "title": "Poligoane și axe de simetrie",
+                  "prerequisites": [
+                    "math.geometry.position"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.geometry.figures.lesson",
+                      "title": "Poligoane și axe de simetrie",
+                      "explanation": "Un poligon este o figură plană închisă, formată din segmente. Triunghiul are trei laturi; patrulaterele au patru. Pătratul are patru laturi egale și patru unghiuri drepte. Dreptunghiul are patru unghiuri drepte și laturi opuse egale. Rombul are patru laturi egale, paralelogramul are laturile opuse paralele. O axă de simetrie împarte figura în două părți care se suprapun prin pliere.",
+                      "definitions": [
+                        "Cercul are contur curb; nu este poligon.",
+                        "Axa de simetrie poate fi găsită prin pliere."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Câte axe de simetrie are un pătrat?",
+                          "steps": [
+                            "Două axe trec prin mijloacele laturilor opuse.",
+                            "Două axe sunt diagonalele.",
+                            "În total sunt 4."
+                          ],
+                          "answer": 4,
+                          "visual": {
+                            "type": "geometry_diagram",
+                            "kind": "rectangle",
+                            "ratio": [
+                              1,
+                              1
+                            ]
+                          }
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Numărarea vârfurilor ca laturi fără a urmări conturul.",
+                        "Credința că orice diagonală este axă de simetrie."
+                      ],
+                      "strategies": [
+                        "Construiește figuri pe rețea și pliază hârtia.",
+                        "Compară laturile și unghiurile."
+                      ],
+                      "comprehension": [
+                        "Câte laturi are un triunghi?"
+                      ],
+                      "challenges": [
+                        "Câte axe de simetrie are un dreptunghi care nu este pătrat?",
+                        "Selectează toate figurile care sunt poligoane."
+                      ],
+                      "prerequisites": [
+                        "math.geometry.position"
+                      ],
+                      "practice_competency": "math.geometry.figures",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "3.2"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "math.geometry.perimeter",
+                  "title": "Perimetrul figurilor geometrice",
+                  "prerequisites": [
+                    "math.geometry.figures",
+                    "math.operations.add_subtract"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.geometry.perimeter.lesson",
+                      "title": "Perimetrul figurilor geometrice",
+                      "explanation": "Perimetrul este lungimea întregului contur. Adunăm lungimile tuturor laturilor, exprimate în aceeași unitate. La dreptunghi, laturile opuse sunt egale, astfel putem dubla suma unei lungimi și a unei lățimi. La pătrat toate cele patru laturi sunt egale.",
+                      "definitions": [
+                        "Pătrat: P = 4 × l.",
+                        "Dreptunghi: P = 2 × (L + l).",
+                        "Triunghi: P = a + b + c."
+                      ],
+                      "visuals": [
+                        {
+                          "type": "rectangle",
+                          "width": 8,
+                          "height": 5,
+                          "unit": "cm"
+                        }
+                      ],
+                      "worked_examples": [
+                        {
+                          "question": "Un dreptunghi are 8 cm lungime și 5 cm lățime. Câți cm are perimetrul?",
+                          "steps": [
+                            "8 + 5 = 13 cm.",
+                            "13 × 2 = 26 cm."
+                          ],
+                          "answer": 26,
+                          "visual": {
+                            "type": "geometry_diagram",
+                            "kind": "rectangle",
+                            "ratio": [
+                              8,
+                              5
+                            ],
+                            "top": "8 cm",
+                            "left": "5 cm"
+                          }
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Calcularea ariei în loc de perimetru.",
+                        "Adunarea numai a două laturi ale dreptunghiului."
+                      ],
+                      "strategies": [
+                        "Imaginează-ți un gard în jurul figurii.",
+                        "Notează unitatea de lungime."
+                      ],
+                      "comprehension": [
+                        "Care este perimetrul în cm al unui pătrat cu latura de 9 cm?"
+                      ],
+                      "challenges": [
+                        "Un dreptunghi are perimetrul de 58 m și lățimea 11 m. Cât este lungimea în metri?",
+                        "Un triunghi are laturile de 7 cm, 9 cm și 12 cm. Care este perimetrul în cm?"
+                      ],
+                      "prerequisites": [
+                        "math.geometry.figures",
+                        "math.operations.add_subtract"
+                      ],
+                      "practice_competency": "math.geometry.perimeter",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "3.2",
+                    "5.3"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "math.geometry.area",
+                  "title": "Aria unei suprafețe",
+                  "prerequisites": [
+                    "math.geometry.figures",
+                    "math.operations.multiply"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.geometry.area.lesson",
+                      "title": "Aria unei suprafețe",
+                      "explanation": "Aria măsoară cât de mare este suprafața acoperită de o figură. Folosim un pătrățel de 1 cm pe 1 cm drept unitate, numită centimetru pătrat. Numărăm pătrățelele întregi și putem aproxima porțiunile incomplete. La un dreptunghi desenat pe rețea, înmulțim numărul de rânduri cu pătrățelele din fiecare rând.",
+                      "definitions": [
+                        "1 cm² este aria unui pătrat cu latura de 1 cm.",
+                        "Un dreptunghi format din m rânduri, fiecare cu n pătrățele de 1 cm², are m × n cm²."
+                      ],
+                      "visuals": [
+                        {
+                          "type": "rectangle",
+                          "width": 6,
+                          "height": 4,
+                          "unit": "cm",
+                          "grid": true
+                        }
+                      ],
+                      "worked_examples": [
+                        {
+                          "question": "O figură acoperă 4 rânduri a câte 6 pătrățele de 1 cm². Care este aria în cm²?",
+                          "steps": [
+                            "4 × 6 = 24 pătrățele.",
+                            "Aria este 24 cm²."
+                          ],
+                          "answer": 24,
+                          "visual": {
+                            "type": "geometry_diagram",
+                            "kind": "grid",
+                            "rows": 4,
+                            "columns": 6,
+                            "caption": "Un pătrățel are aria de 1 cm²."
+                          }
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Folosirea unității cm în loc de cm².",
+                        "Confundarea conturului cu suprafața."
+                      ],
+                      "strategies": [
+                        "Desenează o rețea sau folosește hârtie cu pătrățele.",
+                        "Numără pe rânduri egale."
+                      ],
+                      "comprehension": [
+                        "Un pătrat acoperă 7 rânduri a câte 7 pătrățele de 1 cm². Ce arie are în cm²?"
+                      ],
+                      "challenges": [
+                        "Un desen de 5 × 8 pătrățele de 1 cm² are 6 pătrățele necolorate. Câți cm² sunt colorați?",
+                        "Un dreptunghi acoperă 36 pătrățele de 1 cm², a câte 9 în fiecare rând. Câte rânduri are?"
+                      ],
+                      "prerequisites": [
+                        "math.geometry.figures",
+                        "math.operations.multiply"
+                      ],
+                      "practice_competency": "math.geometry.area",
+                      "grade": "IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "IV",
+                  "curriculum_codes": [
+                    "3.2"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "math.geometry.solids",
+                  "title": "Corpurile geometrice și volumul",
+                  "prerequisites": [
+                    "math.geometry.figures"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.geometry.solids.lesson",
+                      "title": "Corpurile geometrice și volumul",
+                      "explanation": "Corpurile geometrice ocupă spațiu. Cubul are șase fețe pătrate, paralelipipedul dreptunghic are șase fețe dreptunghiulare. Piramida are o bază și fețe laterale triunghiulare; cilindrul are două baze circulare, conul are o bază circulară și un vârf, sfera este rotundă. Volumul poate fi explorat numărând cuburi-unitate puse în straturi.",
+                      "definitions": [
+                        "Cubul are 6 fețe, 12 muchii și 8 vârfuri.",
+                        "Un cub-unitate de latură 1 cm are volum 1 cm³."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Câte vârfuri are un cub?",
+                          "steps": [
+                            "Patru vârfuri sunt sus și patru jos.",
+                            "4 + 4 = 8."
+                          ],
+                          "answer": 8,
+                          "visual": {
+                            "type": "geometry_diagram",
+                            "kind": "cube"
+                          }
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Confundarea unui cerc desenat cu o sferă.",
+                        "Numărarea numai a cuburilor vizibile."
+                      ],
+                      "strategies": [
+                        "Privește cutii și ambalaje din mai multe direcții.",
+                        "Desfă o cutie sau construiește un corp din cuburi."
+                      ],
+                      "comprehension": [
+                        "Care corp are două baze circulare?"
+                      ],
+                      "challenges": [
+                        "Câte muchii are un cub?",
+                        "O cutie este plină cu 3 straturi, fiecare cu 4 rânduri de câte 2 cuburi de 1 cm³. Ce volum are în cm³?"
+                      ],
+                      "prerequisites": [
+                        "math.geometry.figures"
+                      ],
+                      "practice_competency": "math.geometry.solids",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "3.2"
+                  ],
+                  "extension": false
+                }
+              ]
+            },
+            {
+              "id": "math.measurement",
+              "title": "Mărimi și măsurare",
+              "competencies": [
+                {
+                  "id": "math.measurement.conversions",
+                  "title": "Lungime, capacitate și masă",
+                  "prerequisites": [
+                    "math.operations.multiply",
+                    "math.operations.divide"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.measurement.conversions.lesson",
+                      "title": "Lungime, capacitate și masă",
+                      "explanation": "Alegem unitatea după obiect: metri pentru lungime, litri pentru capacitate, kilograme pentru masă. În clasa a III-a măsurăm și calculăm în aceeași unitate, apoi în clasa a IV-a transformăm. La unitățile metrice apropiate, fiecare treaptă este de 10 ori mai mare sau mai mică. Trecerea de la o unitate mare la una mică mărește numărul de unități.",
+                      "definitions": [
+                        "1 km = 1 000 m; 1 m = 10 dm = 100 cm = 1 000 mm.",
+                        "1 l = 10 dl = 100 cl = 1 000 ml.",
+                        "1 kg = 1 000 g; 1 t = 1 000 kg; 1 q = 100 kg."
+                      ],
+                      "visuals": [
+                        {
+                          "type": "table",
+                          "headers": [
+                            "Unitate",
+                            "Echivalență"
+                          ],
+                          "rows": [
+                            [
+                              "1 km",
+                              "1 000 m"
+                            ],
+                            [
+                              "1 m",
+                              "100 cm"
+                            ],
+                            [
+                              "1 l",
+                              "1 000 ml"
+                            ],
+                            [
+                              "1 kg",
+                              "1 000 g"
+                            ]
+                          ]
+                        }
+                      ],
+                      "worked_examples": [
+                        {
+                          "question": "Câți centimetri sunt în 4 m și 7 cm?",
+                          "steps": [
+                            "4 m = 400 cm.",
+                            "400 + 7 = 407 cm."
+                          ],
+                          "answer": 407
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Adunarea unor mărimi exprimate în unități diferite.",
+                        "Alegerea sensului greșit de transformare."
+                      ],
+                      "strategies": [
+                        "Transformă toate datele în aceeași unitate înainte de calcul.",
+                        "Alege un reper real: o riglă, o sticlă de un litru, un kilogram de făină."
+                      ],
+                      "comprehension": [
+                        "Câți mililitri sunt în 3 litri?"
+                      ],
+                      "challenges": [
+                        "Câte grame cântăresc 2 kg și 350 g?",
+                        "O sfoară de 5 m este tăiată cu 85 cm. Câți cm rămân?",
+                        "Câte kg sunt 2 tone și 3 chintale?"
+                      ],
+                      "prerequisites": [
+                        "math.operations.multiply",
+                        "math.operations.divide"
+                      ],
+                      "practice_competency": "math.measurement.conversions",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "4.1",
+                    "4.2"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "math.measurement.time_money",
+                  "title": "Timp, calendar și bani",
+                  "prerequisites": [
+                    "math.operations.add_subtract",
+                    "math.operations.divide"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.measurement.time_money.lesson",
+                      "title": "Timp, calendar și bani",
+                      "explanation": "Ceasul și calendarul măsoară durata. O oră nu are 100, ci 60 de minute. Calculăm intervalele pornind de la început și mergând până la sfârșit. Pentru bani, 1 leu are 100 de bani, iar un euro are 100 de eurocenți. Calculăm totalul cumpărăturilor și restul din suma plătită.",
+                      "definitions": [
+                        "1 oră = 60 min; 1 min = 60 s; 1 zi = 24 h; 1 săptămână = 7 zile.",
+                        "1 leu = 100 bani. 1 euro = 100 eurocenți.",
+                        "Un an are 12 luni și 365 zile, sau 366 dacă este bisect."
+                      ],
+                      "visuals": [
+                        {
+                          "type": "number_line",
+                          "start": 0,
+                          "end": 60,
+                          "step": 15,
+                          "marked": [
+                            0,
+                            15,
+                            30,
+                            45,
+                            60
+                          ]
+                        }
+                      ],
+                      "worked_examples": [
+                        {
+                          "question": "De la 9:40 până la 11:10 câte minute trec?",
+                          "steps": [
+                            "9:40 → 10:00: 20 min.",
+                            "10:00 → 11:00: 60 min.",
+                            "11:00 → 11:10: 10 min.",
+                            "20 + 60 + 10 = 90 min."
+                          ],
+                          "answer": 90
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Tratarea timpului ca unități zecimale.",
+                        "Scăderea sumei plătite din preț, în loc de invers."
+                      ],
+                      "strategies": [
+                        "Pentru intervale, parcurge întâi până la ora completă.",
+                        "Transformă lei și bani în bani când este convenabil."
+                      ],
+                      "comprehension": [
+                        "Câte minute sunt în 2 ore și 15 minute?"
+                      ],
+                      "challenges": [
+                        "Un produs costă 14 lei și 75 bani. Plătești 20 lei. Ce rest primești, în bani?",
+                        "Câte zile sunt în 5 săptămâni și 3 zile?",
+                        "Un film începe la 16:45 și durează 95 minute. La ce oră se termină?"
+                      ],
+                      "prerequisites": [
+                        "math.operations.add_subtract",
+                        "math.operations.divide"
+                      ],
+                      "practice_competency": "math.measurement.time_money",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "4.1",
+                    "4.2"
+                  ],
+                  "extension": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "math.data_chapter",
+          "title": "Date și reprezentări",
+          "topics": [
+            {
+              "id": "math.data",
+              "title": "Tabele, grafice și diagrame",
+              "competencies": [
+                {
+                  "id": "math.data.interpret",
+                  "title": "Citirea și reprezentarea datelor",
+                  "prerequisites": [
+                    "math.numbers.compare",
+                    "math.operations.add_subtract"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "math.data.interpret.lesson",
+                      "title": "Citirea și reprezentarea datelor",
+                      "explanation": "Un tabel pune informațiile în rânduri și coloane. Un grafic cu bare arată valorile prin lungimi, iar un grafic liniar poate arăta schimbarea în timp. Citește titlul, etichetele și scara înainte de a compara. Putem ordona, grupa, aduna și scădea valori dintr-un tabel.",
+                      "definitions": [
+                        "Scara arată cât reprezintă o gradație.",
+                        "Un grafic are etichete și unități care trebuie citite."
+                      ],
+                      "visuals": [
+                        {
+                          "type": "table",
+                          "headers": [
+                            "Zi",
+                            "Cărți"
+                          ],
+                          "rows": [
+                            [
+                              "Luni",
+                              4
+                            ],
+                            [
+                              "Marți",
+                              7
+                            ],
+                            [
+                              "Miercuri",
+                              5
+                            ]
+                          ]
+                        }
+                      ],
+                      "worked_examples": [
+                        {
+                          "question": "Cărți citite: luni 4, marți 7, miercuri 5. Câte în total?",
+                          "steps": [
+                            "4 + 7 + 5 = 16."
+                          ],
+                          "answer": 16
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Citirea unei bare fără a observa scara.",
+                        "Confundarea unei valori cu totalul."
+                      ],
+                      "strategies": [
+                        "Transformă graficul într-un tabel când ai mai multe calcule.",
+                        "Compară valorile doar în aceeași unitate."
+                      ],
+                      "comprehension": [
+                        "Într-un grafic o gradație înseamnă 5 elevi. Bara de fotbal are 4 gradații. Câți elevi aleg fotbalul?"
+                      ],
+                      "challenges": [
+                        "Tabel: mere 45 kg, pere 30 kg, prune 25 kg. Cu câte kg depășesc merele perele?",
+                        "Temperaturile la 8, 12 și 16 sunt 12, 19, 17 grade. Cu câte grade a crescut temperatura de la 8 la 12?"
+                      ],
+                      "prerequisites": [
+                        "math.numbers.compare",
+                        "math.operations.add_subtract"
+                      ],
+                      "practice_competency": "math.data.interpret",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Matematică"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "5.2"
+                  ],
+                  "extension": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "romanian",
+      "name": "Limba și literatura română",
+      "chapters": [
+        {
+          "id": "romanian.words_chapter",
+          "title": "Cuvinte și vocabular",
+          "topics": [
+            {
+              "id": "romanian.vocabulary",
+              "title": "Sensurile cuvintelor",
+              "competencies": [
+                {
+                  "id": "romanian.vocabulary.synonyms",
+                  "title": "Sinonime și antonime",
+                  "prerequisites": [],
+                  "lessons": [
+                    {
+                      "id": "romanian.vocabulary.synonyms.lesson",
+                      "title": "Sinonime și antonime",
+                      "explanation": "Sensul unui cuvânt depinde de propoziția în care apare. Sinonimele au sens asemănător, iar antonimele au sens opus. Le alegem astfel încât propoziția să rămână firească și să păstreze mesajul. Uneori mai multe sinonime sunt potrivite.",
+                      "definitions": [
+                        "Sinonime: vesel – bucuros.",
+                        "Antonime: aproape – departe."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "În „Copilul privea uimit ninsoarea”, dă un sinonim pentru „uimit”.",
+                          "steps": [
+                            "Copilul este surprins de ninsoare.",
+                            "„Mirat” păstrează sensul în acest context."
+                          ],
+                          "answer": "mirat"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Alegerea unui cuvânt asemănător ca sunet, dar cu alt sens.",
+                        "Folosirea unui sinonim potrivit într-un context, dar nepotrivit în altul."
+                      ],
+                      "strategies": [
+                        "Citește propoziția completă.",
+                        "Înlocuiește cuvântul și verifică dacă ideea rămâne aceeași."
+                      ],
+                      "comprehension": [
+                        "Scrie un antonim pentru „curajos” în enunțul „Cavalerul curajos a pornit la drum”."
+                      ],
+                      "challenges": [
+                        "Alege sinonimul potrivit pentru „domol” în „Vântul sufla domol”.",
+                        "Potrivește fiecare cuvânt cu un antonim: vesel, harnic, larg."
+                      ],
+                      "prerequisites": [],
+                      "practice_competency": "romanian.vocabulary.synonyms",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Limba și literatura română"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "1.3",
+                    "3.1"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "romanian.vocabulary.polysemy",
+                  "title": "Sensuri diferite ale aceluiași cuvânt",
+                  "prerequisites": [
+                    "romanian.vocabulary.synonyms"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "romanian.vocabulary.polysemy.lesson",
+                      "title": "Sensuri diferite ale aceluiași cuvânt",
+                      "explanation": "Unele cuvinte au mai multe sensuri, iar altele pot avea aceeași formă, dar sensuri fără legătură. Contextul ne ajută să înțelegem la ce se referă cuvântul. De exemplu, „broască” poate însemna animal sau mecanismul unei uși. Expresiile pot avea sens figurat: „a fi cu ochii în patru” înseamnă a fi foarte atent.",
+                      "definitions": [
+                        "Sensul unui cuvânt se lămurește din context.",
+                        "O expresie figurată transmite o idee diferită de sensul literal."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Ce înseamnă „lac” în „Bunicul a dat masa cu lac”?",
+                          "steps": [
+                            "Contextul este îngrijirea lemnului, deci lacul este substanța aplicată pe masă."
+                          ],
+                          "answer": "Substanță pentru protejarea lemnului"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Interpretarea unei expresii cu înțeles literal.",
+                        "Alegerea primului sens cunoscut fără a citi propoziția."
+                      ],
+                      "strategies": [
+                        "Caută indicii în cuvintele vecine.",
+                        "Alcătuiește două propoziții în care același cuvânt are sensuri diferite."
+                      ],
+                      "comprehension": [
+                        "Ce înseamnă „mare” în „Copilul privește marea”?"
+                      ],
+                      "challenges": [
+                        "Ce înseamnă expresia „a pune umărul la treabă”?",
+                        "Alege propoziția în care „pui” este o acțiune."
+                      ],
+                      "prerequisites": [
+                        "romanian.vocabulary.synonyms"
+                      ],
+                      "practice_competency": "romanian.vocabulary.polysemy",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Limba și literatura română"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "1.3",
+                    "3.1",
+                    "4.4"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "romanian.vocabulary.word_family",
+                  "title": "Familia de cuvinte și câmpul lexical",
+                  "prerequisites": [
+                    "romanian.vocabulary.synonyms"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "romanian.vocabulary.word_family.lesson",
+                      "title": "Familia de cuvinte și câmpul lexical",
+                      "explanation": "Cuvintele din aceeași familie sunt înrudite prin formă și sens, pornind de la o bază comună. De exemplu, „floare”, „florar”, „florărie” au legătură prin formă și sens. Câmpul lexical grupează cuvinte legate de aceeași temă, chiar dacă nu au o bază comună: floare, frunză, tulpină.",
+                      "definitions": [
+                        "Familia de cuvinte: înrudire prin formă și sens.",
+                        "Câmpul lexical: legătură prin temă.",
+                        "Formele de plural sau de gen ale aceluiași cuvânt nu sunt automat cuvinte noi ale familiei."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Care este un cuvânt din familia lui „pădure”?",
+                          "steps": [
+                            "„Pădurar” este înrudit și ca formă, și ca sens cu „pădure”."
+                          ],
+                          "answer": "pădurar"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Alegerea cuvintelor asemănătoare numai prin înțeles.",
+                        "Confundarea cuvintelor înrudite cu formele flexionare."
+                      ],
+                      "strategies": [
+                        "Caută partea comună a cuvintelor.",
+                        "Verifică dacă există și o legătură de sens."
+                      ],
+                      "comprehension": [
+                        "Alege cuvântul înrudit cu „a citi”."
+                      ],
+                      "challenges": [
+                        "Selectează cuvintele din familia lui „floare”.",
+                        "Care cuvânt aparține câmpului lexical „școală”, fără a fi din familia lui „școală”?"
+                      ],
+                      "prerequisites": [
+                        "romanian.vocabulary.synonyms"
+                      ],
+                      "practice_competency": "romanian.vocabulary.word_family",
+                      "grade": "IV — extindere",
+                      "source": "Extindere pentru admitere și concursuri; exerciții originale"
+                    }
+                  ],
+                  "grade": "IV — extindere",
+                  "curriculum_codes": [
+                    "4.4"
+                  ],
+                  "extension": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "romanian.grammar_chapter",
+          "title": "Gramatică",
+          "topics": [
+            {
+              "id": "romanian.grammar",
+              "title": "Părți de vorbire",
+              "competencies": [
+                {
+                  "id": "romanian.grammar.noun",
+                  "title": "Substantivul: gen, număr, fel",
+                  "prerequisites": [],
+                  "lessons": [
+                    {
+                      "id": "romanian.grammar.noun.lesson",
+                      "title": "Substantivul: gen, număr, fel",
+                      "explanation": "Substantivul denumește ființe, lucruri, fenomene ale naturii sau alte realități, de exemplu copil, carte, ploaie, bucurie. Substantivele comune denumesc categorii, iar cele proprii individualizează. Pentru gen putem folosi „un/doi”, „o/două” și „un/două”. Numărul arată unul sau mai multe obiecte.",
+                      "definitions": [
+                        "Masculin: un copac – doi copaci.",
+                        "Feminin: o carte – două cărți.",
+                        "Neutru: un creion – două creioane.",
+                        "Substantivele proprii se scriu cu inițială mare."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Ce gen are substantivul „caiet”?",
+                          "steps": [
+                            "Spunem un caiet, două caiete.",
+                            "Genul este neutru."
+                          ],
+                          "answer": "neutru"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Identificarea genului după ultima literă.",
+                        "Confundarea substantivului cu adjectivul care îl descrie."
+                      ],
+                      "strategies": [
+                        "Pune cuvântul la singular și plural.",
+                        "Folosește testul un/doi, o/două, un/două."
+                      ],
+                      "comprehension": [
+                        "În enunțul „Pe lac înoată lebede albe”, scrie substantivul care denumește ființe."
+                      ],
+                      "challenges": [
+                        "Alege genul substantivului „stea”.",
+                        "Selectează substantivele din „Pădurea liniștită ascunde poieni și izvoare”."
+                      ],
+                      "prerequisites": [],
+                      "practice_competency": "romanian.grammar.noun",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Limba și literatura română"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "4.4"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "romanian.grammar.adjective",
+                  "title": "Adjectivul și acordul",
+                  "prerequisites": [
+                    "romanian.grammar.noun"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "romanian.grammar.adjective.lesson",
+                      "title": "Adjectivul și acordul",
+                      "explanation": "Adjectivul arată o însușire a unui substantiv. El se acordă cu substantivul în gen și număr: copil harnic, fată harnică, copii harnici, fete harnice. Adjectivul poate fi înainte sau după substantiv.",
+                      "definitions": [
+                        "Adjectivul calificativ răspunde adesea la întrebarea „cum este?”.",
+                        "Acordul în gen și număr păstrează legătura dintre adjectiv și substantiv."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Completează: „fete …” cu adjectivul „curajos”, în forma potrivită.",
+                          "steps": [
+                            "Fete este feminin plural.",
+                            "Forma adjectivului este curajoase."
+                          ],
+                          "answer": "curajoase"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Acordarea adjectivului cu un substantiv vecin greșit.",
+                        "Confundarea cuvintelor care numesc obiecte cu cele care exprimă însușiri."
+                      ],
+                      "strategies": [
+                        "Identifică substantivul descris.",
+                        "Schimbă numărul și urmărește forma adjectivului."
+                      ],
+                      "comprehension": [
+                        "Identifică adjectivul din „Sub stejarul bătrân se odihnea o pisică”."
+                      ],
+                      "challenges": [
+                        "Completează „copaci …” cu forma corectă a adjectivului „înalt”.",
+                        "În care grup acordul este corect?"
+                      ],
+                      "prerequisites": [
+                        "romanian.grammar.noun"
+                      ],
+                      "practice_competency": "romanian.grammar.adjective",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Limba și literatura română"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "4.4"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "romanian.grammar.pronoun",
+                  "title": "Pronumele personal",
+                  "prerequisites": [
+                    "romanian.grammar.noun"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "romanian.grammar.pronoun.lesson",
+                      "title": "Pronumele personal",
+                      "explanation": "Pronumele personal arată persoanele care vorbesc, cele cărora li se vorbește sau cele despre care se vorbește. Înlocuiește deseori un substantiv, ca să evităm repetarea: „Mara citește. Ea povestește”. Persoana I este cea care vorbește, a II-a cea căreia i se vorbește, a III-a cea despre care se vorbește.",
+                      "definitions": [
+                        "Singular: eu, tu, el, ea.",
+                        "Plural: noi, voi, ei, ele.",
+                        "Pronumele personal poate avea și forme scurte, precum îl, o, i, le."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Înlocuiește „Ana și Irina” cu un pronume personal.",
+                          "steps": [
+                            "Sunt două persoane de gen feminin.",
+                            "Pronumele este ele."
+                          ],
+                          "answer": "ele"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Confundarea pronumelui personal cu un nume propriu.",
+                        "Alegerea unui pronume fără acord de persoană."
+                      ],
+                      "strategies": [
+                        "Înlocuiește numele fără a schimba ideea.",
+                        "Caută persoana și numărul."
+                      ],
+                      "comprehension": [
+                        "Ce persoană are pronumele „noi”?"
+                      ],
+                      "challenges": [
+                        "Identifică pronumele personal în „Ei au adus flori”.",
+                        "Completează: „Radu și Dan cântă. … pregătesc un concert.”"
+                      ],
+                      "prerequisites": [
+                        "romanian.grammar.noun"
+                      ],
+                      "practice_competency": "romanian.grammar.pronoun",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Limba și literatura română"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "4.4"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "romanian.grammar.verb",
+                  "title": "Verbul: persoană, număr, timp",
+                  "prerequisites": [
+                    "romanian.grammar.pronoun"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "romanian.grammar.verb.lesson",
+                      "title": "Verbul: persoană, număr, timp",
+                      "explanation": "Verbul exprimă o acțiune, o stare sau existența. Prin schimbarea formei, ne arată cine realizează acțiunea și când se petrece. Spunem „ieri am citit”, „acum citesc”, „mâine voi citi”. Persoana și numărul verbului se potrivesc de obicei cu persoana care face acțiunea.",
+                      "definitions": [
+                        "Trecut: acțiunea a avut loc înaintea momentului vorbirii.",
+                        "Prezent: acțiunea are loc acum.",
+                        "Viitor: acțiunea va avea loc ulterior."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Ce timp are verbul „au lucrat” din „Ieri au lucrat în grădină”?",
+                          "steps": [
+                            "Acțiunea este încheiată înaintea momentului vorbirii."
+                          ],
+                          "answer": "trecut"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Confundarea verbului cu un cuvânt care numește o acțiune, ca „alergare”.",
+                        "Alegerea timpului după un singur cuvânt fără context."
+                      ],
+                      "strategies": [
+                        "Întreabă ce face, ce a făcut sau ce va face.",
+                        "Schimbă propoziția de la singular la plural."
+                      ],
+                      "comprehension": [
+                        "Identifică verbul complet din „Mâine vom vizita muzeul”."
+                      ],
+                      "challenges": [
+                        "Ce persoană și număr are verbul „scrieți” în „Voi scrieți atent”?",
+                        "Completează enunțul la trecut: „Acum citesc. Ieri … .”"
+                      ],
+                      "prerequisites": [
+                        "romanian.grammar.pronoun"
+                      ],
+                      "practice_competency": "romanian.grammar.verb",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Limba și literatura română"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "4.4"
+                  ],
+                  "extension": false
+                }
+              ]
+            },
+            {
+              "id": "romanian.syntax",
+              "title": "Propoziția și părțile de propoziție",
+              "competencies": [
+                {
+                  "id": "romanian.syntax.subject_predicate",
+                  "title": "Subiectul și predicatul",
+                  "prerequisites": [
+                    "romanian.grammar.noun",
+                    "romanian.grammar.verb"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "romanian.syntax.subject_predicate.lesson",
+                      "title": "Subiectul și predicatul",
+                      "explanation": "Predicatul spune ce face sau ce se spune despre subiect. În propoziții simple cu predicat verbal, identificăm verbul. Subiectul arată despre cine sau despre ce este vorba. Poate apărea înainte sau după predicat. Verbul și subiectul se acordă în persoană și număr.",
+                      "definitions": [
+                        "Subiectul poate răspunde la „Cine?” sau „Ce?” raportat la predicat.",
+                        "Predicatul verbal poate fi exprimat printr-o formă verbală alcătuită din mai multe cuvinte."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Identifică subiectul în „În grădină au înflorit trandafirii”.",
+                          "steps": [
+                            "Predicatul este au înflorit.",
+                            "Cine sau ce a înflorit? Trandafirii."
+                          ],
+                          "answer": "trandafirii"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Identificarea locului acțiunii drept subiect.",
+                        "Alegerea automată a primului cuvânt ca subiect.",
+                        "Omiterea unei componente a formei verbale."
+                      ],
+                      "strategies": [
+                        "Identifică mai întâi verbul.",
+                        "Întreabă cine realizează acțiunea."
+                      ],
+                      "comprehension": [
+                        "Identifică subiectul în „Peste câmp zboară rândunelele”."
+                      ],
+                      "challenges": [
+                        "Identifică predicatul în „Copiii au găsit o hartă”.",
+                        "Completează cu verbul „a cânta” la prezent: „Păsările … dimineața”."
+                      ],
+                      "prerequisites": [
+                        "romanian.grammar.noun",
+                        "romanian.grammar.verb"
+                      ],
+                      "practice_competency": "romanian.syntax.subject_predicate",
+                      "grade": "IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Limba și literatura română"
+                    }
+                  ],
+                  "grade": "IV",
+                  "curriculum_codes": [
+                    "4.4"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "romanian.syntax.sentence",
+                  "title": "Propoziții enunțiative, interogative și exclamative",
+                  "prerequisites": [
+                    "romanian.syntax.subject_predicate"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "romanian.syntax.sentence.lesson",
+                      "title": "Propoziții enunțiative, interogative și exclamative",
+                      "explanation": "O propoziție transmite o idee și are, în mod obișnuit, un predicat. În vorbire folosim intonația, iar în scris semne de punctuație. O propoziție enunțiativă transmite o informație, cea interogativă întreabă, iar o propoziție exclamativă exprimă o emoție puternică sau o exclamare.",
+                      "definitions": [
+                        "Punctul încheie de regulă un enunț afirmativ sau negativ.",
+                        "Semnul întrebării marchează o întrebare directă.",
+                        "Semnul exclamării poate încheia o exclamație sau un îndemn rostit apăsat."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Ce fel de propoziție este „Când pleacă trenul?”",
+                          "steps": [
+                            "Cere o informație și se încheie cu semnul întrebării."
+                          ],
+                          "answer": "interogativă"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Folosirea semnului întrebării în enunțuri care doar relatează o întrebare indirectă."
+                      ],
+                      "strategies": [
+                        "Citește cu voce tare și identifică intenția comunicării.",
+                        "Verifică predicatul și semnul final."
+                      ],
+                      "comprehension": [
+                        "Alege enunțul exclamativ."
+                      ],
+                      "challenges": [
+                        "Ce semn final trebuie scris în „Ai terminat desenul…”?",
+                        "Care propoziție este enunțiativă, negativă?"
+                      ],
+                      "prerequisites": [
+                        "romanian.syntax.subject_predicate"
+                      ],
+                      "practice_competency": "romanian.syntax.sentence",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Limba și literatura română"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "2.4",
+                    "4.1"
+                  ],
+                  "extension": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "romanian.correct_chapter",
+          "title": "Scriere corectă și punctuație",
+          "topics": [
+            {
+              "id": "romanian.orthography",
+              "title": "Ortografie și punctuație",
+              "competencies": [
+                {
+                  "id": "romanian.orthography.hyphen",
+                  "title": "Ortograma și cratima",
+                  "prerequisites": [],
+                  "lessons": [
+                    {
+                      "id": "romanian.orthography.hyphen.lesson",
+                      "title": "Ortograma și cratima",
+                      "explanation": "Cratima poate lega cuvinte rostite împreună: s-a, l-a, i-a, m-ai, ne-am. Alegerea între forme asemănătoare se face după sens și după cuvintele din jur. În „Maria s-a întors”, s-a participă la forma verbului. În „cartea sa”, sa arată posesia. În „El ia cartea”, ia este verbul a lua, iar în „El i-a dat cartea”, i-a leagă două cuvinte.",
+                      "definitions": [
+                        "sa: poate fi înlocuit cu „lui” sau „ei” în expresii de posesie; s-a apare în forme precum s-a oprit.",
+                        "sau = ori; s-au apare în forme ca s-au oprit.",
+                        "la indică adesea locul/direcția; l-a apare în forme ca l-a văzut."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Alege forma corectă: „Maria sa/s-a întors acasă”.",
+                          "steps": [
+                            "Este o acțiune exprimată prin s-a întors.",
+                            "Sa arată posesia în „cartea sa”."
+                          ],
+                          "answer": "s-a"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Alegerea ortogramei după sunet.",
+                        "Scrierea lui „s-a” în „cartea sa”."
+                      ],
+                      "strategies": [
+                        "Citește tot enunțul.",
+                        "Testează sensul alternativ sau schimbă timpul verbului."
+                      ],
+                      "comprehension": [
+                        "Completează „Ei … pregătit de excursie”."
+                      ],
+                      "challenges": [
+                        "Scrie forma potrivită: „Am fost … bibliotecă”.",
+                        "Alege varianta corectă.",
+                        "Completează „Am ales un caiet … un creion”."
+                      ],
+                      "prerequisites": [],
+                      "practice_competency": "romanian.orthography.hyphen",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Limba și literatura română"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "4.1",
+                    "4.4"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "romanian.orthography.spelling",
+                  "title": "Sunete, silabe, litere și scriere corectă",
+                  "prerequisites": [],
+                  "lessons": [
+                    {
+                      "id": "romanian.orthography.spelling.lesson",
+                      "title": "Sunete, silabe, litere și scriere corectă",
+                      "explanation": "Literele sunt semnele scrise ale sunetelor. O silabă se rostește cu o singură deschidere a gurii și conține un nucleu vocalic. Diacriticele schimbă forma corectă și uneori sensul cuvântului. Scriem de regulă â în interiorul cuvântului și î la început și la sfârșit; î se păstrează în unele cuvinte derivate ori compuse, precum neînțeles. Înainte de p și b scriem de obicei m, ca în câmp și umbrelă.",
+                      "definitions": [
+                        "Vocalele pot forma singure silabe.",
+                        "Grupurile ce, ci, ge, gi, che, chi, ghe, ghi cer atenție la rostire și scriere.",
+                        "Inițiala mare apare la început de enunț și la nume proprii."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Desparte cuvântul „fereastră” în silabe.",
+                          "steps": [
+                            "Cuvântul se desparte fe-reas-tră."
+                          ],
+                          "answer": "fe-reas-tră"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Omiterea diacriticelor în cuvinte precum „câine”.",
+                        "Scrierea „înpreună” în loc de „împreună”.",
+                        "Confundarea numărului de litere cu numărul de silabe."
+                      ],
+                      "strategies": [
+                        "Rostește rar cuvântul și desparte-l în silabe.",
+                        "Recitește textul după ce l-ai scris."
+                      ],
+                      "comprehension": [
+                        "Alege cuvântul scris corect."
+                      ],
+                      "challenges": [
+                        "Câte silabe are „bibliotecă”?",
+                        "Completează cu diacritice forma „caine”.",
+                        "Alege forma scrisă corect."
+                      ],
+                      "prerequisites": [],
+                      "practice_competency": "romanian.orthography.spelling",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Limba și literatura română"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "4.1",
+                    "4.4"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "romanian.orthography.punctuation",
+                  "title": "Semne de punctuație și dialog",
+                  "prerequisites": [
+                    "romanian.syntax.sentence"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "romanian.orthography.punctuation.lesson",
+                      "title": "Semne de punctuație și dialog",
+                      "explanation": "Punctuația face scrisul clar. Virgula poate despărți elementele unei enumerări și marchează adresarea directă. Două puncte pot introduce o enumerare sau vorbirea directă, iar linia de dialog marchează începutul replicii. Întrebările directe se încheie cu semnul întrebării.",
+                      "definitions": [
+                        "Virgulă în enumerare: mere, pere și prune.",
+                        "Virgulă în adresare: „Mara, vino aici!”.",
+                        "Linia de dialog introduce replica.",
+                        "Nu despărțim cu virgulă subiectul de predicat în propoziția obișnuită."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Alege enunțul punctuat corect.",
+                          "steps": [
+                            "Virgula se pune după numele persoanei căreia ne adresăm."
+                          ],
+                          "answer": "Radu, vino acasă!"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Lipsa virgulei când ne adresăm cuiva.",
+                        "Adăugarea virgulei între subiect și predicat."
+                      ],
+                      "strategies": [
+                        "Caută enumerări și numele persoanei căreia i te adresezi.",
+                        "Citește cu intonația potrivită."
+                      ],
+                      "comprehension": [
+                        "Alege scrierea corectă."
+                      ],
+                      "challenges": [
+                        "Alege enunțul corect punctuat.",
+                        "Completează cu semnul potrivit: „În penar am trei obiecte… pix, creion și radieră.”"
+                      ],
+                      "prerequisites": [
+                        "romanian.syntax.sentence"
+                      ],
+                      "practice_competency": "romanian.orthography.punctuation",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Limba și literatura română"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "4.1",
+                    "4.4"
+                  ],
+                  "extension": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "romanian.reading_chapter",
+          "title": "Lectură și înțelegerea textului",
+          "topics": [
+            {
+              "id": "romanian.reading",
+              "title": "Citirea activă",
+              "competencies": [
+                {
+                  "id": "romanian.reading.details",
+                  "title": "Informații explicite și ordinea întâmplărilor",
+                  "prerequisites": [],
+                  "lessons": [
+                    {
+                      "id": "romanian.reading.details.lesson",
+                      "title": "Informații explicite și ordinea întâmplărilor",
+                      "explanation": "Când citești, urmărești cine participă, ce se întâmplă, unde și când. Răspunsurile explicite se găsesc direct în text. Pentru a ordona întâmplările, caută indicii temporale precum dimineața, apoi, după aceea și la sfârșit. Recitește pasajul înainte de a răspunde.",
+                      "definitions": [
+                        "Personaje: ființele care participă la întâmplări.",
+                        "Timp și loc: reperele când și unde.",
+                        "Informație explicită: spusă direct în text."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Text: „Dimineața, Daria plecă la lac. În rucsac avea un măr și o sticlă cu apă. După o oră, se întoarse.” Unde a plecat Daria?",
+                          "steps": [
+                            "Prima propoziție precizează că Daria plecă la lac."
+                          ],
+                          "answer": "la lac"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Răspunsul din memorie fără recitire.",
+                        "Confundarea a două personaje."
+                      ],
+                      "strategies": [
+                        "Subliniază propoziția care dovedește răspunsul.",
+                        "Notează succesiunea faptelor."
+                      ],
+                      "comprehension": [
+                        "Text: „Vlad a plantat un stejar lângă fântână, miercuri. Sâmbătă a udat copăcelul.” În ce zi a plantat Vlad stejarul?"
+                      ],
+                      "challenges": [
+                        "Text: „Mai întâi am pregătit ghiveciul. Am pus pământ și semințe. La urmă am udat.” Ordonează acțiunile.",
+                        "Text: „La atelier, Mara a ales hârtie verde, iar Teo hârtie albastră. Au decupat stele pentru afiș.” Ce culoare a ales Teo?"
+                      ],
+                      "prerequisites": [],
+                      "practice_competency": "romanian.reading.details",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Limba și literatura română"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "3.1",
+                    "3.3"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "romanian.reading.inference",
+                  "title": "Deducții, trăsături și argumentarea unui răspuns",
+                  "prerequisites": [
+                    "romanian.reading.details"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "romanian.reading.inference.lesson",
+                      "title": "Deducții, trăsături și argumentarea unui răspuns",
+                      "explanation": "Uneori textul nu spune direct ce simte sau de ce acționează un personaj. Deducem folosind indicii din fapte și vorbe. O interpretare bună se bazează pe text și poate fi formulată în moduri diferite. Pentru a susține o părere, oferă un motiv legat de o întâmplare precisă.",
+                      "definitions": [
+                        "Deducție: concluzie obținută din indicii.",
+                        "Argument: explicație care susține o idee cu dovezi."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Text: „Când a văzut puiul căzut, Irina s-a oprit, l-a ferit de pisică și a chemat un adult.” Ce trăsătură sugerează gestul?",
+                          "steps": [
+                            "Irina se preocupă de siguranța puiului și cere ajutor."
+                          ],
+                          "answer": "Grijulie"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Inventarea unui detaliu care nu apare și nu este sugerat de text.",
+                        "Alegerea unei trăsături fără exemplu."
+                      ],
+                      "strategies": [
+                        "Caută gestul, replica sau decizia personajului.",
+                        "Folosește „Cred că…, deoarece…”."
+                      ],
+                      "comprehension": [
+                        "Text: „Când a greșit modelul, Radu a desfăcut construcția și a încercat din nou, de trei ori.” Ce trăsătură sugerează?"
+                      ],
+                      "challenges": [
+                        "Text: „Norii s-au adunat, iar oamenii și-au grăbit pasul și au scos umbrele.” Ce este probabil să urmeze?",
+                        "Text: „La final, Ilinca a împărțit toate materialele rămase colegilor care nu aveau.” Numește o trăsătură a Ilincăi și justific-o."
+                      ],
+                      "prerequisites": [
+                        "romanian.reading.details"
+                      ],
+                      "practice_competency": "romanian.reading.inference",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Limba și literatura română"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "3.2",
+                    "3.3",
+                    "3.4"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "romanian.reading.main_idea",
+                  "title": "Ideea principală, planul și rezumatul",
+                  "prerequisites": [
+                    "romanian.reading.details"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "romanian.reading.main_idea.lesson",
+                      "title": "Ideea principală, planul și rezumatul",
+                      "explanation": "Ideea principală spune pe scurt despre ce este vorba într-un fragment. Detaliile explică sau dezvoltă ideea. Împărțim textul în fragmente logice, formulăm câte o idee principală și alcătuim planul simplu de idei. În rezumat păstrăm numai întâmplările importante, în ordinea lor, cu propriile cuvinte.",
+                      "definitions": [
+                        "Plan simplu: lista ideilor principale în succesiunea textului.",
+                        "Titlul trebuie să aibă legătură cu tema centrală.",
+                        "Rezumatul păstrează esențialul."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Text: „Elevii au strâns hârtie veche, au sortat-o și au dus-o la reciclare.” Alege ideea principală.",
+                          "steps": [
+                            "Colectarea, sortarea și transportul sunt pași ai reciclării."
+                          ],
+                          "answer": "Elevii au organizat reciclarea hârtiei."
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Copierea tuturor detaliilor în rezumat.",
+                        "Confundarea unui titlu posibil cu o informație minoră."
+                      ],
+                      "strategies": [
+                        "Întreabă „Despre ce este fragmentul?” și „Ce se întâmplă important?”.",
+                        "Recitește pentru a elimina repetările."
+                      ],
+                      "comprehension": [
+                        "Text: „O veveriță aduna nuci. Una căzu între rădăcini. Veverița săpă atent și o găsi.” Alege titlul potrivit."
+                      ],
+                      "challenges": [
+                        "Ce este important să păstrezi într-un rezumat?",
+                        "Text: „Un copil a găsit o floare ofilită. A udat-o zilnic. După câteva zile, floarea și-a ridicat frunzele.” Formulează ideea principală într-o propoziție."
+                      ],
+                      "prerequisites": [
+                        "romanian.reading.details"
+                      ],
+                      "practice_competency": "romanian.reading.main_idea",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Limba și literatura română"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "3.1",
+                    "3.3",
+                    "4.4"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "romanian.reading.functional",
+                  "title": "Textul informativ, afișul, tabelul și harta",
+                  "prerequisites": [
+                    "romanian.reading.details"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "romanian.reading.functional.lesson",
+                      "title": "Textul informativ, afișul, tabelul și harta",
+                      "explanation": "Un text informativ transmite cunoștințe despre un subiect. Afișul și invitația oferă informații utile pentru o activitate: ce, când, unde și pentru cine. Un tabel sau o hartă permit găsirea rapidă a datelor. Citește titlul, subtitlurile, legenda și unitățile, apoi caută informația exactă.",
+                      "definitions": [
+                        "Text informativ: explică sau prezintă fapte.",
+                        "Text funcțional: ajută cititorul să facă ceva practic.",
+                        "Afișul are date esențiale și mesaj vizibil."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Afiș: „Atelier de ceramică, sâmbătă, ora 11, sala 3. Participarea este gratuită.” Unde are loc atelierul?",
+                          "steps": [
+                            "Afișul precizează sala 3."
+                          ],
+                          "answer": "sala 3"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Citirea numai a titlului.",
+                        "Confundarea orei de început cu ora de încheiere."
+                      ],
+                      "strategies": [
+                        "Transformă întrebarea într-un cuvânt-cheie.",
+                        "Citește toate etichetele înainte de a răspunde."
+                      ],
+                      "comprehension": [
+                        "Invitație: „Expoziție de desene, 12 aprilie, ora 10, biblioteca școlii.” În ce zi are loc evenimentul?"
+                      ],
+                      "challenges": [
+                        "Text: „În toamnă, multe păsări migratoare pleacă spre regiuni mai calde pentru a găsi hrană.” Ce tip de text este?",
+                        "Pe un plan, legenda arată că un triunghi verde înseamnă parc. Ce găsești în locul marcat astfel?"
+                      ],
+                      "prerequisites": [
+                        "romanian.reading.details"
+                      ],
+                      "practice_competency": "romanian.reading.functional",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Limba și literatura română"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "3.1",
+                    "3.4"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "romanian.reading.literary",
+                  "title": "Textul narativ, descrierea și poezia",
+                  "prerequisites": [
+                    "romanian.reading.main_idea",
+                    "romanian.reading.inference"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "romanian.reading.literary.lesson",
+                      "title": "Textul narativ, descrierea și poezia",
+                      "explanation": "Textul narativ prezintă întâmplări desfășurate în timp și spațiu. Textul descriptiv surprinde trăsături ale unei persoane, ființe, obiect sau loc, folosind adjective și imagini sugerate de cuvinte. Poezia este organizată adesea în versuri și strofe; rima poate apărea la sfârșitul unor versuri. Un text literar îmbină adesea povestirea, descrierea și dialogul.",
+                      "definitions": [
+                        "Vers: un rând al poeziei.",
+                        "Strofă: grup de versuri.",
+                        "Descriere de tip portret: trăsături fizice și/sau sufletești ale unei persoane."
+                      ],
+                      "visuals": [
+                        {
+                          "type": "text",
+                          "caption": "Lectură extinsă, text original",
+                          "text": "Ceasul din grădină\n\nÎn dimineața de sâmbătă, când frunzele teilor încă păstrau picăturile unei ploi scurte, Ana ieși în curtea bunicului cu un caiet sub braț. În săptămâna aceea, la școală, clasa pregătise o expoziție despre felul în care oamenii pot observa și măsura timpul. Unii copii aduseseră desene cu ceasuri, alții construiseră clepsidre din sticle, iar Ana se gândea să prezinte ceva ce putea realiza singură, cu materiale găsite în gospodărie. Bunicul îi povestise cândva despre ceasurile solare, pe care oamenii le foloseau cu mult înainte ca în fiecare casă să existe un ceas. Ana voia să afle dacă putea face unul chiar în grădină.\n\nLa marginea aleii se afla un loc neted, luminat de soare. Ana luă un băț drept, îl înfipse în pământ și așeză lângă el o foaie mare de carton, sprijinită pe câteva pietricele. Umbra bățului se întindea spre marginea cartonului. Fata lipi acolo o bucățică de hârtie și scrise ora pe care o văzuse la ceasul din casă. Apoi se așeză pe bancă și începu să deseneze modelul proiectului. Își imagina cercuri frumos colorate, litere îngrijite și chiar o săgeată roșie. Când se uită din nou la umbră, observă că aceasta se îndepărtase puțin de semnul făcut.\n\n— Bunicule, de ce se mișcă umbra? întrebă ea, arătând cartonul.\n\n— Privește unde vezi soarele acum și unde l-ai văzut când ai ieșit prima dată, răspunse bunicul. Poți observa schimbarea fără să te uiți direct la soare. Marchează umbra la mai multe ore, apoi compară semnele.\n\nAna ascultă sfatul. La fiecare oră întreagă, revenea lângă băț, desena un mic semn și nota ora. Uneori umbra era lungă, alteori mai scurtă, iar direcția ei se schimba. Fata își aminti că nu trebuie să privească soarele direct. Își așeză caietul într-un loc ferit și scrise numai ceea ce observase cu adevărat. Nu voia să completeze din imaginație măsurătorile pe care nu le făcuse.\n\nPe la prânz, vântul ridică o margine a cartonului. Ana alergă după o piatră mai grea, dar, până se întoarse, cartonul se deplasase câțiva centimetri. Fata încercă să-l așeze la loc. Semnele făcute dimineața păreau însă ciudate: umbra nu mai trecea prin locul în care se aștepta să o vadă.\n\n— Trebuie să strâng totul și să încep altădată, spuse ea, dezamăgită. Expoziția este luni și nu cred că mai termin.\n\nBunicul îi arătă două urme subțiri rămase în pământ, acolo unde fuseseră pietricelele.\n\n— Ce ne spun aceste urme?\n\n— Unde a stat cartonul! răspunse Ana. Dacă îl așez lângă ele, pot reface poziția de dimineață.\n\nFata potrivi cu grijă cartonul și verifică umbra. De data aceasta, semnul nou era la locul potrivit. În caiet, notă și incidentul cu vântul. Se gândi că un ceas solar trebuie să rămână nemișcat, altfel marcajele nu mai au aceeași legătură cu umbra. Își dădu seama că greșeala o ajutase să înțeleagă mai bine cum funcționa dispozitivul. În loc să ascundă întâmplarea, hotărî să o prezinte colegilor.\n\nDupă-amiază, veni și Mihai, un vecin care lucra la o clepsidră. Avea nevoie de o bucată de carton pentru suportul celor două sticle. Ana îl invită să vadă ce construise ea. Mihai se miră că umbra bățului putea indica momente diferite ale zilei. A vrut să unească toate semnele cu o linie dreaptă, însă Ana îi explică de ce le lăsa exact acolo unde le observase. Cei doi au schimbat idei despre proiectele lor. Ana i-a oferit o bucată de carton dintr-o cutie veche, iar Mihai i-a adus câteva pietre plate, potrivite pentru a fixa foaia.\n\nDuminică, cerul se acoperi de nori. Ana ieși la ora nouă, dar umbra bățului era foarte slabă. După câteva minute, dispăru aproape cu totul. Fata își scoase ceasul de mână și constată că acesta funcționa în continuare, în timp ce dispozitivul din grădină nu îi mai oferea un semn clar. În caiet, adăugă o observație: ceasul solar are nevoie de lumină solară suficientă și nu poate indica timpul în orice condiții. Apoi realiză un mic desen în care compara cele două situații, cu soare și cu nori. Îi plăcea că proiectul avea acum și o explicație despre limitele măsurătorilor.\n\nLuni dimineața, Ana își aduse la școală modelul, caietul și desenele. Pe masă erau deja câteva clepsidre și un ceas de carton cu ace mobile. Când îi veni rândul, fata povesti cum începuse experimentul, cum suflase vântul și cum își refăcuse marcajele. Le arătă colegilor semnele făcute în diferite momente, fără să pretindă că ele pot fi folosite în orice grădină sau în orice anotimp. A explicat că vremurile și locurile diferite trebuie luate în considerare atunci când construim un asemenea ceas.\n\nLa sfârșit, o colegă întrebă dacă ar fi putut să lase cartonul într-un loc ferit de vânt încă de la început. Ana zâmbi și spuse că data viitoare l-ar fixa mai bine. Învățătoarea îi aminti că un experiment bun poate include atât reușite, cât și întrebări noi. Fata își privi caietul, plin de mici săgeți, semne și propoziții adăugate pe parcurs. Nu arăta exact ca desenul colorat pe care îl imaginase la început, dar fiecare pagină păstra o urmă a încercărilor ei. În drum spre bancă, Ana se gândi că învățase mai mult observând atent grădina și discutând cu ceilalți decât ar fi învățat dacă ar fi copiat pur și simplu un model de ceas. Era mulțumită că nu renunțase atunci când cartonul fusese mișcat."
+                        }
+                      ],
+                      "worked_examples": [
+                        {
+                          "question": "Text: „Pârâul sclipitor curgea printre pietre rotunde, sub ramuri verzi.” Ce predomină?",
+                          "steps": [
+                            "Textul creează imaginea pârâului prin însușiri."
+                          ],
+                          "answer": "Descrierea"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Confundarea numărului de versuri cu numărul de strofe.",
+                        "Considerarea oricărui text literar ca fiind numai narativ."
+                      ],
+                      "strategies": [
+                        "Observă verbele de acțiune și adjectivele descriptive.",
+                        "Recitește cu atenție semnele dialogului."
+                      ],
+                      "comprehension": [
+                        "Text: „Am pornit spre vârf. Am traversat podul și apoi am ajuns la cabană.” Ce predomină?"
+                      ],
+                      "challenges": [
+                        "Câte versuri are poezia: „Peste dealuri, dimineața,\nSoarele trezește ceața.\nUn izvor sclipind apare,\nDuce vestea către zare.”?",
+                        "Care pereche de cuvinte rimează în versurile „Pe alee stă o floare / Lângă ea se-arată soare”?"
+                      ],
+                      "prerequisites": [
+                        "romanian.reading.main_idea",
+                        "romanian.reading.inference"
+                      ],
+                      "practice_competency": "romanian.reading.literary",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Limba și literatura română",
+                      "reading_passage": "Ceasul din grădină\n\nÎn dimineața de sâmbătă, când frunzele teilor încă păstrau picăturile unei ploi scurte, Ana ieși în curtea bunicului cu un caiet sub braț. În săptămâna aceea, la școală, clasa pregătise o expoziție despre felul în care oamenii pot observa și măsura timpul. Unii copii aduseseră desene cu ceasuri, alții construiseră clepsidre din sticle, iar Ana se gândea să prezinte ceva ce putea realiza singură, cu materiale găsite în gospodărie. Bunicul îi povestise cândva despre ceasurile solare, pe care oamenii le foloseau cu mult înainte ca în fiecare casă să existe un ceas. Ana voia să afle dacă putea face unul chiar în grădină.\n\nLa marginea aleii se afla un loc neted, luminat de soare. Ana luă un băț drept, îl înfipse în pământ și așeză lângă el o foaie mare de carton, sprijinită pe câteva pietricele. Umbra bățului se întindea spre marginea cartonului. Fata lipi acolo o bucățică de hârtie și scrise ora pe care o văzuse la ceasul din casă. Apoi se așeză pe bancă și începu să deseneze modelul proiectului. Își imagina cercuri frumos colorate, litere îngrijite și chiar o săgeată roșie. Când se uită din nou la umbră, observă că aceasta se îndepărtase puțin de semnul făcut.\n\n— Bunicule, de ce se mișcă umbra? întrebă ea, arătând cartonul.\n\n— Privește unde vezi soarele acum și unde l-ai văzut când ai ieșit prima dată, răspunse bunicul. Poți observa schimbarea fără să te uiți direct la soare. Marchează umbra la mai multe ore, apoi compară semnele.\n\nAna ascultă sfatul. La fiecare oră întreagă, revenea lângă băț, desena un mic semn și nota ora. Uneori umbra era lungă, alteori mai scurtă, iar direcția ei se schimba. Fata își aminti că nu trebuie să privească soarele direct. Își așeză caietul într-un loc ferit și scrise numai ceea ce observase cu adevărat. Nu voia să completeze din imaginație măsurătorile pe care nu le făcuse.\n\nPe la prânz, vântul ridică o margine a cartonului. Ana alergă după o piatră mai grea, dar, până se întoarse, cartonul se deplasase câțiva centimetri. Fata încercă să-l așeze la loc. Semnele făcute dimineața păreau însă ciudate: umbra nu mai trecea prin locul în care se aștepta să o vadă.\n\n— Trebuie să strâng totul și să încep altădată, spuse ea, dezamăgită. Expoziția este luni și nu cred că mai termin.\n\nBunicul îi arătă două urme subțiri rămase în pământ, acolo unde fuseseră pietricelele.\n\n— Ce ne spun aceste urme?\n\n— Unde a stat cartonul! răspunse Ana. Dacă îl așez lângă ele, pot reface poziția de dimineață.\n\nFata potrivi cu grijă cartonul și verifică umbra. De data aceasta, semnul nou era la locul potrivit. În caiet, notă și incidentul cu vântul. Se gândi că un ceas solar trebuie să rămână nemișcat, altfel marcajele nu mai au aceeași legătură cu umbra. Își dădu seama că greșeala o ajutase să înțeleagă mai bine cum funcționa dispozitivul. În loc să ascundă întâmplarea, hotărî să o prezinte colegilor.\n\nDupă-amiază, veni și Mihai, un vecin care lucra la o clepsidră. Avea nevoie de o bucată de carton pentru suportul celor două sticle. Ana îl invită să vadă ce construise ea. Mihai se miră că umbra bățului putea indica momente diferite ale zilei. A vrut să unească toate semnele cu o linie dreaptă, însă Ana îi explică de ce le lăsa exact acolo unde le observase. Cei doi au schimbat idei despre proiectele lor. Ana i-a oferit o bucată de carton dintr-o cutie veche, iar Mihai i-a adus câteva pietre plate, potrivite pentru a fixa foaia.\n\nDuminică, cerul se acoperi de nori. Ana ieși la ora nouă, dar umbra bățului era foarte slabă. După câteva minute, dispăru aproape cu totul. Fata își scoase ceasul de mână și constată că acesta funcționa în continuare, în timp ce dispozitivul din grădină nu îi mai oferea un semn clar. În caiet, adăugă o observație: ceasul solar are nevoie de lumină solară suficientă și nu poate indica timpul în orice condiții. Apoi realiză un mic desen în care compara cele două situații, cu soare și cu nori. Îi plăcea că proiectul avea acum și o explicație despre limitele măsurătorilor.\n\nLuni dimineața, Ana își aduse la școală modelul, caietul și desenele. Pe masă erau deja câteva clepsidre și un ceas de carton cu ace mobile. Când îi veni rândul, fata povesti cum începuse experimentul, cum suflase vântul și cum își refăcuse marcajele. Le arătă colegilor semnele făcute în diferite momente, fără să pretindă că ele pot fi folosite în orice grădină sau în orice anotimp. A explicat că vremurile și locurile diferite trebuie luate în considerare atunci când construim un asemenea ceas.\n\nLa sfârșit, o colegă întrebă dacă ar fi putut să lase cartonul într-un loc ferit de vânt încă de la început. Ana zâmbi și spuse că data viitoare l-ar fixa mai bine. Învățătoarea îi aminti că un experiment bun poate include atât reușite, cât și întrebări noi. Fata își privi caietul, plin de mici săgeți, semne și propoziții adăugate pe parcurs. Nu arăta exact ca desenul colorat pe care îl imaginase la început, dar fiecare pagină păstra o urmă a încercărilor ei. În drum spre bancă, Ana se gândi că învățase mai mult observând atent grădina și discutând cu ceilalți decât ar fi învățat dacă ar fi copiat pur și simplu un model de ceas. Era mulțumită că nu renunțase atunci când cartonul fusese mișcat."
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "3.2",
+                    "3.3",
+                    "3.4"
+                  ],
+                  "extension": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "romanian.writing_chapter",
+          "title": "Redactare și comunicare",
+          "topics": [
+            {
+              "id": "romanian.writing",
+              "title": "Redactarea textelor",
+              "competencies": [
+                {
+                  "id": "romanian.writing.narrative",
+                  "title": "Compunerea: povestire, descriere și dialog",
+                  "prerequisites": [
+                    "romanian.reading.literary",
+                    "romanian.orthography.punctuation"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "romanian.writing.narrative.lesson",
+                      "title": "Compunerea: povestire, descriere și dialog",
+                      "explanation": "O compunere narativă poate avea introducere (cine, unde, când), cuprins (ce se întâmplă, ce dificultate apare) și încheiere (cum se rezolvă și ce se schimbă). Folosește detalii potrivite, dialog scurt și expresii firești. Un text descriptiv prezintă un loc sau un portret de la impresia generală spre detalii. Înainte de predare, recitește și corectează.",
+                      "definitions": [
+                        "Alineatul marchează o idee nouă.",
+                        "Planul de idei ajută organizarea.",
+                        "Legături utile: la început, între timp, în cele din urmă."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Scrie o povestire scurtă în 4–5 enunțuri, despre o călătorie în care ajuți pe cineva.",
+                          "steps": [
+                            "Introducerea stabilește locul și timpul.",
+                            "Cuprinsul prezintă problema și gestul de ajutor.",
+                            "Încheierea arată rezultatul."
+                          ],
+                          "answer": "Într-o dimineață am pornit cu autobuzul spre munte. O fetiță nu își găsea mănușa. Am căutat împreună sub scaune, până am găsit-o. Mi-a mulțumit, iar călătoria a continuat cu zâmbete."
+                        }
+                      ],
+                      "common_mistakes": [
+                        "O succesiune de acțiuni fără legătură.",
+                        "Dialog introdus fără să contribuie la poveste.",
+                        "Uitarea unei cerințe precum titlu sau număr de enunțuri."
+                      ],
+                      "strategies": [
+                        "Scrie planul în 3 idei.",
+                        "Bifează cerințele și corectează acordurile la final."
+                      ],
+                      "comprehension": [
+                        "Scrie 6–8 enunțuri cu titlul „Podul de hârtie”. Include un obstacol, o încercare nouă și o replică de dialog."
+                      ],
+                      "challenges": [
+                        "Descrie în 5–7 enunțuri un parc imaginar, folosind cel puțin trei adjective și două detalii legate de simțuri.",
+                        "Continuă în 7–9 enunțuri: „În cutia din pod, fetița găsi o cheie ruginită.” Include un dialog și o încheiere surprinzătoare."
+                      ],
+                      "prerequisites": [
+                        "romanian.reading.literary",
+                        "romanian.orthography.punctuation"
+                      ],
+                      "practice_competency": "romanian.writing.narrative",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Limba și literatura română"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "4.2",
+                    "4.4",
+                    "4.5"
+                  ],
+                  "extension": false
+                },
+                {
+                  "id": "romanian.writing.functional",
+                  "title": "Mesaje practice: invitație, afiș și carte poștală",
+                  "prerequisites": [
+                    "romanian.reading.functional",
+                    "romanian.orthography.punctuation"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "romanian.writing.functional.lesson",
+                      "title": "Mesaje practice: invitație, afiș și carte poștală",
+                      "explanation": "Textele funcționale au un scop clar: să inviți, să anunți, să mulțumești sau să soliciți o informație. O invitație trebuie să spună ce eveniment are loc, când și unde. Un mesaj de mulțumire are formulă de adresare și un motiv clar. O carte poștală transmite un mesaj scurt, potrivit destinatarului. Practicăm pe situații imaginare, fără date personale.",
+                      "definitions": [
+                        "Invitație: destinatar, eveniment, dată/oră, loc, invitație clară.",
+                        "Afiș: titlu, mesaj, date esențiale.",
+                        "Formulele de adresare și încheiere depind de relația dintre interlocutori."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Scrie o invitație imaginară pentru o expoziție de desene, 20 mai, ora 10, sala de lectură.",
+                          "steps": [
+                            "Formula de adresare indică destinatarul.",
+                            "Sunt prezente evenimentul, data, ora și locul.",
+                            "Mesajul invită clar."
+                          ],
+                          "answer": "Dragi colegi, vă invităm la expoziția noastră de desene, pe 20 mai, la ora 10, în sala de lectură. Vă așteptăm cu drag!"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Lipsa locului sau a orei.",
+                        "Mesaje prea lungi, în care scopul nu se mai vede."
+                      ],
+                      "strategies": [
+                        "Răspunde la „Cine? Ce? Când? Unde?”.",
+                        "Recitește mesajul din perspectiva destinatarului."
+                      ],
+                      "comprehension": [
+                        "Redactează un afiș imaginar pentru un schimb de cărți: vineri, ora 12, la bibliotecă. Menționează ce să aducă participanții."
+                      ],
+                      "challenges": [
+                        "Ce informație lipsește din invitația „Te invit la teatru sâmbătă, în sala mare”?",
+                        "Scrie un mesaj imaginar de mulțumire pentru colegii care te-au ajutat să termini un afiș."
+                      ],
+                      "prerequisites": [
+                        "romanian.reading.functional",
+                        "romanian.orthography.punctuation"
+                      ],
+                      "practice_competency": "romanian.writing.functional",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Limba și literatura română"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "4.2",
+                    "4.3"
+                  ],
+                  "extension": false
+                }
+              ]
+            },
+            {
+              "id": "romanian.communication",
+              "title": "Comunicarea orală și interacțiunea",
+              "competencies": [
+                {
+                  "id": "romanian.communication.dialogue",
+                  "title": "Ascultare activă, dialog și prezentare",
+                  "prerequisites": [
+                    "romanian.reading.details"
+                  ],
+                  "lessons": [
+                    {
+                      "id": "romanian.communication.dialogue.lesson",
+                      "title": "Ascultare activă, dialog și prezentare",
+                      "explanation": "Un dialog bun presupune să asculți până la capăt, să răspunzi la subiect, să ceri lămuriri când ceva nu este clar și să respecți rândul la vorbire. La o prezentare, anunți subiectul, oferi idei în ordine și închei cu o concluzie. Pentru o solicitare politicoasă folosim un ton adecvat și formule de respect. Exersează și cu voce tare, împreună cu un adult, pentru ascultare și intonație.",
+                      "definitions": [
+                        "Interlocutor: persoana cu care comunicăm.",
+                        "O întrebare de clarificare cere informația care lipsește.",
+                        "Relatarea orală urmărește o succesiune logică."
+                      ],
+                      "visuals": [],
+                      "worked_examples": [
+                        {
+                          "question": "Un coleg spune „Ne întâlnim după atelier”, fără a spune unde. Ce întrebare este potrivită?",
+                          "steps": [
+                            "Întrebarea clarifică informația despre loc."
+                          ],
+                          "answer": "Unde ne întâlnim după atelier?"
+                        }
+                      ],
+                      "common_mistakes": [
+                        "Întreruperea interlocutorului.",
+                        "Presupunerea sensului unui mesaj neclar fără a cere lămuriri."
+                      ],
+                      "strategies": [
+                        "Ascultă o lectură făcută de un adult și povestește ideile importante.",
+                        "Exersează întrebările politicoase."
+                      ],
+                      "comprehension": [
+                        "Alege solicitarea potrivită către bibliotecar."
+                      ],
+                      "challenges": [
+                        "Când nu înțelegi o explicație, ce faci?",
+                        "Ordonează pașii unei prezentări de carte."
+                      ],
+                      "prerequisites": [
+                        "romanian.reading.details"
+                      ],
+                      "practice_competency": "romanian.communication.dialogue",
+                      "grade": "III–IV",
+                      "source": "OMEN 5003/2014, anexa 2 — Limba și literatura română"
+                    }
+                  ],
+                  "grade": "III–IV",
+                  "curriculum_codes": [
+                    "1.1",
+                    "1.2",
+                    "1.3",
+                    "1.4",
+                    "1.5",
+                    "2.1",
+                    "2.2",
+                    "2.3",
+                    "2.4",
+                    "2.5"
+                  ],
+                  "extension": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Programa școlară Matematică, clasele III–IV, OMEN 5003/2014, anexa 2",
+      "url": "https://www.ecat.ro/wp-content/uploads/2021/05/21-Matematica_clasele-a-III-a-a-IV-a.pdf",
+      "year": 2014,
+      "note": "Copie a documentului ministerial; conținuturi și sugestii metodologice.",
+      "id": "curriculum_math",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Programa școlară Limba și literatura română, clasele III–IV, OMEN 5003/2014, anexa 2",
+      "url": "https://www.ecat.ro/wp-content/uploads/2021/05/01-Limba-si-literatura-romana_clasele-a-III-a-a-IV-a.pdf",
+      "year": 2014,
+      "note": "Copie a documentului ministerial; comunicare orală/scrisă și elemente de construcție a comunicării.",
+      "id": "curriculum_romanian",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Ordinul 5003/2014, copie ISJ Timiș",
+      "url": "https://www.isj.tm.edu.ro/public/data_files/specializari/fisier-8065.pdf",
+      "year": 2014,
+      "id": "curriculum_order",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Ministerul Educației — EN II, IV, VI, calendar și metodologie 2026",
+      "url": "https://www.edu.ro/EN_II_IV_VI",
+      "year": 2026,
+      "id": "national_2026",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "EN IV 2026 Matematică și Științe ale naturii, Caietul cadrului didactic (copie)",
+      "url": "https://tribunainvatamantului.ro/wp-content/uploads/2026/05/EN_IV_2026_Matematica_si_Stiinte_ale_naturii_Caiet_cadru_didactic.pdf",
+      "year": 2026,
+      "id": "national_2026_points",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Colegiul Național „Zinca Golescu” — Metodologia selecției clasei a V-a 2024",
+      "url": "https://zinca-golescu.ro/wp-content/uploads/2024/06/Metodologia-in-vederea-constituirii-clasei-a-V-.pdf",
+      "year": 2024,
+      "id": "zinca_2024",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Colegiul Național „Zinca Golescu” — barem, varianta 1, 11 iunie 2022",
+      "url": "https://zinca-golescu.ro/wp-content/uploads/2022/06/barem_-admitere_cls-V_11_iunie_2022.pdf",
+      "year": 2022,
+      "id": "zinca_2022",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Colegiul Național „Ion C. Brătianu” — subiect și barem ISJ Argeș, 17 iunie 2023",
+      "url": "https://colegiulbratianu.ro/wp-content/uploads/2023/06/Admitere_V.pdf",
+      "year": 2023,
+      "id": "bratianu_2023",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Colegiul Național „Ion C. Brătianu” — calendar selecție 2024",
+      "url": "https://colegiulbratianu.ro/wp-content/uploads/2024/04/Calendarul-selectiei.pdf",
+      "year": 2024,
+      "id": "bratianu_2024",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Colegiul Național de Informatică „Tudor Vianu” — Regulament Micii Campioni 2026",
+      "url": "https://portal.lbi.ro/wp-content/uploads/2026/04/Regulament-MICII-CAMPIONI-2026.pdf",
+      "year": 2026,
+      "id": "vianu_2026",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Programa concursului Micii Campioni 2025",
+      "url": "https://portal.lbi.ro/wp-content/uploads/2025/04/Programa-Micii-Campioni-2025.pdf",
+      "year": 2025,
+      "id": "vianu_2025_program",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Micii Campioni 2021 — proba I, subiecte și barem",
+      "url": "https://portal.lbi.ro/wp-content/uploads/2021/07/Subiecte-si-barem-z1.pdf",
+      "year": 2021,
+      "id": "vianu_2021_day1",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Micii Campioni 2021 — proba II, subiecte și barem",
+      "url": "https://portal.lbi.ro/wp-content/uploads/2021/07/Subiecte-si-barem-z2.pdf",
+      "year": 2021,
+      "id": "vianu_2021_day2",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Colegiul Național „Vasile Alecsandri” Galați — admitere în clasa a V-a, 2026",
+      "url": "https://cnva.eu/2026/06/12/clasa-a-v-a-2026-2027/",
+      "year": 2026,
+      "id": "cnva_2026",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Colegiul Național „Vasile Alecsandri” — test de competențe matematică, sesiunea iunie 2026",
+      "url": "https://cnva.eu/wp-content/uploads/2026/06/Matematica-admitere-clasa-5-an-2026.pdf",
+      "year": 2026,
+      "id": "cnva_math_2026",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Colegiul Național „Vasile Alecsandri” — ROI 2025–2026, anexa 2",
+      "url": "https://cnva.eu/wp-content/uploads/2025/09/ROI-CNVA-2025-2026_final_1.pdf",
+      "year": 2025,
+      "id": "cnva_rules_2025",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Școala Gimnazială „Nicolae Iorga” Pitești — invitație și regulament Caleidoscop Matematic 2025",
+      "url": "https://scoala5.ro/wp-content/uploads/2025/12/Invitatie-CM8.pdf",
+      "year": 2025,
+      "id": "caleidoscop_2025",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Caleidoscop Matematic — clasa a IV-a, variantă 1, 13 decembrie 2025",
+      "url": "https://concursuri-matematica-arges.weebly.com/uploads/1/3/7/2/13724970/cm_4_2025.pdf",
+      "year": 2025,
+      "id": "caleidoscop_barem_2025",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Concursul județean „Dor de Eminescu”, ediția 7, regulament 2022–2023",
+      "url": "https://scoalaliviurebreanumioveni.weebly.com/uploads/1/3/7/2/13724970/regulamentul_de_organizare_al_concursului_%C5%9Ecolar_de_performan%C5%A2%C4%82_dor_de_eminescu.pdf",
+      "year": 2023,
+      "id": "dor_2023",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "ISJ Argeș — olimpiada județeană de limba și literatura română, clasa IV, 6 aprilie 2019",
+      "url": "https://isjarges.ro/olimpiada-de-limba-si-literatura-romana-etapa-judeteana-06-04-2019/",
+      "year": 2019,
+      "id": "ollr_arges_2019",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Regulamentul specific ONM 2026, copie ISJ Vaslui",
+      "url": "https://isj.vs.edu.ro/download/Regulament_Olimpiada_Nationala_Matematica_2026ONM.pdf",
+      "year": 2026,
+      "id": "onm_rules_2026",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "Școala Matei Basarab Pitești — olimpiada de matematică, etapa pe școală, clasa IV",
+      "url": "https://www.scoalamateibasarab.ro/online/images/pdf/SUBIECTE-PENTRU-OLIMPIADA-DE-MATEMATICA-clasa-a-4-a.pdf",
+      "note": "Sursa publică nu precizează anul; nu este etapa județeană.",
+      "id": "math_local",
+      "checked": "2026-12-24"
+    },
+    {
+      "title": "ISJ Argeș — Calendar proiecte de educație extrașcolară județene 2026–2027",
+      "url": "https://isjarges.ro/wp-content/uploads/2026/11/AG_CPEEJ_-2026-2027.pdf",
+      "year": 2026,
+      "id": "arges_2027",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "caleidoscop_lingvist_2025",
+      "title": "Caleidoscop Lingvist — clasa a IV-a, variantă 2, subiect și barem, 12 aprilie 2025",
+      "url": "https://scoala5.ro/wp-content/uploads/2025/04/CL_4_2025.pdf",
+      "year": 2025
+    }
+  ],
+  "tests": [
+    {
+      "id": "zinca-golescu",
+      "title": "Colegiul Național „Zinca Golescu” — simulare mixtă originală",
+      "subject": "mixed",
+      "type": "admission",
+      "duration_minutes": 120,
+      "question_ids": [
+        "exam.zinca.math.1",
+        "exam.zinca.math.2",
+        "exam.zinca.math.3",
+        "exam.zinca.math.4",
+        "exam.zinca.romanian.1",
+        "exam.zinca.romanian.2",
+        "exam.zinca.romanian.3",
+        "exam.zinca.romanian.4",
+        "exam.zinca.romanian.5",
+        "exam.zinca.romanian.6",
+        "exam.zinca.romanian.7"
+      ],
+      "source": "Colegiul Național „Zinca Golescu” — Metodologia selecției clasei a V-a 2024",
+      "source_url": "https://zinca-golescu.ro/wp-content/uploads/2024/06/Metodologia-in-vederea-constituirii-clasei-a-V-.pdf",
+      "source_id": "zinca_2024",
+      "scoring": "45 p matematică + 45 p română (inclusiv redactarea) + 10 p din oficiu. Barem de format 2022, durată conform metodologiei 2024; punctele parțiale se verifică individual.",
+      "scoring_method": "points",
+      "points": {
+        "exam.zinca.math.1": 15,
+        "exam.zinca.math.2": 12,
+        "exam.zinca.math.3": 8,
+        "exam.zinca.math.4": 10,
+        "exam.zinca.romanian.1": 4,
+        "exam.zinca.romanian.2": 6,
+        "exam.zinca.romanian.3": 5,
+        "exam.zinca.romanian.4": 4,
+        "exam.zinca.romanian.5": 4,
+        "exam.zinca.romanian.6": 7,
+        "exam.zinca.romanian.7": 15
+      },
+      "base_points": 10,
+      "max_points": 100,
+      "official": false,
+      "original_simulation": true,
+      "school": "Zinca Golescu, Pitești",
+      "year": 2024,
+      "scoring_source": "https://zinca-golescu.ro/wp-content/uploads/2022/06/barem_-admitere_cls-V_11_iunie_2022.pdf",
+      "base_points_by_subject": {
+        "math": 5,
+        "romanian": 5
+      }
+    },
+    {
+      "id": "ion-c-bratianu",
+      "title": "Colegiul Național „Ion C. Brătianu” — simulare mixtă originală",
+      "subject": "mixed",
+      "type": "admission",
+      "duration_minutes": 90,
+      "question_ids": [
+        "exam.bratianu.math.1",
+        "exam.bratianu.math.2",
+        "exam.bratianu.math.3",
+        "exam.bratianu.math.4",
+        "exam.bratianu.romanian.1",
+        "exam.bratianu.romanian.2",
+        "exam.bratianu.romanian.3",
+        "exam.bratianu.romanian.4",
+        "exam.bratianu.romanian.5",
+        "exam.bratianu.romanian.6",
+        "exam.bratianu.romanian.7"
+      ],
+      "source": "Colegiul Național „Ion C. Brătianu” — subiect și barem ISJ Argeș, 17 iunie 2023",
+      "source_url": "https://colegiulbratianu.ro/wp-content/uploads/2023/06/Admitere_V.pdf",
+      "source_id": "bratianu_2023",
+      "scoring": "Format 17 iunie 2023: 45 p matematică, 45 p română, 10 p din oficiu. Durata istorică 90 min; calendarul 2024 prevedea o probă de 120 min dacă era necesară.",
+      "scoring_method": "points",
+      "points": {
+        "exam.bratianu.math.1": 10,
+        "exam.bratianu.math.2": 8,
+        "exam.bratianu.math.3": 7,
+        "exam.bratianu.math.4": 20,
+        "exam.bratianu.romanian.1": 4,
+        "exam.bratianu.romanian.2": 6,
+        "exam.bratianu.romanian.3": 4,
+        "exam.bratianu.romanian.4": 4,
+        "exam.bratianu.romanian.5": 4,
+        "exam.bratianu.romanian.6": 8,
+        "exam.bratianu.romanian.7": 15
+      },
+      "base_points": 10,
+      "max_points": 100,
+      "official": false,
+      "original_simulation": true,
+      "school": "Ion C. Brătianu, Pitești",
+      "year": 2023
+    },
+    {
+      "id": "tudor-vianu-day1",
+      "title": "Colegiul Național de Informatică „Tudor Vianu” — proba I, simulare originală",
+      "subject": "math",
+      "type": "admission",
+      "duration_minutes": 120,
+      "question_ids": [
+        "exam.vianu.i.1",
+        "exam.vianu.i.2",
+        "exam.vianu.i.3",
+        "exam.vianu.i.4",
+        "exam.vianu.i.5"
+      ],
+      "source": "Micii Campioni 2021 — proba I, subiecte și barem",
+      "source_url": "https://portal.lbi.ro/wp-content/uploads/2021/07/Subiecte-si-barem-z1.pdf",
+      "source_id": "vianu_2021_day1",
+      "scoring": "Modelul verificat 2021: 5 probleme × 15 p = 75 p, punctaj parțial pentru raționament. Regulamentul 2026 păstrează numărul de itemi și durata.",
+      "scoring_method": "points",
+      "points": {
+        "exam.vianu.i.1": 15,
+        "exam.vianu.i.2": 15,
+        "exam.vianu.i.3": 15,
+        "exam.vianu.i.4": 15,
+        "exam.vianu.i.5": 15
+      },
+      "base_points": 0,
+      "max_points": 75,
+      "official": false,
+      "original_simulation": true,
+      "school": "Tudor Vianu, București",
+      "year": 2021,
+      "admission_day": 1
+    },
+    {
+      "id": "tudor-vianu-day2",
+      "title": "Colegiul Național de Informatică „Tudor Vianu” — proba II, simulare originală",
+      "subject": "math",
+      "type": "admission",
+      "duration_minutes": 120,
+      "question_ids": [
+        "exam.vianu.ii.01",
+        "exam.vianu.ii.02",
+        "exam.vianu.ii.03",
+        "exam.vianu.ii.04",
+        "exam.vianu.ii.05",
+        "exam.vianu.ii.06",
+        "exam.vianu.ii.07",
+        "exam.vianu.ii.08",
+        "exam.vianu.ii.09",
+        "exam.vianu.ii.10",
+        "exam.vianu.ii.11",
+        "exam.vianu.ii.12",
+        "exam.vianu.ii.13",
+        "exam.vianu.ii.14",
+        "exam.vianu.ii.15"
+      ],
+      "source": "Micii Campioni 2021 — proba II, subiecte și barem",
+      "source_url": "https://portal.lbi.ro/wp-content/uploads/2021/07/Subiecte-si-barem-z2.pdf",
+      "source_id": "vianu_2021_day2",
+      "scoring": "Formatul verificat 2021: 15 itemi grilă, 5 p fiecare, un singur răspuns corect. Total 75 p. Punctajul concursului este suma celor două probe, fără note.",
+      "scoring_method": "points",
+      "points": {
+        "exam.vianu.ii.01": 5,
+        "exam.vianu.ii.02": 5,
+        "exam.vianu.ii.03": 5,
+        "exam.vianu.ii.04": 5,
+        "exam.vianu.ii.05": 5,
+        "exam.vianu.ii.06": 5,
+        "exam.vianu.ii.07": 5,
+        "exam.vianu.ii.08": 5,
+        "exam.vianu.ii.09": 5,
+        "exam.vianu.ii.10": 5,
+        "exam.vianu.ii.11": 5,
+        "exam.vianu.ii.12": 5,
+        "exam.vianu.ii.13": 5,
+        "exam.vianu.ii.14": 5,
+        "exam.vianu.ii.15": 5
+      },
+      "base_points": 0,
+      "max_points": 75,
+      "official": false,
+      "original_simulation": true,
+      "school": "Tudor Vianu, București",
+      "year": 2021,
+      "admission_day": 2
+    },
+    {
+      "id": "caleidoscop-arges",
+      "title": "Caleidoscop Matematic Argeș — antrenament județean original",
+      "subject": "math",
+      "type": "olympiad",
+      "duration_minutes": 90,
+      "question_ids": [
+        "exam.competition.01",
+        "exam.competition.02",
+        "exam.competition.03",
+        "exam.competition.04",
+        "exam.competition.05",
+        "exam.competition.06",
+        "exam.competition.07",
+        "exam.competition.08",
+        "exam.competition.09",
+        "exam.competition.10",
+        "exam.competition.11",
+        "exam.competition.12",
+        "exam.competition.13",
+        "exam.competition.14",
+        "exam.competition.15",
+        "exam.competition.16",
+        "exam.competition.17",
+        "exam.competition.18"
+      ],
+      "source": "Școala Gimnazială „Nicolae Iorga” Pitești — invitație și regulament Caleidoscop Matematic 2025",
+      "source_url": "https://scoala5.ro/wp-content/uploads/2025/12/Invitatie-CM8.pdf",
+      "source_id": "caleidoscop_2025",
+      "scoring": "18 itemi grilă × 5 p + 10 p din oficiu. Itemii pornesc de la competențe matematice; câțiva folosesc contexte din natură, fără a evalua separat științele.",
+      "scoring_method": "points",
+      "points": {
+        "exam.competition.01": 5,
+        "exam.competition.02": 5,
+        "exam.competition.03": 5,
+        "exam.competition.04": 5,
+        "exam.competition.05": 5,
+        "exam.competition.06": 5,
+        "exam.competition.07": 5,
+        "exam.competition.08": 5,
+        "exam.competition.09": 5,
+        "exam.competition.10": 5,
+        "exam.competition.11": 5,
+        "exam.competition.12": 5,
+        "exam.competition.13": 5,
+        "exam.competition.14": 5,
+        "exam.competition.15": 5,
+        "exam.competition.16": 5,
+        "exam.competition.17": 5,
+        "exam.competition.18": 5
+      },
+      "base_points": 10,
+      "max_points": 100,
+      "official": false,
+      "original_simulation": true,
+      "year": 2025
+    },
+    {
+      "id": "en-iv-math",
+      "title": "Evaluarea Națională clasa a IV-a — simulare matematică originală",
+      "subject": "math",
+      "type": "national",
+      "duration_minutes": 60,
+      "question_ids": [
+        "exam.en.math.01",
+        "exam.en.math.02",
+        "exam.en.math.03",
+        "exam.en.math.04",
+        "exam.en.math.05",
+        "exam.en.math.06",
+        "exam.en.math.07",
+        "exam.en.math.08",
+        "exam.en.math.09",
+        "exam.en.math.10",
+        "exam.en.math.11",
+        "exam.en.math.12"
+      ],
+      "source": "Ministerul Educației — EN II, IV, VI, calendar și metodologie 2026",
+      "source_url": "https://www.edu.ro/EN_II_IV_VI",
+      "source_id": "national_2026",
+      "scoring": "Punctaj local de antrenament, maximum 100 p. EN IV 2026 folosește descriptori, coduri și punctaje specifice fiecărui item oficial; acestea nu sunt transferate arbitrar la itemii originali.",
+      "scoring_method": "points",
+      "points": {
+        "exam.en.math.01": 8,
+        "exam.en.math.02": 8,
+        "exam.en.math.03": 8,
+        "exam.en.math.04": 8,
+        "exam.en.math.05": 8,
+        "exam.en.math.06": 8,
+        "exam.en.math.07": 10,
+        "exam.en.math.08": 8,
+        "exam.en.math.09": 8,
+        "exam.en.math.10": 8,
+        "exam.en.math.11": 8,
+        "exam.en.math.12": 10
+      },
+      "base_points": 0,
+      "max_points": 100,
+      "official": false,
+      "original_simulation": true,
+      "year": 2026
+    },
+    {
+      "id": "en-iv-romanian",
+      "title": "Evaluarea Națională clasa a IV-a — simulare limba română originală",
+      "subject": "romanian",
+      "type": "national",
+      "duration_minutes": 60,
+      "question_ids": [
+        "exam.en.ro.01",
+        "exam.en.ro.02",
+        "exam.en.ro.03",
+        "exam.en.ro.04",
+        "exam.en.ro.05",
+        "exam.en.ro.06",
+        "exam.en.ro.07",
+        "exam.en.ro.08",
+        "exam.en.ro.09",
+        "exam.en.ro.10",
+        "exam.en.ro.11",
+        "exam.en.ro.12"
+      ],
+      "source": "Ministerul Educației — EN II, IV, VI, calendar și metodologie 2026",
+      "source_url": "https://www.edu.ro/EN_II_IV_VI",
+      "source_id": "national_2026",
+      "scoring": "Punctaj local de antrenament, maximum 100 p; evaluarea oficială aplică descriptorii și punctajele propriilor subiecte. Cerințele cu răspuns liber necesită apreciere după barem.",
+      "scoring_method": "points",
+      "points": {
+        "exam.en.ro.01": 8,
+        "exam.en.ro.02": 8,
+        "exam.en.ro.03": 8,
+        "exam.en.ro.04": 8,
+        "exam.en.ro.05": 8,
+        "exam.en.ro.06": 8,
+        "exam.en.ro.07": 8,
+        "exam.en.ro.08": 8,
+        "exam.en.ro.09": 8,
+        "exam.en.ro.10": 8,
+        "exam.en.ro.11": 8,
+        "exam.en.ro.12": 12
+      },
+      "base_points": 0,
+      "max_points": 100,
+      "official": false,
+      "original_simulation": true,
+      "year": 2026
+    },
+    {
+      "id": "dor-de-eminescu-arges",
+      "title": "Dor de Eminescu Argeș — antrenament județean original",
+      "subject": "romanian",
+      "type": "olympiad",
+      "duration_minutes": 120,
+      "question_ids": [
+        "exam.county.ro.01",
+        "exam.county.ro.02",
+        "exam.county.ro.03",
+        "exam.county.ro.04",
+        "exam.county.ro.05",
+        "exam.county.ro.06",
+        "exam.county.ro.07",
+        "exam.county.ro.08",
+        "exam.county.ro.09",
+        "exam.county.ro.10",
+        "exam.county.ro.11",
+        "exam.county.ro.12"
+      ],
+      "source": "Concursul județean „Dor de Eminescu”, ediția 7, regulament 2022–2023",
+      "source_url": "https://scoalaliviurebreanumioveni.weebly.com/uploads/1/3/7/2/13724970/regulamentul_de_organizare_al_concursului_%C5%9Ecolar_de_performan%C5%A2%C4%82_dor_de_eminescu.pdf",
+      "source_id": "dor_2023",
+      "scoring": "Regulamentul precizează scala de la 10 la 100 p și 120 min pentru clasa IV; repartizarea itemilor și punctelor este proprie simulării. Se acordă 10 p de bază în această simulare.",
+      "scoring_method": "points",
+      "points": {
+        "exam.county.ro.01": 5,
+        "exam.county.ro.02": 8,
+        "exam.county.ro.03": 8,
+        "exam.county.ro.04": 6,
+        "exam.county.ro.05": 6,
+        "exam.county.ro.06": 6,
+        "exam.county.ro.07": 6,
+        "exam.county.ro.08": 6,
+        "exam.county.ro.09": 6,
+        "exam.county.ro.10": 6,
+        "exam.county.ro.11": 7,
+        "exam.county.ro.12": 20
+      },
+      "base_points": 10,
+      "max_points": 100,
+      "official": false,
+      "original_simulation": true,
+      "year": 2023
+    },
+    {
+      "id": "vasile-alecsandri-math",
+      "title": "Colegiul Național „Vasile Alecsandri” Galați — antrenament la matematică",
+      "subject": "math",
+      "type": "admission",
+      "duration_minutes": 60,
+      "question_ids": [
+        "exam.cnva.math.01",
+        "exam.cnva.math.02",
+        "exam.cnva.math.03",
+        "exam.cnva.math.04",
+        "exam.cnva.math.05",
+        "exam.cnva.math.06",
+        "exam.cnva.math.07",
+        "exam.cnva.math.08",
+        "exam.cnva.math.09",
+        "exam.cnva.math.10",
+        "exam.cnva.math.11"
+      ],
+      "source": "Colegiul Național „Vasile Alecsandri” — test de competențe matematică, sesiunea iunie 2026",
+      "source_url": "https://cnva.eu/wp-content/uploads/2026/06/Matematica-admitere-clasa-5-an-2026.pdf",
+      "source_id": "cnva_math_2026",
+      "scoring": "Componentă originală de matematică, cu 90 p la itemi, conform totalului tipărit în subiectul 2026; timp local 60 min. Proba oficială a fost comună cu româna, 120 min. Nu se calculează media oficială de admitere.",
+      "scoring_method": "points",
+      "points": {
+        "exam.cnva.math.01": 10,
+        "exam.cnva.math.02": 10,
+        "exam.cnva.math.03": 10,
+        "exam.cnva.math.04": 10,
+        "exam.cnva.math.05": 10,
+        "exam.cnva.math.06": 10,
+        "exam.cnva.math.07": 5,
+        "exam.cnva.math.08": 5,
+        "exam.cnva.math.09": 5,
+        "exam.cnva.math.10": 10,
+        "exam.cnva.math.11": 5
+      },
+      "base_points": 0,
+      "max_points": 90,
+      "official": false,
+      "original_simulation": true,
+      "school": "Vasile Alecsandri, Galați",
+      "year": 2026
+    },
+    {
+      "id": "caleidoscop-lingvist-arges",
+      "title": "Caleidoscop Lingvist Argeș — antrenament județean original",
+      "subject": "romanian",
+      "type": "olympiad",
+      "duration_minutes": 90,
+      "question_ids": [
+        "exam.lingvist.01",
+        "exam.lingvist.02",
+        "exam.lingvist.03",
+        "exam.lingvist.04",
+        "exam.lingvist.05",
+        "exam.lingvist.06",
+        "exam.lingvist.07",
+        "exam.lingvist.08",
+        "exam.lingvist.09",
+        "exam.lingvist.10",
+        "exam.lingvist.11",
+        "exam.lingvist.12",
+        "exam.lingvist.13",
+        "exam.lingvist.14",
+        "exam.lingvist.15",
+        "exam.lingvist.16",
+        "exam.lingvist.17",
+        "exam.lingvist.18"
+      ],
+      "source": "Caleidoscop Lingvist — clasa a IV-a, variantă 2, subiect și barem, 12 aprilie 2025",
+      "source_url": "https://scoala5.ro/wp-content/uploads/2025/04/CL_4_2025.pdf",
+      "source_id": "caleidoscop_lingvist_2025",
+      "scoring": "18 itemi grilă × 5 p + 10 p din oficiu, conform baremului public din 12 aprilie 2025. Textul și exercițiile sunt originale.",
+      "scoring_method": "points",
+      "points": {
+        "exam.lingvist.01": 5,
+        "exam.lingvist.02": 5,
+        "exam.lingvist.03": 5,
+        "exam.lingvist.04": 5,
+        "exam.lingvist.05": 5,
+        "exam.lingvist.06": 5,
+        "exam.lingvist.07": 5,
+        "exam.lingvist.08": 5,
+        "exam.lingvist.09": 5,
+        "exam.lingvist.10": 5,
+        "exam.lingvist.11": 5,
+        "exam.lingvist.12": 5,
+        "exam.lingvist.13": 5,
+        "exam.lingvist.14": 5,
+        "exam.lingvist.15": 5,
+        "exam.lingvist.16": 5,
+        "exam.lingvist.17": 5,
+        "exam.lingvist.18": 5
+      },
+      "base_points": 10,
+      "max_points": 100,
+      "official": false,
+      "original_simulation": true,
+      "year": 2025
+    }
+  ]
+}

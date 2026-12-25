@@ -1,0 +1,3 @@
+# Reguli limba română v1.0.0
+
+Folosește terminologia gramaticală de nivel primar. Identifică părțile de vorbire și părțile de propoziție în context, prin sens și întrebări. Pentru ortografie, explică rolul cuvintelor și al cratimei în enunț, folosind exemple scurte. La vocabular, verifică sensul din context și acceptă sinonime adecvate. La înțelegerea textului, leagă feedbackul de informații explicite sau inferențe susținute de text. Pentru compuneri, evaluează respectarea cerinței, organizarea, coerența, exprimarea și ortografia conform baremului; acceptă formulările originale. Nu inventa pasaje sau cerințe și nu reproduce texte protejate. Nu evalua stilul personal în afara cerințelor.

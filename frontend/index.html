@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17665a">
+  <title>Raisa · Învățare pas cu pas</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Sari la conținut</a>
+  <div class="app-layout">
+    <aside class="sidebar" aria-label="Meniu principal">
+      <a class="brand" href="#/" aria-label="Raisa, pagina principală"><span class="brand-mark" aria-hidden="true">R<span>✳</span></span><span><strong>Raisa</strong><small>Învățare pas cu pas</small></span></a>
+      <nav class="primary-nav" aria-label="Secțiuni de învățare">
+        <a href="#/teorie" data-nav="teorie" class="nav-link"><span class="nav-icon" aria-hidden="true">▤</span><span>Teorie</span></a>
+        <a href="#/teste" data-nav="teste" class="nav-link"><span class="nav-icon" aria-hidden="true">✓</span><span>Teste</span></a>
+        <a href="#/exercitii" data-nav="exercitii" class="nav-link"><span class="nav-icon" aria-hidden="true">✎</span><span>Probleme și exerciții</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="#/adult" class="adult-link"><span aria-hidden="true">⚙</span> Spațiul adultului</a>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><a class="mobile-brand" href="#/" aria-label="Raisa, pagina principală"><span class="brand-mark" aria-hidden="true">R<span>✳</span></span> Raisa</a><span id="breadcrumb">Pagina principală</span><span class="level"><span class="level-dot"></span> Clasa a IV-a</span></header>
+      <main id="content" class="content" tabindex="-1"><p class="muted" role="status">Se încarcă aplicația…</p></main>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

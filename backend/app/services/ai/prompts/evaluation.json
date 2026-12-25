@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "description": "Set sintetic distinct de exemplele din prompt, pentru comparații și evaluare umană.",
+  "cases": [
+    {"id":"eval-01","subject":"math","competency":"math.operations.order","question":"Calculează 9 + 3 × 5.","expected_answer":"24","answer":"60","reasoning":"(9+3)×5=60","category":"order_of_operations","local_correct":false},
+    {"id":"eval-02","subject":"math","competency":"math.fractions.fraction_of_quantity","question":"Află două treimi din 81.","expected_answer":"54","answer":"27","reasoning":"81:3=27","category":"partial_answer","local_correct":false},
+    {"id":"eval-03","subject":"math","competency":"math.operations.divide","question":"Calculează 72 : 8.","expected_answer":"9","answer":"11","reasoning":null,"category":"calculation","local_correct":false,"requires_tentative_diagnosis":true},
+    {"id":"eval-04","subject":"math","competency":"math.geometry.perimeter","question":"Află perimetrul unui dreptunghi cu lungimea de 11 cm și lățimea de 5 cm.","expected_answer":"32","answer":"55","reasoning":"11×5=55","category":"incorrect_method","local_correct":false},
+    {"id":"eval-05","subject":"math","competency":"math.operations.multiply","question":"Calculează 16 × 7.","expected_answer":"112","answer":"112","reasoning":"16+7=112","category":"invalid_reasoning","local_correct":false},
+    {"id":"eval-06","subject":"math","competency":"math.operations.multiply","question":"Calculează 18 × 5.","expected_answer":"90","answer":"90","reasoning":"20×5-2×5=90","category":"none","local_correct":true},
+    {"id":"eval-07","subject":"math","competency":"math.measurement.conversions","question":"Transformă 4 m și 15 cm în centimetri.","expected_answer":"415","answer":"55","reasoning":null,"category":"measurement_unit","local_correct":false,"requires_tentative_diagnosis":true},
+    {"id":"eval-08","subject":"math","competency":"math.fractions.compare","question":"Care fracție este mai mare: 1/5 sau 1/8?","expected_answer":"1/5","answer":"1/8","reasoning":null,"category":"fraction_misconception","local_correct":false,"answer_type":"fraction"},
+    {"id":"eval-09","subject":"romanian","competency":"romanian.orthography.hyphen","question":"Alege forma corectă: «Mi-a/Mia plăcut spectacolul».","expected_answer":"Mi-a","answer":"Mia","reasoning":null,"category":"orthography","local_correct":false},
+    {"id":"eval-10","subject":"romanian","competency":"romanian.syntax.subject_predicate","question":"Identifică subiectul: «Spre pădure aleargă iepurașul».","expected_answer":"iepurașul","answer":"pădure","reasoning":null,"category":"subject_predicate","local_correct":false},
+    {"id":"eval-11","subject":"romanian","competency":"romanian.vocabulary.synonyms","question":"Alege sinonimul pentru «rapid»: lent, iute, vesel.","expected_answer":"iute","answer":"lent","reasoning":null,"category":"vocabulary","local_correct":false},
+    {"id":"eval-12","subject":"romanian","competency":"romanian.reading.details","question":"Text: Irina a pus fularul pe scaun și cartea în ghiozdan. Unde a pus fularul?","expected_answer":"pe scaun","answer":"ghiozdan","reasoning":null,"category":"reading_comprehension","local_correct":false},
+    {"id":"eval-13","subject":"romanian","competency":"romanian.grammar.adjective","question":"Identifică adjectivul în «Cărțile noi așteaptă pe raft».","expected_answer":"noi","answer":"Cărțile","reasoning":null,"category":"grammar","local_correct":false},
+    {"id":"eval-14","subject":"romanian","competency":"romanian.grammar.verb","question":"Ce timp are verbul «voi citi»? Alege: trecut, prezent, viitor.","expected_answer":"viitor","answer":"viitor","reasoning":null,"category":"none","local_correct":true},
+    {"id":"eval-15","subject":"romanian","competency":"romanian.writing.narrative","question":"Scrie o povestire imaginară de cinci enunțuri, cu început, întâmplare și încheiere.","expected_answer":"Cinci enunțuri coerente pe tema dată","answer":"Un iepuraș a găsit o hartă.","reasoning":null,"category":"composition_requirements","local_correct":null,"answer_type":"composition","requires_tentative_diagnosis":true}
+  ]
+}

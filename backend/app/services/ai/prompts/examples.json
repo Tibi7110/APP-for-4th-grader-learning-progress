@@ -1,0 +1,1655 @@
+{
+  "version": "1.0.0",
+  "examples": [
+    {
+      "id": "ex001",
+      "subject": "math",
+      "question": "Calculează 347 + 286.",
+      "expected_answer": 633,
+      "attempt": {
+        "answer": 523,
+        "reasoning": "300+200=500; 40+80=20; 7+6=3"
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "calculation",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Ai omis schimburile dintre ordine. 40 + 80 înseamnă 120.",
+        "feedback": "Ai omis schimburile dintre ordine. 40 + 80 înseamnă 120.",
+        "hint": "Adună unitățile, apoi treci zecea la coloana zecilor.",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex002",
+      "subject": "math",
+      "question": "Calculează 705 − 286.",
+      "expected_answer": 419,
+      "attempt": {
+        "answer": 581,
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "calculation",
+        "diagnosis_confidence": "low",
+        "diagnosis": "Verifică scăderea în scris, mai ales trecerea peste ordin.",
+        "feedback": "Verifică scăderea în scris, mai ales trecerea peste ordin.",
+        "hint": "În 705 nu ai suficiente unități pentru a scădea 6.",
+        "explanation_steps": [],
+        "clarifying_question": "Cum ai făcut schimbul între sute și zeci?",
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "ask_clarifying_question",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex003",
+      "subject": "math",
+      "question": "Calculează 8 × 7.",
+      "expected_answer": 56,
+      "attempt": {
+        "answer": 54,
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "calculation",
+        "diagnosis_confidence": "low",
+        "diagnosis": "Rezultatul este aproape. Merită să verifici tabla înmulțirii.",
+        "feedback": "Rezultatul este aproape. Merită să verifici tabla înmulțirii.",
+        "hint": "Pornește de la 7 × 7 și mai adaugă o grupă de 7.",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex004",
+      "subject": "math",
+      "question": "Calculează 84 : 7.",
+      "expected_answer": 12,
+      "attempt": {
+        "answer": 11,
+        "reasoning": "11×7=84"
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "calculation",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Ai folosit bine operația inversă, dar 11 × 7 = 77.",
+        "feedback": "Ai folosit bine operația inversă, dar 11 × 7 = 77.",
+        "hint": "Câte grupe de 7 încap în 84?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex005",
+      "subject": "math",
+      "question": "Calculează 25 × 4.",
+      "expected_answer": 100,
+      "attempt": {
+        "answer": 29,
+        "reasoning": "25+4=29"
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "incorrect_operation",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Ai adunat o singură dată. Înmulțirea cere patru grupe de câte 25.",
+        "feedback": "Ai adunat o singură dată. Înmulțirea cere patru grupe de câte 25.",
+        "hint": "Adună 25 de patru ori.",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex006",
+      "subject": "math",
+      "question": "Calculează 48 : 6.",
+      "expected_answer": 8,
+      "attempt": {
+        "answer": 42,
+        "reasoning": "48-6=42"
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "incorrect_operation",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Scăderea îndepărtează o grupă. Împărțirea află numărul grupelor egale.",
+        "feedback": "Scăderea îndepărtează o grupă. Împărțirea află numărul grupelor egale.",
+        "hint": "Câte grupe de câte 6 poți forma din 48?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex007",
+      "subject": "math",
+      "question": "Calculează 4 + 6 × 3.",
+      "expected_answer": 22,
+      "attempt": {
+        "answer": 30,
+        "reasoning": "(4+6)×3=30"
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "order_of_operations",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Ai efectuat adunarea înaintea înmulțirii. Fără paranteze, înmulțirea are prioritate.",
+        "feedback": "Ai efectuat adunarea înaintea înmulțirii. Fără paranteze, înmulțirea are prioritate.",
+        "hint": "Calculează întâi 6 × 3.",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex008",
+      "subject": "math",
+      "question": "Calculează (4 + 6) × 3.",
+      "expected_answer": 30,
+      "attempt": {
+        "answer": 22,
+        "reasoning": "4+6×3=22"
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "order_of_operations",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Ai trecut peste paranteză. Ea arată ce se calculează mai întâi.",
+        "feedback": "Ai trecut peste paranteză. Ea arată ce se calculează mai întâi.",
+        "hint": "Cât este suma din paranteză?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex009",
+      "subject": "math",
+      "question": "Calculează 36 : 6 × 2.",
+      "expected_answer": 12,
+      "attempt": {
+        "answer": 3,
+        "reasoning": "36:(6×2)=3"
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "order_of_operations",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Împărțirea și înmulțirea au același rang. Lucrează de la stânga la dreapta.",
+        "feedback": "Împărțirea și înmulțirea au același rang. Lucrează de la stânga la dreapta.",
+        "hint": "Începe cu 36 : 6.",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex010",
+      "subject": "math",
+      "question": "Calculează 30 − 10 + 3.",
+      "expected_answer": 23,
+      "attempt": {
+        "answer": 17,
+        "reasoning": "30-(10+3)=17"
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "order_of_operations",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Adunarea și scăderea se efectuează în ordine, de la stânga la dreapta.",
+        "feedback": "Adunarea și scăderea se efectuează în ordine, de la stânga la dreapta.",
+        "hint": "Mai întâi scade 10 din 30.",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex011",
+      "subject": "math",
+      "question": "Cât reprezintă un sfert din 240?",
+      "expected_answer": 60,
+      "attempt": {
+        "answer": 960,
+        "reasoning": "240×4=960"
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "fraction_misconception",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Ai înmulțit 240 cu 4. Un sfert este una dintre patru părți egale.",
+        "feedback": "Ai înmulțit 240 cu 4. Un sfert este una dintre patru părți egale.",
+        "hint": "Ce obții dacă împarți 240 la 4?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex012",
+      "subject": "math",
+      "question": "Cât reprezintă un sfert din 240?",
+      "expected_answer": 60,
+      "attempt": {
+        "answer": 236,
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "fraction_misconception",
+        "diagnosis_confidence": "medium",
+        "diagnosis": "Se pare că ai scăzut 4. Numărul 4 arată în câte părți egale împărțim întregul.",
+        "feedback": "Se pare că ai scăzut 4. Numărul 4 arată în câte părți egale împărțim întregul.",
+        "hint": "Ce operație folosești pentru a împărți în părți egale?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex013",
+      "subject": "math",
+      "question": "Cât reprezintă un sfert din 240?",
+      "expected_answer": 60,
+      "attempt": {
+        "answer": 50,
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "ambiguous_answer",
+        "diagnosis_confidence": "low",
+        "diagnosis": "Rezultatul nu este încă cel corect. Trebuie să împărțim 240 în patru părți egale.",
+        "feedback": "Rezultatul nu este încă cel corect. Trebuie să împărțim 240 în patru părți egale.",
+        "hint": "Verifică împărțirea.",
+        "explanation_steps": [],
+        "clarifying_question": "Ce operație ai făcut?",
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "ask_clarifying_question",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex014",
+      "subject": "math",
+      "question": "Cât reprezintă trei cincimi din 45?",
+      "expected_answer": 27,
+      "attempt": {
+        "answer": 9,
+        "reasoning": "45:5=9"
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "partial_answer",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Ai găsit corect o cincime. Cerința este pentru trei părți egale.",
+        "feedback": "Ai găsit corect o cincime. Cerința este pentru trei părți egale.",
+        "hint": "Câte obiecte cuprind trei grupe de câte 9?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex015",
+      "subject": "math",
+      "question": "Care fracție este mai mare: 2/7 sau 5/7?",
+      "expected_answer": "5/7",
+      "attempt": {
+        "answer": "2/7",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "fraction_misconception",
+        "diagnosis_confidence": "medium",
+        "diagnosis": "Ambele fracții pornesc de la un întreg împărțit în șapte părți egale.",
+        "feedback": "Ambele fracții pornesc de la un întreg împărțit în șapte părți egale.",
+        "hint": "Care numărător arată mai multe părți?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex016",
+      "subject": "math",
+      "question": "Care fracție este mai mare: 1/3 sau 1/6?",
+      "expected_answer": "1/3",
+      "attempt": {
+        "answer": "1/6",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "fraction_misconception",
+        "diagnosis_confidence": "medium",
+        "diagnosis": "La același întreg, cu cât îl împarți în mai multe părți egale, cu atât o parte este mai mică.",
+        "feedback": "La același întreg, cu cât îl împarți în mai multe părți egale, cu atât o parte este mai mică.",
+        "hint": "Imaginează-ți două benzi egale, una în trei părți, cealaltă în șase.",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex017",
+      "subject": "math",
+      "question": "Adună 2/9 + 3/9.",
+      "expected_answer": "5/9",
+      "attempt": {
+        "answer": "5/18",
+        "reasoning": "(2+3)/(9+9)=5/18"
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "fraction_misconception",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Ai adunat și numitorii. Părțile rămân noimi din același întreg.",
+        "feedback": "Ai adunat și numitorii. Părțile rămân noimi din același întreg.",
+        "hint": "Adună doar numărul părților.",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex018",
+      "subject": "math",
+      "question": "Scrie fracția pentru 3 părți colorate din 8 egale.",
+      "expected_answer": "3/8",
+      "attempt": {
+        "answer": "8/3",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "fraction_misconception",
+        "diagnosis_confidence": "medium",
+        "diagnosis": "Numitorul arată toate părțile egale, iar numărătorul pe cele colorate.",
+        "feedback": "Numitorul arată toate părțile egale, iar numărătorul pe cele colorate.",
+        "hint": "Unde scrii numărul total al părților?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex019",
+      "subject": "math",
+      "question": "Ana are 18 creioane, iar Paul cu 4 mai multe. Câte are Paul?",
+      "expected_answer": 22,
+      "attempt": {
+        "answer": 72,
+        "reasoning": "18×4=72"
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "misread_question",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Ai folosit «de patru ori», dar enunțul spune «cu 4 mai multe».",
+        "feedback": "Ai folosit «de patru ori», dar enunțul spune «cu 4 mai multe».",
+        "hint": "Adaugă diferența la numărul de creioane al Anei.",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex020",
+      "subject": "math",
+      "question": "Un caiet are 12 file. Altul are de 3 ori mai multe. Câte file are al doilea?",
+      "expected_answer": 36,
+      "attempt": {
+        "answer": 15,
+        "reasoning": "12+3=15"
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "misread_question",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Ai adăugat 3, dar «de 3 ori» înseamnă trei grupe egale.",
+        "feedback": "Ai adăugat 3, dar «de 3 ori» înseamnă trei grupe egale.",
+        "hint": "Cât cuprind trei grupe de 12?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex021",
+      "subject": "math",
+      "question": "Sunt 36 de cărți pe 4 rafturi egale. Câte sunt pe două rafturi?",
+      "expected_answer": 18,
+      "attempt": {
+        "answer": 9,
+        "reasoning": "36:4=9"
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "partial_answer",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Ai aflat corect câte sunt pe un raft. Cerința se referă la două rafturi.",
+        "feedback": "Ai aflat corect câte sunt pe un raft. Cerința se referă la două rafturi.",
+        "hint": "Folosește de două ori rezultatul intermediar.",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex022",
+      "subject": "math",
+      "question": "În trei pungi sunt câte 8 mere. Se mănâncă 5. Câte rămân?",
+      "expected_answer": 19,
+      "attempt": {
+        "answer": 24,
+        "reasoning": "3×8=24"
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "partial_answer",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Ai calculat numărul inițial de mere. Mai trebuie să ții cont de cele mâncate.",
+        "feedback": "Ai calculat numărul inițial de mere. Mai trebuie să ții cont de cele mâncate.",
+        "hint": "Scade merele mâncate din totalul inițial.",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex023",
+      "subject": "math",
+      "question": "Află perimetrul unui dreptunghi cu lungimea 8 cm și lățimea 3 cm.",
+      "expected_answer": 22,
+      "attempt": {
+        "answer": 24,
+        "reasoning": "8×3=24"
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "incorrect_method",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Produsul laturilor dă aria. Perimetrul este lungimea întregului contur.",
+        "feedback": "Produsul laturilor dă aria. Perimetrul este lungimea întregului contur.",
+        "hint": "Adună lungimile celor patru laturi.",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex024",
+      "subject": "math",
+      "question": "Află aria unui dreptunghi cu laturile de 9 cm și 4 cm.",
+      "expected_answer": 36,
+      "attempt": {
+        "answer": 26,
+        "reasoning": "9+9+4+4=26"
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "incorrect_method",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Ai calculat conturul. Aria măsoară pătrățelele unitate din interior.",
+        "feedback": "Ai calculat conturul. Aria măsoară pătrățelele unitate din interior.",
+        "hint": "Câte pătrățele de un centimetru pătrat sunt în 4 rânduri de câte 9?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex025",
+      "subject": "math",
+      "question": "Transformă 3 m în cm.",
+      "expected_answer": 300,
+      "attempt": {
+        "answer": 30,
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "measurement_unit",
+        "diagnosis_confidence": "medium",
+        "diagnosis": "Un metru are 100 de centimetri. Verifică numărul sutelor de centimetri.",
+        "feedback": "Un metru are 100 de centimetri. Verifică numărul sutelor de centimetri.",
+        "hint": "Câți centimetri cuprind trei grupe de 100?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex026",
+      "subject": "math",
+      "question": "Transformă 2 h și 15 min în minute.",
+      "expected_answer": 135,
+      "attempt": {
+        "answer": 215,
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "measurement_unit",
+        "diagnosis_confidence": "medium",
+        "diagnosis": "O oră nu are 100 de minute, ci 60.",
+        "feedback": "O oră nu are 100 de minute, ci 60.",
+        "hint": "Transformă întâi cele două ore în minute.",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex027",
+      "subject": "math",
+      "question": "Ce cifră este la ordinul sutelor în 45 708?",
+      "expected_answer": 7,
+      "attempt": {
+        "answer": 5,
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "place_value",
+        "diagnosis_confidence": "medium",
+        "diagnosis": "Pornește din dreapta: unități, zeci, sute.",
+        "feedback": "Pornește din dreapta: unități, zeci, sute.",
+        "hint": "Care este a treia cifră de la dreapta?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex028",
+      "subject": "math",
+      "question": "Rotunjește 674 la zeci.",
+      "expected_answer": 670,
+      "attempt": {
+        "answer": 700,
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "place_value",
+        "diagnosis_confidence": "medium",
+        "diagnosis": "Ai ales probabil rotunjirea la sute. Cerința este la zeci.",
+        "feedback": "Ai ales probabil rotunjirea la sute. Cerința este la zeci.",
+        "hint": "Între ce două zeci consecutive se află 674?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex029",
+      "subject": "math",
+      "question": "Completează: 7 092 ... 7 209.",
+      "expected_answer": "<",
+      "attempt": {
+        "answer": ">",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "place_value",
+        "diagnosis_confidence": "medium",
+        "diagnosis": "Miile sunt egale. Compară apoi sutele.",
+        "feedback": "Miile sunt egale. Compară apoi sutele.",
+        "hint": "Care număr are mai multe sute?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex030",
+      "subject": "math",
+      "question": "Calculează 125 + 75.",
+      "expected_answer": 200,
+      "attempt": {
+        "answer": 200,
+        "reasoning": "125+75=100+100=200"
+      },
+      "response": {
+        "assessment": "correct",
+        "error_category": "none",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Corect! Ai regrupat termenii într-o sumă ușor de calculat.",
+        "feedback": "Corect! Ai regrupat termenii într-o sumă ușor de calculat.",
+        "hint": null,
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "next_question",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex031",
+      "subject": "math",
+      "question": "Calculează 14 × 6.",
+      "expected_answer": 84,
+      "attempt": {
+        "answer": 84,
+        "reasoning": "(10×6)+(4×6)=84"
+      },
+      "response": {
+        "assessment": "correct",
+        "error_category": "none",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Corect! Ai descompus 14 în 10 și 4 și ai adunat cele două produse.",
+        "feedback": "Corect! Ai descompus 14 în 10 și 4 și ai adunat cele două produse.",
+        "hint": null,
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "next_question",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex032",
+      "subject": "math",
+      "question": "Calculează 14 × 6.",
+      "expected_answer": 84,
+      "attempt": {
+        "answer": 84,
+        "reasoning": "14+6=84"
+      },
+      "response": {
+        "assessment": "invalid_reasoning",
+        "error_category": "invalid_reasoning",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Rezultatul final este bun, dar egalitatea scrisă este falsă. Verifică metoda de înmulțire.",
+        "feedback": "Rezultatul final este bun, dar egalitatea scrisă este falsă. Verifică metoda de înmulțire.",
+        "hint": "Descompune 14 în 10 și 4.",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex033",
+      "subject": "math",
+      "question": "Află numărul necunoscut: 36 + □ = 90.",
+      "expected_answer": 54,
+      "attempt": {
+        "answer": 126,
+        "reasoning": "90+36=126"
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "incorrect_operation",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Ai adunat suma cu termenul cunoscut. Pentru a afla termenul lipsă, scazi termenul cunoscut din sumă.",
+        "feedback": "Ai adunat suma cu termenul cunoscut. Pentru a afla termenul lipsă, scazi termenul cunoscut din sumă.",
+        "hint": "Ce operație este inversa adunării?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex034",
+      "subject": "math",
+      "question": "Completează șirul: 4, 9, 14, 19, ...",
+      "expected_answer": 24,
+      "attempt": {
+        "answer": 23,
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "ambiguous_answer",
+        "diagnosis_confidence": "low",
+        "diagnosis": "Privește diferența dintre doi termeni consecutivi.",
+        "feedback": "Privește diferența dintre doi termeni consecutivi.",
+        "hint": "Cât adaugi la fiecare termen?",
+        "explanation_steps": [],
+        "clarifying_question": "Ce regulă ai observat?",
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "ask_clarifying_question",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex035",
+      "subject": "math",
+      "question": "Împarte 47 la 5 cu rest.",
+      "expected_answer": "9 rest 2",
+      "attempt": {
+        "answer": "10 rest 3",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "calculation",
+        "diagnosis_confidence": "low",
+        "diagnosis": "Caută cel mai mare multiplu al lui 5 care nu depășește 47.",
+        "feedback": "Caută cel mai mare multiplu al lui 5 care nu depășește 47.",
+        "hint": "Verifică dacă câtul înmulțit cu 5 plus restul dă 47.",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex036",
+      "subject": "math",
+      "question": "Maria are 12 lei și cumpără un obiect de 7 lei. Câți lei îi rămân?",
+      "expected_answer": 5,
+      "attempt": {
+        "answer": "5 lei",
+        "reasoning": "12-7=5"
+      },
+      "response": {
+        "assessment": "correct",
+        "error_category": "none",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Corect! Ai scăzut prețul din suma disponibilă.",
+        "feedback": "Corect! Ai scăzut prețul din suma disponibilă.",
+        "hint": null,
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "next_question",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex037",
+      "subject": "romanian",
+      "question": "Alege forma corectă: Maria sa/s-a întors acasă.",
+      "expected_answer": "s-a",
+      "attempt": {
+        "answer": "sa",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "orthography",
+        "diagnosis_confidence": "high",
+        "diagnosis": "În propoziție vorbim despre o acțiune pe care Maria a făcut-o. Forma se scrie cu cratimă: «s-a». În «cartea sa», «sa» arată cui îi aparține cartea.",
+        "feedback": "În propoziție vorbim despre o acțiune pe care Maria a făcut-o. Forma se scrie cu cratimă: «s-a». În «cartea sa», «sa» arată cui îi aparține cartea.",
+        "hint": "Compară cele două contexte.",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex038",
+      "subject": "romanian",
+      "question": "Completează: Copiii ... jucat în curte. (sau/s-au)",
+      "expected_answer": "s-au",
+      "attempt": {
+        "answer": "sau",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "orthography",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Aici exprimăm acțiunea copiilor. «Sau» fără cratimă înseamnă alegerea între două lucruri.",
+        "feedback": "Aici exprimăm acțiunea copiilor. «Sau» fără cratimă înseamnă alegerea între două lucruri.",
+        "hint": "Gândește-te la «ei au jucat».",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex039",
+      "subject": "romanian",
+      "question": "Completează: Vii acum ... mai târziu? (sau/s-au)",
+      "expected_answer": "sau",
+      "attempt": {
+        "answer": "s-au",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "orthography",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Cuvântul unește două posibilități. Nu descrie o acțiune la trecut.",
+        "feedback": "Cuvântul unește două posibilități. Nu descrie o acțiune la trecut.",
+        "hint": "Alege forma care poate fi înlocuită cu «ori».",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex040",
+      "subject": "romanian",
+      "question": "Completează: Bunicul ... chemat pe Radu. (la/l-a)",
+      "expected_answer": "l-a",
+      "attempt": {
+        "answer": "la",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "orthography",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Forma cu cratimă arată pe cine a chemat bunicul. «La» fără cratimă poate arăta direcția.",
+        "feedback": "Forma cu cratimă arată pe cine a chemat bunicul. «La» fără cratimă poate arăta direcția.",
+        "hint": "Compară «l-a chemat» cu «merge la școală».",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex041",
+      "subject": "romanian",
+      "question": "Completează: Am mers ... muzeu. (la/l-a)",
+      "expected_answer": "la",
+      "attempt": {
+        "answer": "l-a",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "orthography",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Cuvântul din propoziție indică locul spre care ai mers.",
+        "feedback": "Cuvântul din propoziție indică locul spre care ai mers.",
+        "hint": "Aici nu urmează un verb la trecut.",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex042",
+      "subject": "romanian",
+      "question": "Identifică subiectul: În grădină au înflorit trandafirii.",
+      "expected_answer": "trandafirii",
+      "attempt": {
+        "answer": "grădină",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "subject_predicate",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Grădina arată unde se petrece acțiunea. Subiectul arată cine sau ce face acțiunea.",
+        "feedback": "Grădina arată unde se petrece acțiunea. Subiectul arată cine sau ce face acțiunea.",
+        "hint": "Cine sau ce a înflorit?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex043",
+      "subject": "romanian",
+      "question": "Identifică predicatul: Păsările cântă în parc.",
+      "expected_answer": "cântă",
+      "attempt": {
+        "answer": "păsările",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "subject_predicate",
+        "diagnosis_confidence": "high",
+        "diagnosis": "«Păsările» spune cine face acțiunea. Predicatul spune ce fac păsările.",
+        "feedback": "«Păsările» spune cine face acțiunea. Predicatul spune ce fac păsările.",
+        "hint": "Ce fac păsările?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex044",
+      "subject": "romanian",
+      "question": "Identifică subiectul: Pe ramură stă o vrabie.",
+      "expected_answer": "o vrabie",
+      "attempt": {
+        "answer": "ramură",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "subject_predicate",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Ramura arată locul. Subiectul poate fi și după predicat.",
+        "feedback": "Ramura arată locul. Subiectul poate fi și după predicat.",
+        "hint": "Cine stă pe ramură?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex045",
+      "subject": "romanian",
+      "question": "Identifică adjectivul: Puiul galben aleargă.",
+      "expected_answer": "galben",
+      "attempt": {
+        "answer": "puiul",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "grammar",
+        "diagnosis_confidence": "high",
+        "diagnosis": "«Puiul» denumește o ființă. Adjectivul descrie o însușire.",
+        "feedback": "«Puiul» denumește o ființă. Adjectivul descrie o însușire.",
+        "hint": "Cum este puiul?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex046",
+      "subject": "romanian",
+      "question": "Ce parte de vorbire este «merge» în «El merge»?",
+      "expected_answer": "verb",
+      "attempt": {
+        "answer": "substantiv",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "grammar",
+        "diagnosis_confidence": "high",
+        "diagnosis": "«Merge» exprimă o acțiune. Substantivul denumește ființe, lucruri sau fenomene.",
+        "feedback": "«Merge» exprimă o acțiune. Substantivul denumește ființe, lucruri sau fenomene.",
+        "hint": "Ce face el?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex047",
+      "subject": "romanian",
+      "question": "Identifică pronumele: Noi citim o poveste.",
+      "expected_answer": "noi",
+      "attempt": {
+        "answer": "citim",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "grammar",
+        "diagnosis_confidence": "high",
+        "diagnosis": "«Citim» exprimă o acțiune. Pronumele ține locul unui substantiv.",
+        "feedback": "«Citim» exprimă o acțiune. Pronumele ține locul unui substantiv.",
+        "hint": "Ce cuvânt arată persoanele fără a le numi?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex048",
+      "subject": "romanian",
+      "question": "Indică numărul substantivului «flori».",
+      "expected_answer": "plural",
+      "attempt": {
+        "answer": "singular",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "grammar",
+        "diagnosis_confidence": "high",
+        "diagnosis": "«Flori» denumește mai multe obiecte de același fel.",
+        "feedback": "«Flori» denumește mai multe obiecte de același fel.",
+        "hint": "Cum se numește numărul care arată mai multe?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex049",
+      "subject": "romanian",
+      "question": "Scrie pluralul substantivului «copil».",
+      "expected_answer": "copii",
+      "attempt": {
+        "answer": "copiii",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "orthography",
+        "diagnosis_confidence": "high",
+        "diagnosis": "«Copiii» este forma articulată. Cerința solicită pluralul nearticulat.",
+        "feedback": "«Copiii» este forma articulată. Cerința solicită pluralul nearticulat.",
+        "hint": "Compară «doi copii» cu «copiii din clasă».",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex050",
+      "subject": "romanian",
+      "question": "Scrie genul substantivului «scaun».",
+      "expected_answer": "neutru",
+      "attempt": {
+        "answer": "masculin",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "grammar",
+        "diagnosis_confidence": "medium",
+        "diagnosis": "Verifică substantivul și la singular, și la plural.",
+        "feedback": "Verifică substantivul și la singular, și la plural.",
+        "hint": "Spunem «un scaun», dar «două scaune». Ce gen are acest model?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex051",
+      "subject": "romanian",
+      "question": "Alege sinonimul pentru «curajos» dintre viteaz, speriat, obosit.",
+      "expected_answer": "viteaz",
+      "attempt": {
+        "answer": "speriat",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "vocabulary",
+        "diagnosis_confidence": "high",
+        "diagnosis": "«Speriat» exprimă teamă. Sinonimul păstrează un sens asemănător.",
+        "feedback": "«Speriat» exprimă teamă. Sinonimul păstrează un sens asemănător.",
+        "hint": "Care cuvânt descrie pe cineva care înfruntă primejdia?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex052",
+      "subject": "romanian",
+      "question": "Alege antonimul pentru «liniștit» dintre calm, agitat, tăcut.",
+      "expected_answer": "agitat",
+      "attempt": {
+        "answer": "calm",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "vocabulary",
+        "diagnosis_confidence": "high",
+        "diagnosis": "«Calm» seamănă ca sens cu «liniștit». Antonimul exprimă sensul opus.",
+        "feedback": "«Calm» seamănă ca sens cu «liniștit». Antonimul exprimă sensul opus.",
+        "hint": "Care cuvânt descrie lipsa liniștii?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex053",
+      "subject": "romanian",
+      "question": "Ce înseamnă «iute» în «Iepurele fuge iute»?",
+      "expected_answer": "repede",
+      "attempt": {
+        "answer": "picant",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "vocabulary",
+        "diagnosis_confidence": "high",
+        "diagnosis": "«Iute» are mai multe sensuri. Aici descrie felul în care fuge iepurele.",
+        "feedback": "«Iute» are mai multe sensuri. Aici descrie felul în care fuge iepurele.",
+        "hint": "Cum se deplasează iepurele?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex054",
+      "subject": "romanian",
+      "question": "Ce înseamnă «lumina» în «Bunica a aprins lumina»?",
+      "expected_answer": "strălucirea unei surse de lumină",
+      "attempt": {
+        "answer": "a explica",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "vocabulary",
+        "diagnosis_confidence": "medium",
+        "diagnosis": "Aici cuvântul este legat de verbul «a aprins» și de iluminarea unei încăperi.",
+        "feedback": "Aici cuvântul este legat de verbul «a aprins» și de iluminarea unei încăperi.",
+        "hint": "Ce se întâmplă într-o cameră când aprindem becul?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex055",
+      "subject": "romanian",
+      "question": "Text: Mara a găsit o pană sub bancă și a pus-o într-o cutie. Unde a găsit pana?",
+      "expected_answer": "sub bancă",
+      "attempt": {
+        "answer": "în cutie",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "reading_comprehension",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Cutia este locul unde Mara a pus pana după ce a găsit-o.",
+        "feedback": "Cutia este locul unde Mara a pus pana după ce a găsit-o.",
+        "hint": "Recitește prima parte a enunțului.",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex056",
+      "subject": "romanian",
+      "question": "Text: Luca și-a luat umbrela, fiindcă norii erau întunecați. De ce a luat umbrela?",
+      "expected_answer": "pentru că părea că va ploua",
+      "attempt": {
+        "answer": "pentru că era cald",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "reading_comprehension",
+        "diagnosis_confidence": "medium",
+        "diagnosis": "Textul menționează norii întunecați. Ce vreme ar putea anunța aceștia?",
+        "feedback": "Textul menționează norii întunecați. Ce vreme ar putea anunța aceștia?",
+        "hint": "Leagă obiectul luat de indiciul din text.",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex057",
+      "subject": "romanian",
+      "question": "Text: Eva a citit trei pagini dimineața și două seara. Când a citit mai mult?",
+      "expected_answer": "dimineața",
+      "attempt": {
+        "answer": "seara",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "reading_comprehension",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Textul precizează câte pagini a citit în fiecare moment.",
+        "feedback": "Textul precizează câte pagini a citit în fiecare moment.",
+        "hint": "Compară cele două numere din text.",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex058",
+      "subject": "romanian",
+      "question": "Text: Mihai a udat planta și a deschis fereastra. Numește cele două acțiuni.",
+      "expected_answer": "a udat planta; a deschis fereastra",
+      "attempt": {
+        "answer": "a udat planta",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "partial_answer",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Ai numit corect prima acțiune. Cerința solicită două.",
+        "feedback": "Ai numit corect prima acțiune. Cerința solicită două.",
+        "hint": "Ce a făcut Mihai după ce a udat planta?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex059",
+      "subject": "romanian",
+      "question": "Formează o propoziție cu substantivul «pădure» și un adjectiv.",
+      "expected_answer": "de exemplu: Pădurea verde era liniștită.",
+      "attempt": {
+        "answer": "Am mers în pădure.",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "partial_answer",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Ai folosit substantivul cerut. Propoziția mai are nevoie de un cuvânt care descrie o însușire.",
+        "feedback": "Ai folosit substantivul cerut. Propoziția mai are nevoie de un cuvânt care descrie o însușire.",
+        "hint": "Cum era pădurea?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex060",
+      "subject": "romanian",
+      "question": "Scrie o propoziție cu un verb la timpul trecut.",
+      "expected_answer": "de exemplu: Am desenat un copac.",
+      "attempt": {
+        "answer": "Voi desena un copac.",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "grammar",
+        "diagnosis_confidence": "high",
+        "diagnosis": "«Voi desena» arată o acțiune viitoare. Cerința se referă la o acțiune deja petrecută.",
+        "feedback": "«Voi desena» arată o acțiune viitoare. Cerința se referă la o acțiune deja petrecută.",
+        "hint": "Cum ai spune că ai terminat desenul ieri?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex061",
+      "subject": "romanian",
+      "question": "Scrie două adjective potrivite pentru «cer».",
+      "expected_answer": "senin, albastru",
+      "attempt": {
+        "answer": "senin",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "partial_answer",
+        "diagnosis_confidence": "high",
+        "diagnosis": "«Senin» este potrivit. Mai trebuie o însușire.",
+        "feedback": "«Senin» este potrivit. Mai trebuie o însușire.",
+        "hint": "Ce culoare poate avea cerul?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex062",
+      "subject": "romanian",
+      "question": "Scrie o compunere scurtă cu început, cuprins și încheiere despre o excursie imaginară.",
+      "expected_answer": "Respectarea tuturor cerințelor și a structurii",
+      "attempt": {
+        "answer": "Am plecat. Am văzut munți.",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "partial",
+        "error_category": "composition_requirements",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Ai prezentat începutul unei excursii. Dezvoltă întâmplarea și adaugă o încheiere.",
+        "feedback": "Ai prezentat începutul unei excursii. Dezvoltă întâmplarea și adaugă o încheiere.",
+        "hint": "Ce s-a întâmplat în timpul excursiei și cum s-a terminat?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex063",
+      "subject": "romanian",
+      "question": "Compune un dialog de cel puțin patru replici între două personaje imaginare.",
+      "expected_answer": "Patru replici, punctuație adecvată",
+      "attempt": {
+        "answer": "— Salut!\n— Bună!",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "partial",
+        "error_category": "composition_requirements",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Ai folosit linia de dialog corect. Cerința solicită încă două replici.",
+        "feedback": "Ai folosit linia de dialog corect. Cerința solicită încă două replici.",
+        "hint": "Ce întrebare și ce răspuns ar continua conversația?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex064",
+      "subject": "romanian",
+      "question": "Scrie o propoziție cu ortograma «ne-am».",
+      "expected_answer": "de exemplu: Ne-am jucat.",
+      "attempt": {
+        "answer": "Ne-am plimbat în parc.",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "correct",
+        "error_category": "none",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Corect! Ai scris ortograma cu cratimă într-o propoziție care exprimă o acțiune.",
+        "feedback": "Corect! Ai scris ortograma cu cratimă într-o propoziție care exprimă o acțiune.",
+        "hint": null,
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "next_question",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex065",
+      "subject": "romanian",
+      "question": "Alege forma corectă: «m-ai» sau «mai» în «Tu ... ajutat».",
+      "expected_answer": "m-ai",
+      "attempt": {
+        "answer": "mai",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "orthography",
+        "diagnosis_confidence": "high",
+        "diagnosis": "Aici arătăm pe cine ai ajutat. «Mai» fără cratimă poate indica încă o dată sau mai mult.",
+        "feedback": "Aici arătăm pe cine ai ajutat. «Mai» fără cratimă poate indica încă o dată sau mai mult.",
+        "hint": "Cine a primit ajutorul?",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    },
+    {
+      "id": "ex066",
+      "subject": "romanian",
+      "question": "Ce parte de vorbire este «repede» în «El scrie repede»?",
+      "expected_answer": "adverb",
+      "attempt": {
+        "answer": "adjectiv",
+        "reasoning": null
+      },
+      "response": {
+        "assessment": "incorrect",
+        "error_category": "grammar",
+        "diagnosis_confidence": "high",
+        "diagnosis": "«Repede» arată cum se desfășoară acțiunea, fără să descrie un substantiv.",
+        "feedback": "«Repede» arată cum se desfășoară acțiunea, fără să descrie un substantiv.",
+        "hint": "Pune întrebarea «Cum scrie?»",
+        "explanation_steps": [],
+        "clarifying_question": null,
+        "reveal_solution": false,
+        "visual_aid": null,
+        "affected_competencies": [],
+        "recommended_next_action": "retry",
+        "question_issue_detected": false
+      }
+    }
+  ]
+}
