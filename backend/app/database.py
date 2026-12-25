@@ -71,8 +71,7 @@ def seed(db, curriculum):
                 db.execute('INSERT INTO prerequisites VALUES(?,?) ON CONFLICT DO NOTHING', (competency['id'], prerequisite))
         for lesson in curriculum.lessons.values():
             db.execute('INSERT INTO lessons VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET competency=excluded.competency, data=excluded.data', (lesson['id'], lesson['competency'], dump(lesson)))
-        for question in curriculum.exercises:
-            store_question(db, question)
+        store_questions(db, curriculum.exercises)
         for test in curriculum.tests:
             db.execute('INSERT INTO test_definitions VALUES(?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data', (test['id'], dump(test)))
 
@@ -89,8 +88,12 @@ def exercise_fingerprint(question):
     return hashlib.sha256(json.dumps(data, ensure_ascii=False, sort_keys=True).encode('utf-8')).hexdigest()
 
 
+def store_questions(db, questions):
+    db.executemany('INSERT INTO exercises(id,competency,data,fingerprint) VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET competency=excluded.competency, data=excluded.data, fingerprint=excluded.fingerprint',
+                   [(q['id'], q['competency'], dump(q), exercise_fingerprint(q)) for q in questions])
+    db.executemany('INSERT INTO validation_records VALUES(?,?,?,?) ON CONFLICT(exercise_id) DO UPDATE SET status=excluded.status, provenance=excluded.provenance, validated_at=excluded.validated_at',
+                   [(q['id'], q.get('validation_status', 'unknown'), dump(q.get('provenance', 'local')), now()) for q in questions])
+
+
 def store_question(db, question):
-    db.execute('INSERT INTO exercises(id,competency,data,fingerprint) VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET competency=excluded.competency, data=excluded.data, fingerprint=excluded.fingerprint',
-               (question['id'], question['competency'], dump(question), exercise_fingerprint(question)))
-    db.execute('INSERT INTO validation_records VALUES(?,?,?,?) ON CONFLICT(exercise_id) DO UPDATE SET status=excluded.status, provenance=excluded.provenance, validated_at=excluded.validated_at',
-               (question['id'], question.get('validation_status', 'unknown'), dump(question.get('provenance', 'local')), now()))
+    store_questions(db, [question])

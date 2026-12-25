@@ -228,7 +228,8 @@ function gridDiagram(visual) {
   if (!Number.isInteger(rows) || !Number.isInteger(columns) || rows < 1 || columns < 1 || rows > 20 || columns > 20) return null;
   const cell = Math.min(coordinate ? 38 : 26, 270 / columns, 166 / rows);
   const x = (340 - cell * columns) / 2, y = partial ? 35 : (216 - cell * rows) / 2;
-  const description = coordinate ? 'Rețea cu coloanele A–D și rânduri numerotate. Start în B2.' : partial ? `Un rând de ${columns} pătrățele. Numărul de rânduri este necunoscut.` : `Rețea cu ${rows} rânduri și ${columns} coloane`;
+  const startCell = visual.start ? `${String.fromCharCode(65 + visual.start[0])}${visual.start[1] + 1}` : '';
+  const description = coordinate ? `Rețea cu coloanele A–${String.fromCharCode(64 + columns)} și ${rows} rânduri.${startCell ? ` Start în ${startCell}.` : ''}` : partial ? `Un rând de ${columns} pătrățele. Numărul de rânduri este necunoscut.` : `Rețea cu ${rows} rânduri și ${columns} coloane`;
   const svg = diagramSvg(340, partial ? 150 : 216, description);
   const empty = visual.empty || [];
   for (let row = 0; row < rows; row++) {

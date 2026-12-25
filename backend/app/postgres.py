@@ -42,6 +42,10 @@ class PostgresDatabase:
     def execute(self, query, parameters=None):
         return self.connection.execute(query.replace('?', '%s'), parameters)
 
+    def executemany(self, query, parameters):
+        with self.connection.cursor() as cursor:
+            cursor.executemany(query.replace('?', '%s'), parameters)
+
     def commit(self):
         self.connection.commit()
 

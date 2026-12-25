@@ -2,6 +2,7 @@
 from datetime import datetime, timezone
 from functools import partial
 from pathlib import Path
+from random import shuffle
 import threading
 import uuid
 
@@ -130,9 +131,11 @@ class Application:
     def _candidates(self, subject, topic, competency, mode):
         candidates = self.curriculum.candidates(subject, topic, competency)
         # Previously generated, validated exercises remain available after restarting.
-        for row in self.db.execute('SELECT data FROM exercises'):
+        for row in self.db.execute('SELECT id,data FROM exercises'):
+            if row['id'] in self.curriculum.questions:
+                continue
             q = load(row['data'])
-            if q['id'] in self.curriculum.questions or q.get('validation_status') != 'verified':
+            if q.get('validation_status') != 'verified':
                 continue
             if q['subject'] == subject and (not topic or q['topic'] == topic) and (not competency or q['competency'] == competency):
                 candidates.append(q)
@@ -426,6 +429,7 @@ class Application:
                 profile = self._profile()
                 seen = self._seen()
                 if kind in ('revision', 'retention'):
+                    shuffle(questions)
                     questions = sorted(questions, key=lambda q: (profile.get(q['competency'], {}).get('due_at', '9999') > now() if kind == 'retention' else profile.get(q['competency'], {}).get('score', .25), seen.get(q['id'], 0), abs(q['difficulty'] - (int(difficulty) if difficulty != 'auto' else 2))))
                 else:
                     questions = rank_questions(questions, profile, seen, difficulty)
@@ -442,6 +446,9 @@ class Application:
                 require(scoring in ('equal', 'difficulty_weighted'), 'Metodă de notare nevalidă.')
                 points = {q['id']: q['difficulty'] if scoring == 'difficulty_weighted' else 1 for q in questions}
                 definition = {**allowed[kind], 'base_points': 0, 'points': points, 'scoring': 'Punctaj în funcție de dificultate' if scoring == 'difficulty_weighted' else 'Puncte egale'}
+            # The shuffled order is persisted with the test so autosave,
+            # reload and scoring all refer to the same question snapshot.
+            shuffle(questions)
             session_id = new_id()
             self.db.execute('INSERT INTO test_sessions(id,definition,questions,started_at,duration_minutes) VALUES(?,?,?,?,?)',
                             (session_id, dump(definition), dump(questions), now(), duration))

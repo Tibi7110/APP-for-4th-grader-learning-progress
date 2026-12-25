@@ -141,7 +141,8 @@ class ApplicationTests(unittest.TestCase):
         questions = [q for q in self.app.curriculum.candidates('romanian') if q['answer_type'] == 'composition']
         self.assertTrue(questions, 'Banca trebuie să includă compuneri.')
         q = questions[0]
-        session = self.app.practice_start({'subject': 'romanian', 'competency': q['competency'], 'difficulty': q['difficulty']})
+        with patch.object(self.app, '_select', return_value=q):
+            session = self.app.practice_start({'subject': 'romanian', 'competency': q['competency'], 'difficulty': q['difficulty']})
         public = session['question']
         q = self.app.curriculum.questions[public['id']]
         result = self.app.practice_answer(session['session_id'], {'question_id': q['id'], 'answer': 'O povestire pentru verificare locală.', 'submission_id': 'composition-local'})
@@ -242,7 +243,9 @@ class ApplicationTests(unittest.TestCase):
 
         with patch.dict(os.environ, {'OPENAI_API_KEY': 'test-placeholder'}), \
                 patch('backend.app.services.ai.service.select_provider', return_value=NormalizingProvider()):
-            session = self.app.practice_start({'subject': 'math', 'competency': 'math.measurement.time_money', 'difficulty': 3})
+            question = self.app.curriculum.questions['math.measurement.time_money.02']
+            with patch.object(self.app, '_select', return_value=question):
+                session = self.app.practice_start({'subject': 'math', 'competency': 'math.measurement.time_money', 'difficulty': 3})
             qid = session['question']['id']
             self.assertEqual(qid, 'math.measurement.time_money.02')
             answer = 'cinci lei și douăzeci și cinci de bani'
@@ -261,6 +264,27 @@ class ApplicationTests(unittest.TestCase):
             self.assertEqual(normalized.keys(), written.keys())
             self.assertTrue(all(item['correct'] is True and item['points'] == item['max_points'] for item in normalized.values()))
             self.assertEqual(self.app.usage.summary()['requests'], 3)
+
+    def test_random_order_preserves_priority_and_session_snapshot(self):
+        from random import Random
+        from backend.app.learning.scheduler import rank_questions
+
+        candidates = [q for q in self.app.curriculum.candidates('math', competency='math.numbers.place_value') if q['difficulty'] == 2]
+        self.assertGreaterEqual(len(candidates), 5)
+        excluded, seen = candidates[0], candidates[1]
+        orders = []
+        for seed in (1, 2):
+            with patch('backend.app.learning.scheduler.shuffle', side_effect=Random(seed).shuffle):
+                ranked = rank_questions(candidates, {}, {seen['id']: 1}, 2, excluded=(excluded['id'],))
+            self.assertEqual(ranked[-2:], [seen, excluded])
+            orders.append([q['id'] for q in ranked])
+        self.assertNotEqual(*orders)
+
+        definition = self.app.curriculum.tests[0]
+        with patch('backend.app.application.shuffle', side_effect=lambda items: items.reverse()):
+            session = self.app.test_start({'test_id': definition['id']})
+        self.assertEqual([q['id'] for q in session['questions']], list(reversed(definition['question_ids'])))
+        self.assertEqual(self.app.test_get(session['session_id'])['questions'], session['questions'])
 
 
 if __name__ == '__main__':

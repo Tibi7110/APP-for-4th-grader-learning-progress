@@ -15,9 +15,11 @@ class ContentTests(unittest.TestCase):
         self.assertEqual(len(c.questions), len(c.exercises))
         self.assertEqual({s['id'] for s in c.data['subjects']}, {'math', 'romanian'})
         counts = Counter(q['competency'] for q in c.exercises)
+        practice_counts = Counter(q['competency'] for q in c.exercises if not q.get('test_only'))
         for competency in c.competencies.values():
             with self.subTest(competency=competency['id']):
                 self.assertGreaterEqual(counts[competency['id']], 2)
+                self.assertGreaterEqual(practice_counts[competency['id']], 10)
                 self.assertTrue(all(p in c.competencies and p != competency['id'] for p in competency['prerequisites']))
                 for lesson in competency['lessons']:
                     for field in ('explanation', 'definitions', 'worked_examples', 'common_mistakes', 'strategies', 'comprehension', 'challenges'):
@@ -31,6 +33,9 @@ class ContentTests(unittest.TestCase):
                 self.assertTrue(q['solution'] and q['hints'] and q['explanation'])
                 self.assertTrue(all(p in c.competencies for p in q['prerequisites']))
                 self.assertIn(q['difficulty'], range(1, 6))
+                if '.extra.' in q['id'] and q['answer_type'] == 'multiple_choice':
+                    self.assertIn(q['answer'], q['options'])
+                    self.assertEqual(len(q['options']), len(set(q['options'])))
                 if q['answer_type'] in ('composition', 'reasoning', 'open_ended', 'multi_step'):
                     self.assertTrue(q['rubric'])
                 else:
