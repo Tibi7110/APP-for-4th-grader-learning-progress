@@ -52,6 +52,8 @@ class HTTPTests(unittest.TestCase):
 
     def test_api_security_and_two_subject_workflows(self):
         self.assertEqual(self.request('GET', '/')[0], 200)
+        for path in ('/manifest.webmanifest', '/service-worker.js', '/icon-192.png', '/icon-512.png'):
+            self.assertEqual(self.request('GET', path)[0], 200)
         self.assertEqual(self.request('GET', '/api/admin/settings')[0], 401)
         self.assertEqual(self.request('GET', '/api/subjects', host='external.example')[0], 403)
         self.assertEqual(self.request('GET', '/api/progress', origin='https://external.example')[0], 403)

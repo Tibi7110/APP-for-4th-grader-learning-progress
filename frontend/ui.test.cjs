@@ -34,14 +34,17 @@ function expected(question) {
   return question.subject === 'math' ? '9' : 'bucuros';
 }
 
-function fixture({ coded = false } = {}) {
-  const dom = new JSDOM(html, { url: 'http://127.0.0.1:8000', runScripts: 'outside-only' });
+function fixture({ coded = false, url = 'http://127.0.0.1:8000', storage = {}, fetchOverride = null } = {}) {
+  const dom = new JSDOM(html, { url, runScripts: 'outside-only' });
   const window = dom.window;
   const document = window.document;
+  for (const [key, value] of Object.entries(storage)) window.localStorage.setItem(key, value);
   window.scrollTo = () => {};
   window.confirm = () => true;
   let activeQuestion = question('math', 'q0');
+  let lastFeedback = null, lastAttempt = null, lastHint = null;
   let testQuestions = [];
+  let testStartedAt = null, testSubmitted = false;
   let answers = {};
   let counter = 0;
   let attempts = 0;
@@ -76,12 +79,16 @@ function fixture({ coded = false } = {}) {
     else if (url.startsWith('/api/lessons/')) data = curriculum.subjects.find(s => url.endsWith(`${s.id}.lesson`)).chapters[0].topics[0].competencies[0].lessons[0];
     else if (url === '/api/practice/start') {
       activeQuestion = question(body.subject, `q${++counter}`);
-      data = { session_id: 'a', question: activeQuestion };
+      lastFeedback = lastAttempt = lastHint = null;
+      data = { session_id: 'a', question: activeQuestion, question_number: counter };
+    } else if (url === '/api/practice/a') {
+      data = { session_id: 'a', question: activeQuestion, question_number: counter, last_feedback: lastFeedback, last_attempt: lastAttempt, last_hint: lastHint };
     } else if (url.endsWith('/next')) {
       activeQuestion = question(activeQuestion.subject, `q${++counter}`);
-      data = { session_id: 'a', question: activeQuestion };
+      lastFeedback = lastAttempt = lastHint = null;
+      data = { session_id: 'a', question: activeQuestion, question_number: counter };
     } else if (url.endsWith('/retry')) data = { session_id: 'a', question: activeQuestion };
-    else if (url.endsWith('/hint')) data = { hint: 'Un indiciu util.', can_retry: true };
+    else if (url.endsWith('/hint')) data = lastHint = { hint: 'Un indiciu util.', can_retry: true };
     else if (url.endsWith('/ocr')) {
       const q = testQuestions.find(item => item.id === body.question_id) || activeQuestion;
       data = { question_id: q.id, text: expected(q), answer: expected(q), reasoning: '', unclear: false, ai_used: true };
@@ -90,10 +97,13 @@ function fixture({ coded = false } = {}) {
       attempts++;
       const correct = body.answer === expected(activeQuestion);
       data = { correct, feedback: correct ? 'Foarte bine!' : 'Mai gândește-te.', explanation: correct ? 'Corect.' : '', can_retry: !correct, recommended_next_action: correct ? 'next_question' : 'retry' };
+      lastFeedback = data; lastAttempt = { answer: body.answer, reasoning: body.reasoning, submission_id: body.submission_id };
     } else if (url === '/api/tests/start') {
       testQuestions = [question(body.subject, 't1'), question(body.subject, 't2')];
-      answers = {};
-      data = { session_id: 'b', title: 'Test de recapitulare', questions: testQuestions, answers, duration_minutes: 30, started_at: new Date().toISOString() };
+      answers = {}; testStartedAt = new Date().toISOString(); testSubmitted = false;
+      data = { session_id: 'b', title: 'Test de recapitulare', subject: body.subject, questions: testQuestions, answers, duration_minutes: 30, started_at: testStartedAt };
+    } else if (url === '/api/tests/b') {
+      data = { session_id: 'b', title: 'Test de recapitulare', subject: testQuestions[0].subject, questions: testQuestions, answers, duration_minutes: 30, started_at: testStartedAt, submitted: testSubmitted };
     } else if (url === '/api/tests/b/answers') {
       answers[body.question_id] = { answer: body.answer, reasoning: body.reasoning };
       data = { ok: true };
@@ -103,7 +113,7 @@ function fixture({ coded = false } = {}) {
       data.review[1].points = null;
       data.review[1].rubric = [{ description: 'Argumentare', max_points: 1 }];
       if (coded) data.review[1].assessment_code = null;
-    } else if (['/api/tests/b/submit', '/api/tests/b/results'].includes(url)) data = results();
+    } else if (['/api/tests/b/submit', '/api/tests/b/results'].includes(url)) { if (url.endsWith('/submit')) testSubmitted = true; data = results(); }
     else if (url.endsWith('/analysis')) data = { feedback: 'Răspuns analizat', hint: 'Indiciu' };
     else if (url === '/api/admin/login') data = { token: 'test-token' };
     else if (url === '/api/admin/settings') data = { enabled: true, provider: 'openai', model: '', key_configured: false, review_intervals: [1, 3, 7, 14, 30] };
@@ -115,6 +125,7 @@ function fixture({ coded = false } = {}) {
     else throw Error(`Cerere neașteptată: ${url}`);
     return { ok: true, json: async () => data };
   };
+  if (fetchOverride) window.fetch = fetchOverride;
 
   const wait = (ms = 40) => new Promise(resolve => setTimeout(resolve, ms));
   const exactText = (selector, text) => [...document.querySelectorAll(selector)].find(node => node.textContent.trim() === text);
@@ -221,6 +232,53 @@ test('Formatele de răspuns acceptate', async () => {
     const selects = ordering.wrapper.querySelectorAll('select');
     ['1', '2', '3'].forEach((value, i) => { selects[i].value = value; });
     assert.deepEqual(Array.from(ordering.value().answer), ['1', '2', '3']);
+  } finally { ui.dom.window.close(); }
+});
+
+test('Reîncărcarea păstrează lecția, răspunsul netrimis, exercițiul și poziția în test', async () => {
+  let ui = fixture();
+  async function reload(url = ui.window.location.href) {
+    const storage = Object.fromEntries(Object.keys(ui.window.localStorage).map(key => [key, ui.window.localStorage.getItem(key)]));
+    const fetchOverride = ui.window.fetch;
+    ui.dom.window.close();
+    ui = fixture({ url, storage, fetchOverride });
+    await ui.wait(100);
+  }
+  try {
+    await ui.wait(100);
+    await ui.navigate('#/teorie');
+    await ui.click('.subject-tabs button', 'Limba și literatura română');
+    assert.equal(ui.window.location.hash, '#/teorie/romanian.lesson');
+    await reload();
+    ui.visible('Lecție Limba și literatura română');
+    await ui.click('a', 'Exersează această lecție →');
+    await ui.click('button', 'Începe exercițiile →');
+    assert.equal(ui.window.location.hash, '#/exercitii/a');
+    ui.fill('.question-form input[type=text]', 'bucuros');
+    await reload();
+    assert.equal(ui.document.querySelector('.question-form input[type=text]').value, 'bucuros');
+    await ui.click('button', 'Verifică răspunsul');
+    await reload();
+    ui.visible('Foarte bine!');
+    assert(ui.document.querySelector('.question-form input[type=text]').disabled);
+    await ui.click('button', 'Următorul exercițiu →');
+    await reload('http://127.0.0.1:8000');
+    ui.visible('Exercițiul 2');
+    assert.equal(ui.window.location.hash, '#/exercitii/a');
+    await ui.navigate('#/teste');
+    await ui.click('button', 'Începe testul →');
+    assert.equal(ui.window.location.hash, '#/teste/b');
+    ui.fill('.question-form input[type=text]', 'bucuros');
+    await ui.click('button', 'Următorul →');
+    ui.fill('.question-form input[type=text]', 'bucuros');
+    // Simulate reload before the delayed network autosave can run.
+    await reload();
+    ui.visible('Exercițiul 2 din 2');
+    assert.equal(ui.document.querySelector('.question-form input[type=text]').value, 'bucuros');
+    await ui.click('button', 'Predă testul');
+    ui.visible('2 / 2 puncte');
+    await reload();
+    ui.visible('2 / 2 puncte');
   } finally { ui.dom.window.close(); }
 });
 

@@ -3,7 +3,7 @@
 const main = document.querySelector('#content');
 const breadcrumb = document.querySelector('#breadcrumb');
 const state = {
-  subject: 'math', curriculum: { subjects: [] }, catalog: [], lesson: null, route: '',
+  subject: localStorage.getItem('raisa.subject') === 'romanian' ? 'romanian' : 'math', curriculum: { subjects: [] }, catalog: [], lesson: null, route: '',
   practice: null, test: null, testResults: null, timer: null, adminToken: sessionStorage.getItem('raisa.adminToken') || '',
   practiceConfig: {}, testConfig: {},
 };
@@ -84,14 +84,16 @@ async function api(path, { method = 'GET', body, adult = false } = {}) {
   if (adult && state.adminToken) headers.Authorization = `Bearer ${state.adminToken}`;
   let response;
   try { response = await fetch(`/api${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store' }); }
-  catch { throw new Error('Conexiunea cu aplicația nu a reușit. Verifică dacă serverul local este pornit.'); }
+  catch { throw new Error(hosted ? 'Conexiunea cu aplicația nu a reușit. Verifică conexiunea la internet.' : 'Conexiunea cu aplicația nu a reușit. Verifică dacă serverul local este pornit.'); }
   let data;
   try { data = await response.json(); } catch { data = {}; }
   if (!response.ok) {
     if (adult && response.status === 401) { state.adminToken = ''; sessionStorage.removeItem('raisa.adminToken'); }
     let detail = data.detail || data.error || data.message;
     if (Array.isArray(detail)) detail = detail.map(x => x.msg || printable(x)).join(' · ');
-    throw new Error(typeof detail === 'string' ? detail : `Cererea nu a reușit (${response.status}).`);
+    const error = new Error(typeof detail === 'string' ? detail : `Cererea nu a reușit (${response.status}).`);
+    error.status = response.status;
+    throw error;
   }
   return data;
 }
@@ -106,8 +108,25 @@ function setContent(...nodes) { closeActiveCamera?.(); main.replaceChildren(...n
 window.addEventListener('pagehide', () => closeActiveCamera?.());
 function subjectTabs(onChange) {
   return el('div', { class: 'subject-tabs', role: 'group', 'aria-label': 'Disciplina' }, Object.entries(subjectNames).filter(([id]) => id !== 'mixed').map(([id, name]) =>
-    button(name, () => { state.subject = id; onChange(id); }, state.subject === id ? 'active' : '', { 'aria-pressed': String(state.subject === id) })
+    button(name, () => { selectSubject(id); onChange(id); }, state.subject === id ? 'active' : '', { 'aria-pressed': String(state.subject === id) })
   ));
+}
+function selectSubject(id) {
+  if (!['math', 'romanian'].includes(id)) return;
+  state.subject = id;
+  localStorage.setItem('raisa.subject', id);
+}
+function readStored(key) {
+  try { return JSON.parse(localStorage.getItem(key) || 'null'); }
+  catch { return null; }
+}
+function rememberRoute() {
+  const hash = location.hash || '#/';
+  if (/^#\/(?:$|teorie(?:[/?]|$)|exercitii(?:[/?]|$)|teste(?:[/?]|$))/.test(hash)) localStorage.setItem('raisa.lastRoute', hash);
+}
+function replaceRoute(path) {
+  history.replaceState(null, '', `#/${path}`);
+  rememberRoute();
 }
 function currentSubject(id = state.subject) { return state.curriculum.subjects?.find(s => s.id === id); }
 function allTopics(id = state.subject) { return (currentSubject(id)?.chapters || []).flatMap(chapter => chapter.topics || []); }
@@ -361,8 +380,9 @@ function lessonSection(title, items, cls = '', ordered = false) {
   return el('section', { class: cls }, heading(3, title), Array.isArray(items) ? list(items, ordered) : p(printable(items)));
 }
 async function showTheory(lessonId) {
+  const requestedRoute = location.hash;
   const metadata = lessonId ? findLesson(lessonId) : null;
-  if (metadata) state.subject = metadata.subject.id;
+  if (metadata) selectSubject(metadata.subject.id);
   showLoading('Teorie');
   const subject = currentSubject();
   const active = lessonId || subject?.chapters?.[0]?.topics?.[0]?.competencies?.[0]?.lessons?.[0]?.id;
@@ -371,8 +391,9 @@ async function showTheory(lessonId) {
     try { lesson = await api(`/lessons/${encodeURIComponent(active)}`); if (lesson.lesson) lesson = lesson.lesson; }
     catch (error) { if (!lesson) toast(error.message, true); }
   }
-  if (state.route !== 'teorie') return;
+  if (state.route !== 'teorie' || location.hash !== requestedRoute) return;
   const selected = findLesson(active);
+  if (selected) replaceRoute(`teorie/${encodeURIComponent(active)}`);
   const chooseSubject = () => { if (location.hash !== '#/teorie') routeTo('teorie'); else showTheory(); };
   const chapters = (subject?.chapters || []).map(chapter => {
     const containsActive = chapter.topics?.some(t => t.competencies?.some(c => c.lessons?.some(l => l.id === active)));
@@ -623,13 +644,43 @@ function questionDisplay(question) {
   const passage = question.passage || question.reading_passage;
   return div('', passage ? el('blockquote', { class: 'info-box', style: { whiteSpace: 'pre-wrap' } }, passage) : null, el('p', { class: 'question-text' }, questionStatement(question)), visualAid(question.visual || question.visual_aid));
 }
-function rememberPractice() {
-  if (state.practice) localStorage.setItem('raisa.activePractice', JSON.stringify({ id: state.practice.id, count: state.practice.count }));
+function rememberPractice(session = state.practice) {
+  if (!session || state.practice !== session) return;
+  localStorage.setItem('raisa.activePractice', JSON.stringify({ id: session.id, count: session.count, questionId: session.question.id,
+    initial: session.initial, reasoning: session.reasoning, hint: session.hint, pendingId: session.pendingId, pendingPayload: session.pendingPayload }));
+}
+function clearPractice() {
+  state.practice = null;
+  localStorage.removeItem('raisa.activePractice');
+  replaceRoute('exercitii');
+  showPracticeSetup();
+}
+async function restorePractice(id) {
+  const saved = readStored('raisa.activePractice');
+  const route = location.hash;
+  let data;
+  try { data = await api(`/practice/${encodeURIComponent(id)}`); }
+  catch (error) {
+    if (error.status === 404 && location.hash === route) { clearPractice(); toast(error.message, true); return; }
+    throw error;
+  }
+  if (state.route !== 'exercitii' || location.hash !== route) return;
+  const sameQuestion = saved?.id === id && saved.questionId === data.question.id && (!data.question_number || saved.count === data.question_number);
+  const last = data.last_attempt || {};
+  const pendingId = sameQuestion && saved.pendingId !== last.submission_id ? saved.pendingId : null;
+  state.practice = { id: data.session_id || id, question: data.question, count: data.question_number || (saved?.id === id ? saved.count : 1) || 1,
+    feedback: data.last_feedback || null, hint: sameQuestion ? saved.hint || null : data.last_hint || null,
+    initial: sameQuestion ? saved.initial ?? last.answer ?? null : last.answer ?? null,
+    reasoning: sameQuestion ? saved.reasoning ?? last.reasoning ?? '' : last.reasoning || '',
+    pendingId, pendingPayload: pendingId ? saved.pendingPayload : null };
+  selectSubject(data.question.subject);
+  replaceRoute(`exercitii/${encodeURIComponent(state.practice.id)}`);
+  rememberPractice(); renderPractice();
 }
 function showPracticeSetup(competencyId = '') {
   if (competencyId) {
     const found = (state.curriculum.subjects || []).find(s => allCompetencies(s.id).some(c => c.id === competencyId));
-    if (found) state.subject = found.id;
+    if (found) selectSubject(found.id);
   }
   const options = state.practiceConfig;
   const topic = topicSelect(options.topic || '');
@@ -655,24 +706,19 @@ function showPracticeSetup(competencyId = '') {
       const id = data.session_id || data.id;
       let question = data.question;
       if (!question && id) question = (await api(`/practice/${encodeURIComponent(id)}/next`)).question;
-      state.practice = { id, question, count: 1, feedback: null, hint: null, initial: null, reasoning: '', pendingId: null };
+      state.practice = { id, question, count: data.question_number || 1, feedback: null, hint: null, initial: null, reasoning: '', pendingId: null };
+      replaceRoute(`exercitii/${encodeURIComponent(id)}`);
       rememberPractice(); renderPractice();
     });
   });
-  let savedPractice = null;
-  try { savedPractice = JSON.parse(localStorage.getItem('raisa.activePractice') || 'null'); } catch { localStorage.removeItem('raisa.activePractice'); }
-  const resume = savedPractice?.id && !competencyId ? card(heading(2, 'Ai o sesiune începută'), button('Continuă exercițiile', event => busy(event.currentTarget, async () => {
-    try {
-      const data = await api(`/practice/${encodeURIComponent(savedPractice.id)}`);
-      state.practice = { id: data.session_id, question: data.question, count: savedPractice.count || 1, feedback: data.last_feedback || null, hint: null, initial: null, reasoning: '', pendingId: null };
-      if (state.route === 'exercitii') renderPractice();
-    } catch (error) { localStorage.removeItem('raisa.activePractice'); showPracticeSetup(); throw error; }
-  }), 'btn secondary')) : null;
+  const savedPractice = readStored('raisa.activePractice');
+  const resume = savedPractice?.id ? card(heading(2, 'Ai o sesiune începută'), button('Continuă exercițiile', event => busy(event.currentTarget, () => restorePractice(savedPractice.id)), 'btn secondary')) : null;
   setContent(pageTitle('Probleme și exerciții', 'Lucrează câte un exercițiu. Dacă greșești, primești un indiciu și poți încerca din nou.'), subjectTabs(() => { state.practiceConfig = {}; showPracticeSetup(); }), resume, setup,
     sectionTitle('Lasă aplicația să aleagă'), card(p('Dificultatea automată și temele mixte te ajută să revii la noțiunile care au nevoie de atenție.'), button('Exerciții recomandate', event => busy(event.currentTarget, async () => {
       const data = await api('/practice/start', { method: 'POST', body: { subject: state.subject, difficulty: 'auto' } });
       if (state.route !== 'exercitii') return;
-      state.practice = { id: data.session_id || data.id, question: data.question, count: 1, feedback: null, hint: null, initial: null, reasoning: '', pendingId: null };
+      state.practice = { id: data.session_id || data.id, question: data.question, count: data.question_number || 1, feedback: null, hint: null, initial: null, reasoning: '', pendingId: null };
+      replaceRoute(`exercitii/${encodeURIComponent(state.practice.id)}`);
       rememberPractice(); renderPractice();
     }))));
 }
@@ -703,9 +749,9 @@ async function nextPractice(control) {
   await busy(control, async () => {
     const session = state.practice;
     const next = await api(`/practice/${encodeURIComponent(session.id)}/next`);
-    if (!next.question) { if (state.practice === session) { state.practice = null; if (state.route === 'exercitii') showPracticeSetup(); } toast('Ai terminat sesiunea. Poți începe una nouă.'); return; }
-    Object.assign(session, { question: next.question, count: session.count + 1, feedback: null, hint: null, initial: null, reasoning: '', pendingId: null });
-    rememberPractice();
+    if (!next.question) { if (state.practice === session && state.route === 'exercitii') clearPractice(); toast('Ai terminat sesiunea. Poți începe una nouă.'); return; }
+    Object.assign(session, { question: next.question, count: next.question_number || session.count + 1, feedback: null, hint: null, initial: null, reasoning: '', pendingId: null, pendingPayload: null });
+    rememberPractice(session);
     if (state.route === 'exercitii' && state.practice === session) renderPractice();
   });
 }
@@ -718,6 +764,14 @@ function renderPractice() {
   const formControl = answerControl(question, session.initial, session.reasoning, Boolean(feedback?.clarifying_question),
     finished ? null : `/practice/${encodeURIComponent(session.id)}/ocr`);
   const form = el('form', { class: 'question-form' }, formControl.wrapper);
+  const captureDraft = () => {
+    if (state.practice !== session || session.question.id !== question.id) return;
+    const values = formControl.value();
+    Object.assign(session, { initial: values.answer, reasoning: values.reasoning });
+    rememberPractice(session);
+  };
+  formControl.wrapper.addEventListener('input', captureDraft);
+  formControl.wrapper.addEventListener('change', captureDraft);
   if (finished) for (const item of form.querySelectorAll('input, textarea, select')) item.disabled = true;
   if (!finished) {
     const submit = el('button', { type: 'submit', class: 'btn' }, feedback ? 'Încearcă din nou' : 'Verifică răspunsul');
@@ -726,6 +780,7 @@ function renderPractice() {
       Object.assign(session, { initial: formControl.value().answer, reasoning: formControl.value().reasoning });
       const result = await api(`/practice/${encodeURIComponent(session.id)}/hint`, { method: 'POST', body: { question_id: question.id } });
       session.hint = typeof result === 'string' ? { hint: result } : result;
+      rememberPractice(session);
       if (state.route === 'exercitii' && state.practice === session) renderPractice();
     }), 'btn secondary');
     form.append(div('btn-row', submit, hintButton));
@@ -737,6 +792,8 @@ function renderPractice() {
       busy(submit, async () => {
         const payload = JSON.stringify(values);
         if (!session.pendingId || session.pendingPayload !== payload) { session.pendingId = crypto.randomUUID?.() || `${Date.now()}-${Math.random()}`; session.pendingPayload = payload; }
+        Object.assign(session, { initial: values.answer, reasoning: values.reasoning });
+        rememberPractice(session);
         let result;
         const body = { ...values, question_id: question.id, submission_id: session.pendingId };
         if (feedback && feedback.can_retry !== false) await api(`/practice/${encodeURIComponent(session.id)}/retry`, { method: 'POST', body: { question_id: question.id } });
@@ -746,6 +803,7 @@ function renderPractice() {
         } else {
           Object.assign(session, { feedback: result, hint: null, initial: values.answer, reasoning: values.reasoning, pendingId: null });
         }
+        rememberPractice(session);
         if (state.route === 'exercitii' && state.practice === session) renderPractice();
       });
     });
@@ -759,7 +817,7 @@ function renderPractice() {
       competency?.lessons?.[0] ? link('Vezi teoria', lessonRoute(competency.lessons[0].id), 'btn secondary') : null,
       feedback.prerequisite_lesson_id ? link('Repetă noțiunea necesară', lessonRoute(feedback.prerequisite_lesson_id), 'btn secondary') : null));
   }
-  setContent(div('practice-shell', div('practice-settings', button('← Alege alte exerciții', () => { state.practice = null; localStorage.removeItem('raisa.activePractice'); showPracticeSetup(); }, 'btn ghost'), el('span', { class: 'question-count' }, `Exercițiul ${session.count}`)), div('card exercise-card', cardNodes)));
+  setContent(div('practice-shell', div('practice-settings', button('← Alege alte exerciții', clearPractice, 'btn ghost'), el('span', { class: 'question-count' }, `Exercițiul ${session.count}`)), div('card exercise-card', cardNodes)));
 }
 
 function normalizedTestSession(data) {
@@ -781,13 +839,58 @@ function parseTimestamp(value) {
   const parsed = Date.parse(value || '');
   return Number.isFinite(parsed) ? parsed : Date.now();
 }
+function rememberTest(test = state.test) {
+  if (!test || state.test !== test) return;
+  localStorage.setItem('raisa.activeTest', test.id);
+  localStorage.setItem('raisa.testDraft', JSON.stringify({ id: test.id, questionId: test.questions[test.index]?.id, pending: test.pending || {} }));
+}
+function forgetTest(id) {
+  if (localStorage.getItem('raisa.activeTest') === id) localStorage.removeItem('raisa.activeTest');
+  if (readStored('raisa.testDraft')?.id === id) localStorage.removeItem('raisa.testDraft');
+}
+async function restoreTest(id) {
+  const route = location.hash;
+  let data;
+  try { data = await api(`/tests/${encodeURIComponent(id)}`); }
+  catch (error) {
+    if (error.status === 404 && location.hash === route) { forgetTest(id); state.test = null; state.testResults = null; replaceRoute('teste'); await showTests(); toast(error.message, true); return; }
+    throw error;
+  }
+  if (state.route !== 'teste' || location.hash !== route) return;
+  if (data.submitted || data.status === 'submitted' || data.completed_at) {
+    const result = await api(`/tests/${encodeURIComponent(id)}/results`);
+    if (state.route !== 'teste' || location.hash !== route) return;
+    forgetTest(id); state.test = null; state.testResults = result;
+    replaceRoute(`teste/${encodeURIComponent(id)}`); renderTestResults(); return;
+  }
+  const test = normalizedTestSession(data);
+  const saved = readStored('raisa.testDraft');
+  if (saved?.id === test.id) {
+    const index = test.questions.findIndex(question => question.id === saved.questionId);
+    if (index >= 0) test.index = index;
+    test.pending = {};
+    for (const question of test.questions) {
+      const draft = saved.pending?.[question.id];
+      if (draft && JSON.stringify(test.answers[question.id]) !== JSON.stringify(draft)) {
+        test.pending[question.id] = draft;
+        test.answers[question.id] = draft;
+      }
+    }
+  }
+  state.test = test; state.testResults = null;
+  selectSubject(test.subject);
+  replaceRoute(`teste/${encodeURIComponent(test.id)}`);
+  rememberTest(); renderTest();
+  if (Object.keys(test.pending || {}).length && (!test.duration || Date.now() < test.start + test.duration * 60000)) await saveTestAnswer({ quiet: true });
+}
 async function startTest(config, control) {
   await busy(control, async () => {
     const data = await api('/tests/start', { method: 'POST', body: config });
     if (state.route !== 'teste') return;
     state.test = normalizedTestSession(data);
     state.testResults = null;
-    localStorage.setItem('raisa.activeTest', state.test.id);
+    replaceRoute(`teste/${encodeURIComponent(state.test.id)}`);
+    rememberTest();
     renderTest();
   });
 }
@@ -815,14 +918,7 @@ async function showTests() {
     startTest(data, start);
   });
   const resume = localStorage.getItem('raisa.activeTest');
-  const resumeCard = resume ? card(heading(2, 'Ai un test început'), p('Poți relua de unde ai rămas.'), button('Continuă testul', event => busy(event.currentTarget, async () => {
-    try {
-      const data = await api(`/tests/${encodeURIComponent(resume)}`);
-      if (data.submitted || data.status === 'submitted' || data.completed_at) {
-        state.testResults = await api(`/tests/${encodeURIComponent(resume)}/results`); localStorage.removeItem('raisa.activeTest'); renderTestResults();
-      } else { state.test = normalizedTestSession(data); renderTest(); }
-    } catch (error) { if (/404/.test(error.message)) localStorage.removeItem('raisa.activeTest'); throw error; }
-  }))) : null;
+  const resumeCard = resume ? card(heading(2, 'Ai un test început'), p('Poți relua de unde ai rămas.'), button('Continuă testul', event => busy(event.currentTarget, () => restoreTest(resume)))) : null;
   const choices = catalog.filter(t => t.subject === state.subject || t.subject === 'mixed' || !t.subject);
   const cards = choices.map(t => div('card test-card', el('span', { class: 'chip' }, testTypeLabel(t.type)), heading(3, t.title), p(t.description || [subjectLabel(t.subject), t.duration_minutes ? `${t.duration_minutes} min` : 'Fără limită de timp', (t.question_count ?? t.question_ids?.length) ? `${t.question_count ?? t.question_ids.length} exerciții` : ''].filter(Boolean).join(' · '), 'small muted'), t.scoring && typeof t.scoring === 'string' ? p(t.scoring, 'small muted') : null,
     button('Începe testul', event => startTest({ test_id: t.id, subject: t.subject || state.subject }, event.currentTarget), 'btn secondary')));
@@ -833,21 +929,29 @@ function currentTestAnswer() {
   if (!state.test?.activeControl) return null;
   return state.test.activeControl.value();
 }
-async function saveTestAnswer({ quiet = false } = {}) {
-  const test = state.test;
-  if (!test || !test.activeControl || !test.questions[test.index]) return;
+function captureTestDraft(test = state.test) {
+  if (!test || state.test !== test || !test.activeControl || !test.questions[test.index]) return;
   const questionId = test.questions[test.index].id;
   const values = currentTestAnswer();
   if (!values) return;
-  if (JSON.stringify(test.answers[questionId]) === JSON.stringify(values) && !Object.keys(test.pending || {}).length) return;
+  if (JSON.stringify(test.answers[questionId]) !== JSON.stringify(values)) {
+    test.answers[questionId] = values;
+    test.pending = test.pending || {};
+    test.pending[questionId] = values;
+  }
+  rememberTest(test);
+}
+async function saveTestAnswer({ quiet = false } = {}) {
+  const test = state.test;
+  if (!test || !test.activeControl || !test.questions[test.index]) return;
+  captureTestDraft(test);
+  if (!Object.keys(test.pending || {}).length) return;
   clearTimeout(test.autosave);
-  test.answers[questionId] = values;
-  test.pending = test.pending || {};
-  test.pending[questionId] = values;
   const save = async () => {
     for (const [id, answer] of Object.entries(test.pending || {})) {
       await api(`/tests/${encodeURIComponent(test.id)}/answers`, { method: 'PUT', body: { question_id: id, ...answer } });
       if (test.pending[id] === answer) delete test.pending[id];
+      rememberTest(test);
     }
   };
   const previous = test.saving || Promise.resolve();
@@ -861,7 +965,7 @@ async function switchTestQuestion(index, control) {
   const test = state.test;
   if (!test || index < 0 || index >= test.questions.length) return;
   if (test.activeControl?.pendingOCR()) { toast('Așteaptă extragerea textului din atașament.', true); return; }
-  await busy(control, async () => { await saveTestAnswer(); test.index = index; renderTest(); });
+  await busy(control, async () => { await saveTestAnswer(); test.index = index; rememberTest(test); renderTest(); });
 }
 async function flushTest() {
   const test = state.test;
@@ -872,6 +976,7 @@ async function flushTest() {
   for (const [id, value] of Object.entries(test.pending || {})) {
     await api(`/tests/${encodeURIComponent(test.id)}/answers`, { method: 'PUT', body: { question_id: id, ...value } });
     delete test.pending[id];
+    rememberTest(test);
   }
 }
 async function submitTest(control, expired = false) {
@@ -888,8 +993,8 @@ async function submitTest(control, expired = false) {
       else if (test.saving) await test.saving.catch(() => {});
       const result = await api(`/tests/${encodeURIComponent(test.id)}/submit`, { method: 'POST', body: {} });
       state.testResults = result.review || result.results ? result.results || result : await api(`/tests/${encodeURIComponent(test.id)}/results`);
-      clearInterval(state.timer); state.test = null; localStorage.removeItem('raisa.activeTest');
-      if (state.route === 'teste') renderTestResults();
+      clearInterval(state.timer); state.test = null; forgetTest(test.id);
+      if (state.route === 'teste') { replaceRoute(`teste/${encodeURIComponent(test.id)}`); renderTestResults(); }
     } finally { test.submitting = false; }
   });
 }
@@ -917,6 +1022,7 @@ function renderTest() {
   const controls = answerControl(question, saved?.answer ?? null, saved?.reasoning || '', false, `/tests/${encodeURIComponent(test.id)}/ocr`);
   test.activeControl = controls;
   const debounce = () => {
+    captureTestDraft(test);
     clearTimeout(test.autosave);
     test.autosave = setTimeout(() => saveTestAnswer({ quiet: true }), 550);
   };
@@ -926,7 +1032,7 @@ function renderTest() {
     const cls = index === test.index ? 'current' : isFilled(test.answers[q.id]?.answer) ? 'answered' : '';
     return button(String(index + 1), event => switchTestQuestion(index, event.currentTarget), cls, { 'aria-label': `Exercițiul ${index + 1}`, 'aria-current': index === test.index ? 'step' : undefined });
   }));
-  const exit = button('← Lista de teste', event => busy(event.currentTarget, async () => { await flushTest(); clearInterval(state.timer); state.test = null; showTests(); }), 'btn ghost');
+  const exit = button('← Lista de teste', event => busy(event.currentTarget, async () => { await flushTest(); clearInterval(state.timer); state.test = null; replaceRoute('teste'); showTests(); }), 'btn ghost');
   const submit = button('Predă testul', event => submitTest(event.currentTarget), 'btn', { id: 'submit-test' });
   const navigationActions = div('test-nav-actions', button('← Înapoi', event => switchTestQuestion(test.index - 1, event.currentTarget), 'btn secondary', { disabled: test.index === 0 }), test.index < test.questions.length - 1 ? button('Următorul →', event => switchTestQuestion(test.index + 1, event.currentTarget), 'btn secondary') : submit);
   setContent(div('practice-shell', div('test-top', exit, el('span', { class: 'timer', id: 'test-timer', 'aria-label': 'Timp rămas' }, '…')), heading(1, test.title),
@@ -998,7 +1104,7 @@ function renderTestResults() {
   setContent(pageTitle('Rezultatul testului', result.title || 'Ai încheiat testul!'), coded ? codedSummary(result) : div('card', heading(2, `${score} / ${maximum} puncte`), p(kind, 'muted'), aiItems.length ? p(`Punctaj estimat până acum, inclusiv AI: ${estimatedTotal} / ${maximum} puncte`) : null, typeof result.scoring === 'string' ? p(result.scoring, 'small muted') : null, subjectScoreSummary(result), result.pending_count ? p(`${result.pending_count} exerciții așteaptă confirmarea punctajului.`, 'small muted') : null, percent !== null ? progressTrack(percent / 100) : null, percent !== null ? p(`${percent}% din punctaj`, 'small muted') : null),
     weak.length ? sectionTitle('Ce poți repeta') : null, weak.length ? card(div('btn-row', weak)) : null,
     sectionTitle('Exercițiu cu exercițiu'), reviews.length ? reviews : p('Rezultatul detaliat este disponibil în raport.', 'muted'),
-    div('btn-row', button('Alege alt test', () => { state.testResults = null; showTests(); }), link('Exersează în ritmul tău', '#/exercitii')));
+    div('btn-row', button('Alege alt test', () => { state.testResults = null; replaceRoute('teste'); showTests(); }), link('Exersează în ritmul tău', '#/exercitii')));
 }
 
 function checkField(label, checked, help) {
@@ -1134,7 +1240,7 @@ async function showAdmin() {
     document.body.append(anchor); anchor.click(); anchor.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   }), 'btn secondary'), button('Șterge progresul', event => {
     if (!confirm('Ștergi definitiv toate datele de progres ale elevului?')) return;
-    busy(event.currentTarget, async () => { await api('/admin/progress', { method: 'DELETE', adult: true }); localStorage.removeItem('raisa.activeTest'); localStorage.removeItem('raisa.activePractice'); state.practice = null; state.test = null; toast('Datele de progres au fost șterse.'); showAdmin(); });
+    busy(event.currentTarget, async () => { await api('/admin/progress', { method: 'DELETE', adult: true }); localStorage.removeItem('raisa.activeTest'); localStorage.removeItem('raisa.testDraft'); localStorage.removeItem('raisa.activePractice'); localStorage.removeItem('raisa.lastRoute'); state.practice = null; state.test = null; state.testResults = null; toast('Datele de progres au fost șterse.'); showAdmin(); });
   }, 'btn danger')));
   setContent(div('admin-page', div('progress-pair', pageTitle('Spațiul adultului', 'Monitorizarea progresului, configurarea AI și gestionarea datelor.'), button('Ieșire', logout, 'btn secondary')),
     sectionTitle('Progresul elevului'), stats, sectionTitle('Competențe'), competenciesTable,
@@ -1173,11 +1279,13 @@ async function renderRoute() {
   const [cleanPath, query = ''] = path.split('?');
   const [route, encodedId] = cleanPath.split('/');
   const previous = state.route;
-  if (previous === 'teste' && route !== 'teste' && state.test) {
+  const legacy = !localStorage.getItem('raisa.lastRoute');
+  if (previous === 'teste' && (route !== 'teste' || (encodedId && encodedId !== encodeURIComponent(state.test?.id))) && state.test) {
     try { await flushTest(); } catch (error) { toast(error.message, true); }
     clearInterval(state.timer);
   }
   state.route = route || '';
+  rememberRoute();
   const titles = { teorie: 'Teorie', teste: 'Teste', exercitii: 'Probleme și exerciții', adult: 'Spațiul adultului' };
   breadcrumb.textContent = titles[state.route] || 'Pagina principală';
   for (const nav of document.querySelectorAll('[data-nav]')) {
@@ -1188,14 +1296,22 @@ async function renderRoute() {
   document.title = `Raisa · ${titles[state.route] || 'Învățare pas cu pas'}`;
   try {
     if (state.route === 'teorie') await showTheory(encodedId ? decodeURIComponent(encodedId) : '');
-    else if (state.route === 'exercitii') { const competency = new URLSearchParams(query).get('competency'); if (competency) { state.practice = null; showPracticeSetup(competency); } else if (state.practice) renderPractice(); else showPracticeSetup(); }
+    else if (state.route === 'exercitii') {
+      const competency = new URLSearchParams(query).get('competency');
+      const id = encodedId ? decodeURIComponent(encodedId) : (legacy ? readStored('raisa.activePractice')?.id : null);
+      if (id && state.practice?.id !== id) { showLoading('Probleme și exerciții'); await restorePractice(id); }
+      else if (id || (!competency && state.practice)) { replaceRoute(`exercitii/${encodeURIComponent(state.practice.id)}`); renderPractice(); }
+      else { state.practice = null; showPracticeSetup(competency); }
+    }
     else if (state.route === 'teste') {
-      if (state.test) renderTest();
+      const id = encodedId ? decodeURIComponent(encodedId) : (legacy ? localStorage.getItem('raisa.activeTest') : null);
+      if (id && state.test?.id !== id && state.testResults?.session_id !== id) { showLoading('Teste'); await restoreTest(id); }
+      else if (state.test && (!id || state.test.id === id)) { replaceRoute(`teste/${encodeURIComponent(state.test.id)}`); renderTest(); }
       else if (state.testResults) {
         if (state.testResults.session_id) {
           try { state.testResults = await api(`/tests/${encodeURIComponent(state.testResults.session_id)}/results`); } catch { state.testResults = null; }
         }
-        if (state.testResults) renderTestResults(); else await showTests();
+        if (state.testResults) { if (state.testResults.session_id) replaceRoute(`teste/${encodeURIComponent(state.testResults.session_id)}`); renderTestResults(); } else await showTests();
       } else await showTests();
     }
     else if (state.route === 'adult') await showAdmin();
@@ -1204,6 +1320,8 @@ async function renderRoute() {
   main.focus({ preventScroll: true }); window.scrollTo({ top: 0 });
 }
 async function initialize() {
+  const savedRoute = localStorage.getItem('raisa.lastRoute');
+  if (!location.hash && savedRoute && /^#\/(?:$|teorie(?:[/?]|$)|exercitii(?:[/?]|$)|teste(?:[/?]|$))/.test(savedRoute)) history.replaceState(null, '', savedRoute);
   try {
     state.curriculum = await api('/curriculum');
     try { state.catalog = (await api('/tests')).tests || []; } catch { state.catalog = []; }
@@ -1213,10 +1331,27 @@ async function initialize() {
   window.addEventListener('hashchange', renderRoute);
   window.addEventListener('pagehide', () => {
     const test = state.test;
-    const current = currentTestAnswer();
+    if (state.route !== 'teste' || !test || test.submitting) return;
+    captureTestDraft(test);
     const question = test?.questions?.[test.index];
-    if (question && current) fetch(`/api/tests/${encodeURIComponent(test.id)}/answers`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question_id: question.id, ...current }), keepalive: true }).catch(() => {});
+    const pending = test.pending?.[question?.id];
+    if (question && pending) fetch(`/api/tests/${encodeURIComponent(test.id)}/answers`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question_id: question.id, ...pending }), keepalive: true }).catch(() => {});
   });
 }
 document.querySelector('.skip-link').addEventListener('click', event => { event.preventDefault(); main.focus(); });
+const installButton = document.querySelector('#install-app');
+let installPrompt = null;
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  installPrompt = event;
+  installButton.hidden = false;
+});
+installButton.addEventListener('click', async () => {
+  if (!installPrompt) return;
+  try { await installPrompt.prompt(); await installPrompt.userChoice; }
+  catch { toast('Instalarea nu a pornit. Încearcă din meniul browserului.', true); }
+  finally { installPrompt = null; installButton.hidden = true; }
+});
+window.addEventListener('appinstalled', () => { installPrompt = null; installButton.hidden = true; });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/service-worker.js', { updateViaCache: 'none' }).catch(() => {});
 initialize();

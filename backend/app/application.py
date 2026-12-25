@@ -120,12 +120,23 @@ class Application:
         return question
 
     def _practice_response(self, session):
-        result = {'session_id': session['id'], 'question': public_question(self._question(session), self.curriculum.questions), 'state': session['state']}
+        question = self._question(session)
+        started = self.db.execute('SELECT count(*) FROM attempts WHERE session_id=? AND attempt_number=1', (session['id'],)).fetchone()[0]
+        result = {'session_id': session['id'], 'question': public_question(question, self.curriculum.questions),
+                  'state': session['state'], 'question_number': max(1, started + (0 if session['attempts'] else 1))}
+        last_attempt_at = None
         if session['attempts']:
-            row = self.db.execute('SELECT feedback FROM attempts WHERE session_id=? AND question_id=? ORDER BY id DESC LIMIT 1',
-                                  (session['id'], self._question(session)['id'])).fetchone()
-            if row and row['feedback']:
-                result['last_feedback'] = load(row['feedback'])
+            row = self.db.execute('SELECT answer,reasoning,submission_id,feedback,created_at FROM attempts WHERE session_id=? AND question_id=? ORDER BY id DESC LIMIT 1',
+                                  (session['id'], question['id'])).fetchone()
+            if row:
+                last_attempt_at = row['created_at']
+                result['last_attempt'] = {'answer': load(row['answer']), 'reasoning': row['reasoning'], 'submission_id': row['submission_id']}
+                if row['feedback']:
+                    result['last_feedback'] = load(row['feedback'])
+        if session['hints'] and session['state'] == 'active':
+            row = self.db.execute('SELECT hint,created_at FROM hint_history WHERE session_id=? AND question_id=? ORDER BY id DESC LIMIT 1', (session['id'], question['id'])).fetchone()
+            if row and (not last_attempt_at or row['created_at'] > last_attempt_at):
+                result['last_hint'] = {'hint': row['hint'], 'can_retry': True, 'question_id': question['id']}
         return result
 
     def _candidates(self, subject, topic, competency, mode):

@@ -44,7 +44,14 @@ class ApplicationTests(unittest.TestCase):
                 self.assertIs(result['correct'], True)
                 self.assertFalse(result['can_retry'])
                 self.assertEqual(self.app.practice_answer(session, data), result)
-                next_q = self.app.practice_next(session)['question']
+                restored = self.app.practice_get(session)
+                self.assertEqual(restored['question_number'], 1)
+                self.assertEqual(restored['last_attempt']['answer'], q['answer'])
+                self.assertEqual(restored['last_feedback'], result)
+                following = self.app.practice_next(session)
+                self.assertEqual(following['question_number'], 2)
+                self.assertEqual(self.app.practice_get(session)['question_number'], 2)
+                next_q = following['question']
                 self.assertNotEqual(q['id'], next_q['id'])
                 definition = self.app.test_start({'subject': subject, 'type': 'mixed', 'count': 5})
                 tid = definition['session_id']

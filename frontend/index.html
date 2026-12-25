@@ -4,7 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17665a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Raisa">
   <title>Raisa · Învățare pas cu pas</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/app.js"></script>
 </head>
@@ -19,6 +24,7 @@
         <a href="#/exercitii" data-nav="exercitii" class="nav-link"><span class="nav-icon" aria-hidden="true">✎</span><span>Probleme și exerciții</span></a>
       </nav>
       <div class="sidebar-bottom">
+        <button id="install-app" class="adult-link install-app" type="button" hidden><span aria-hidden="true">↓</span> Instalează aplicația</button>
         <a href="#/adult" class="adult-link"><span aria-hidden="true">⚙</span> Spațiul adultului</a>
       </div>
     </aside>

@@ -114,11 +114,11 @@ class Handler(BaseHTTPRequestHandler):
     def _static(self, path):
         if path in ('/', '/teorie', '/teste', '/practica', '/adult', '/admin'):
             path = '/index.html'
-        require(path in ('/index.html', '/styles.css', '/app.js'), 'Pagina nu a fost găsită.', 404)
+        require(path in ('/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/service-worker.js', '/icon-192.png', '/icon-512.png'), 'Pagina nu a fost găsită.', 404)
         file = (FRONTEND / path.lstrip('/')).resolve()
         require(file.is_relative_to(FRONTEND.resolve()) and file.is_file(), 'Pagina nu a fost găsită.', 404)
         data = file.read_bytes()
-        content_type = mimetypes.guess_type(str(file))[0] or 'application/octet-stream'
+        content_type = 'application/manifest+json' if path == '/manifest.webmanifest' else mimetypes.guess_type(str(file))[0] or 'application/octet-stream'
         if content_type.startswith('text/') or content_type == 'application/javascript':
             content_type += '; charset=utf-8'
         self._headers(200, content_type, len(data))

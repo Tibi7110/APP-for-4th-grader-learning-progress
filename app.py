@@ -168,5 +168,10 @@ def index():
 
 @app.get('/app.js')
 @app.get('/styles.css')
+@app.get('/manifest.webmanifest')
+@app.get('/service-worker.js')
+@app.get('/icon-192.png')
+@app.get('/icon-512.png')
 def assets():
-    return send_from_directory(FRONTEND, request.path[1:])
+    media_type = 'application/manifest+json' if request.path == '/manifest.webmanifest' else None
+    return send_from_directory(FRONTEND, request.path[1:], mimetype=media_type)

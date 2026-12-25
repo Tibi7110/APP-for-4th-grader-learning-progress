@@ -56,6 +56,9 @@ class HostedTests(unittest.TestCase):
                         public = hosted.app.test_client()
                         with public.get('/', base_url=base) as response:
                             self.assertEqual(response.status_code, 200)
+                        for path in ('/manifest.webmanifest', '/service-worker.js', '/icon-192.png', '/icon-512.png'):
+                            with public.get(path, base_url=base) as response:
+                                self.assertEqual(response.status_code, 200)
                         self.assertEqual(public.get('/api/progress', base_url=base).status_code, 200)
                         self.assertFalse(public.get('/api/health', base_url=base).json['family_access_required'])
                         self.assertEqual(public.get('/access', base_url=base).status_code, 303)
