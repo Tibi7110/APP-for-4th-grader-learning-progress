@@ -33,13 +33,14 @@ Proiectul include aplicația Flask pentru Vercel, pe lângă serverul local. Ver
 | --- | --- |
 | `DATABASE_URL` | Conexiune PostgreSQL, furnizată de integrarea de baze de date |
 | `RAISA_ACCESS_CODE` | Codul privat de acces al familiei |
+| `RAISA_REQUIRE_FAMILY_ACCESS` | `true` pentru acces cu cod de familie sau `false` pentru acces public la zona elevului |
 | `RAISA_ADMIN_PIN` | Codul separat pentru Spațiul adultului |
 | `RAISA_SESSION_SECRET` | Secret aleatoriu lung pentru semnarea sesiunilor |
 | `OPENAI_API_KEY` | Cheia OpenAI, configurată exclusiv ca secret Vercel |
 | `OPENAI_MODEL` | Modelul AI ales |
 | `AI_GRADING_ENABLED` | `true` pentru evaluarea AI a textelor scrise |
 
-Cheile și codurile private se introduc prin setările Vercel, niciodată în fișierele Git. Baza online pornește cu banca de exerciții și un profil de progres nou. Fotografiile mai mari sunt comprimate în browser; pentru PDF sau mai multe atașamente, limita versiunii online este de aproximativ 3 MB de fișiere per cerere, din cauza dimensiunii maxime a solicitărilor Vercel. Poți analiza paginile separat.
+Cheile și codurile private se introduc prin setările Vercel, niciodată în fișierele Git. Baza online pornește cu banca de exerciții și un profil de progres nou. Dacă activezi accesul public, vizitatorii folosesc profilul comun de progres și cota AI; Spațiul adultului necesită în continuare PIN-ul separat. Fotografiile mai mari sunt comprimate în browser; pentru PDF sau mai multe atașamente, limita versiunii online este de aproximativ 3 MB de fișiere per cerere, din cauza dimensiunii maxime a solicitărilor Vercel. Poți analiza paginile separat.
 
 ## Cum se folosește
 

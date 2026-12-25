@@ -42,7 +42,9 @@ function button(text, fn, cls = 'btn', attrs = {}) {
   return el('button', { type: 'button', class: cls, ...attrs, on: { click: fn } }, text);
 }
 function link(text, href, cls = 'btn secondary') { return el('a', { href, class: cls }, text); }
-if (hosted) document.querySelector('.sidebar-bottom')?.append(link('Ieșire din aplicație', '/logout', 'adult-link'));
+if (hosted) api('/health').then(result => {
+  if (result.family_access_required) document.querySelector('.sidebar-bottom')?.append(link('Ieșire din aplicație', '/logout', 'adult-link'));
+}).catch(() => {});
 function card(...children) { return div('card', children); }
 function field(label, input, help) {
   if (!input.id) input.id = `f-${crypto.randomUUID?.() || Math.random().toString(36).slice(2)}`;

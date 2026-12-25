@@ -20,7 +20,7 @@ from backend.app.services.ai.usage_tracker import UsageTracker
 ROOT = Path(__file__).parent
 FRONTEND = ROOT / 'frontend'
 MAX_BODY = 4_250_000
-ACCESS_ENV = ('RAISA_ACCESS_CODE', 'RAISA_ADMIN_PIN', 'RAISA_SESSION_SECRET')
+ACCESS_ENV = ('RAISA_ADMIN_PIN', 'RAISA_SESSION_SECRET')
 app = Flask(__name__, static_folder=None)
 app.secret_key = os.getenv('RAISA_SESSION_SECRET')
 app.config.update(MAX_CONTENT_LENGTH=MAX_BODY, SESSION_COOKIE_SECURE=True,
@@ -30,8 +30,32 @@ curriculum = Curriculum()
 usage_tracker = None
 
 
+def family_access_required():
+    return os.getenv('RAISA_REQUIRE_FAMILY_ACCESS', 'true').strip().lower() not in ('false', '0', 'no')
+
+
 def configured():
-    return all(os.getenv(name) for name in ACCESS_ENV) and bool(os.getenv('DATABASE_URL') or os.getenv('POSTGRES_URL'))
+    return (all(os.getenv(name) for name in ACCESS_ENV)
+            and (not family_access_required() or bool(os.getenv('RAISA_ACCESS_CODE')))
+            and bool(os.getenv('DATABASE_URL') or os.getenv('POSTGRES_URL')))
+
+
+def same_origin_write():
+    fetch_site = request.headers.get('Sec-Fetch-Site')
+    origin = request.headers.get('Origin')
+    if fetch_site == 'cross-site':
+        return False
+    if not origin:
+        return True
+    if origin == 'null':
+        # Browsers can send an opaque Origin on same-origin form submissions
+        # when the originating response has a strict referrer policy.
+        return fetch_site == 'same-origin'
+    try:
+        parsed = urlsplit(origin)
+        return parsed.scheme in ('http', 'https') and parsed.netloc.casefold() == request.host.casefold()
+    except ValueError:
+        return False
 
 
 @contextmanager
@@ -56,13 +80,11 @@ def protect_application():
         return None
     if not configured():
         return (jsonify(error='Aplicația găzduită nu este configurată.'), 503) if request.path.startswith('/api/') else ('Aplicația este în curs de configurare.', 503)
-    if request.method not in ('GET', 'HEAD', 'OPTIONS'):
-        origin = request.headers.get('Origin')
-        if request.headers.get('Sec-Fetch-Site') == 'cross-site' or (origin and urlsplit(origin).netloc != request.host):
-            return jsonify(error='Acces extern nepermis.'), 403
+    if request.method not in ('GET', 'HEAD', 'OPTIONS') and not same_origin_write():
+        return jsonify(error='Acces extern nepermis.'), 403
     if request.path in ('/access', '/logout'):
         return None
-    if not session.get('family_access'):
+    if family_access_required() and not session.get('family_access'):
         if request.path.startswith('/api/'):
             return jsonify(error='Autentifică-te pentru a continua.'), 401
         return redirect('/access')
@@ -71,13 +93,15 @@ def protect_application():
 @app.after_request
 def secure_headers(response):
     response.headers.update({'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff',
-                             'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer',
+                             'X-Frame-Options': 'DENY', 'Referrer-Policy': 'same-origin',
                              'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"})
     return response
 
 
 @app.route('/access', methods=['GET', 'POST'])
 def access():
+    if not family_access_required():
+        return redirect('/', code=303)
     invalid = False
     if request.method == 'POST':
         code = request.form.get('code', '')
@@ -100,7 +124,7 @@ def logout():
 
 @app.get('/api/health')
 def health():
-    return jsonify(ok=True, hosted=True)
+    return jsonify(ok=True, hosted=True, family_access_required=family_access_required())
 
 
 @app.route('/api/<path:path>', methods=['GET', 'POST', 'PUT', 'DELETE'])
