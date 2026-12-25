@@ -123,7 +123,7 @@ input[type=checkbox], input[type=radio] { accent-color: var(--teal); width: 20px
 .chapter-panel details { padding: 7px 0; border-top: 1px solid var(--line); }
 .chapter-panel summary { font-weight: 700; padding: 6px 8px; }
 .topic-label { font-size: .79rem; font-weight: 700; color: var(--muted); margin: 10px 8px 4px; }
-.lesson-link { display: block; width: 100%; border: 0; background: transparent; border-radius: 8px; text-align: left; padding: 7px 10px; color: #42584a; font-size: .9rem; }
+.lesson-link { display: block; width: 100%; border: 0; background: transparent; border-radius: 8px; text-align: left; padding: 7px 10px; color: #42584a; font-size: .9rem; text-decoration: none; }
 .lesson-link:hover, .lesson-link.active { background: var(--teal-light); color: var(--teal-dark); }
 .lesson { padding: 29px; }
 .lesson h2 { font-size: 1.8rem; }
